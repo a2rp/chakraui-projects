@@ -14,8 +14,10 @@ const summaries = {
     "/utilities": "Disclosure, copy actions, visibility, and small helpers.",
     "/theme-studio": "Explore brand colors, radius, density, and color mode.",
     "/patterns": "Combine primitives into a working issue board pattern.",
+    "/component-catalog": "Carousel, Clipboard, internationalized formatting, and snippet compositions.",
+    "/styling-platform": "Responsive conditions, custom properties, motion, theme typing, server boundaries, and tests.",
 };
-const stats = [["Learning routes", "11"], ["Component areas", "10"], ["UI framework", "Chakra UI v3"]];
+const stats = [["Learning routes", "13"], ["Component areas", "12"], ["UI framework", "Chakra UI v3"]];
 
 const Home = () => <Container maxW="1440px" px={{ base: 4, md: 8 }} py={{ base: 10, md: 16 }}><Stack gap={{ base: 10, md: 14 }}>
     <Box maxW="780px"><Badge colorPalette="blue" mb="4">CHAKRA UI LEARNING HUB</Badge><Heading size={{ base: "3xl", md: "5xl" }} lineHeight="1.08" letterSpacing="tight">Learn components by building with them.</Heading><Text mt="5" fontSize={{ base: "md", md: "lg" }} color="fg.muted">A practical, frontend-only guide to Chakra UI. Explore each component in context, try its interactions, and see how the pieces fit together.</Text><Button asChild mt="7" colorPalette="blue" size="lg"><NavLink to="/foundations">Start with foundations <ArrowRight size={18} /></NavLink></Button></Box>

@@ -6,7 +6,7 @@ Frontend learning projects built with Chakra UI. The sequence starts with compon
 
 ### 00 - Chakra UI Learning Hub
 
-A responsive, multi-route component workshop with interactive examples for Chakra UI foundations, inputs, data display, navigation, feedback, theme controls, utilities, and practical product patterns.
+A responsive, multi-route component and API lab with core UI demos plus advanced Chakra patterns for carousel, clipboard, locale formatting, responsive and conditional styling, custom properties, motion, server/client boundaries, and tests.
 
 ![Chakra UI Learning Hub](projects/00-chakra-ui-learning-hub/screenshot.png)
 

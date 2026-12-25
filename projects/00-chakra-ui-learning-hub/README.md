@@ -21,6 +21,8 @@ A multi-route, frontend-only learning workspace for practicing Chakra UI v3 thro
 | `/utilities` | Disclosure, clipboard action, show/hide value, empty state |
 | `/theme-studio` | Palette, radius, density and light/dark mode preview |
 | `/patterns` | Interactive issue board with create, filter and status changes |
+| `/component-catalog` | Working Carousel, Clipboard, locale formatting, plus docs-backed Navigation Menu, Tour, Rich Text Editor and catalog snippet patterns |
+| `/styling-platform` | Responsive and conditional styles, CSS custom properties, motion preferences, token/type generation, server component boundaries and testing patterns |
 
 ## Built with
 
@@ -29,8 +31,11 @@ A multi-route, frontend-only learning workspace for practicing Chakra UI v3 thro
 - React Router
 - Lucide icons
 - `next-themes` for color mode
+- Official Chakra UI component examples paired with local composition and platform guidance
 
 All examples run in the browser. Forms and board changes are demo state; there is no API, database, account system, or persistence backend.
+
+Some advanced compositions are added as Chakra CLI snippets instead of package exports. Their examples link to the official docs and show the setup command so the local source can be inspected and adapted. This hub covers major Chakra UI topics; it is not a claim that every API in the library has a full interactive demo.
 
 ## Run locally
 
@@ -84,6 +89,10 @@ The root `screenshot.png` shows the current overview. Fresh route captures are a
 | Pattern playground |
 | --- |
 | ![Pattern playground](./screenshots/patterns.png) |
+
+| Component catalog | Styling and platform |
+| --- | --- |
+| ![Component catalog](./screenshots/component-catalog.png) | ![Styling and platform](./screenshots/styling-platform.png) |
 
 ## License and author
 

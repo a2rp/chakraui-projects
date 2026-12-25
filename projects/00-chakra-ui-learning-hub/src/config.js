@@ -10,6 +10,8 @@
     { path: "/utilities", label: "Utilities", load: () => import("./pages/utilities") },
     { path: "/theme-studio", label: "Theme Studio", load: () => import("./pages/themeStudio") },
     { path: "/patterns", label: "Pattern Playground", load: () => import("./pages/patterns") },
+    { path: "/component-catalog", label: "Component Catalog", load: () => import("./pages/componentCatalog") },
+    { path: "/styling-platform", label: "Styling & Platform", load: () => import("./pages/stylingPlatform") },
 ];
 const flattenRoutes = (items) => items.flatMap(({ children = [], ...item }) => [
     ...(item.path && item.load ? [item] : []),
