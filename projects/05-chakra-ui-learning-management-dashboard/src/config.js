@@ -1,75 +1,17 @@
 const navigation = [
-    {
-        path: "/",
-        label: "Home",
-        load: () => import("./pages/home"),
-    },
-    {
-        path: "/about",
-        label: "About",
-        load: () => import("./pages/about"),
-    },
-    {
-        path: "/services",
-        label: "Services",
-        load: () => import("./pages/services"),
-
-        children: [
-            {
-                path: "/services/web-development",
-                label: "Web Development",
-                load: () => import("./pages/serviceDetails"),
-
-                children: [
-                    {
-                        path: "/services/web-development/frontend",
-                        label: "Frontend",
-                        load: () => import("./pages/serviceDetails"),
-
-                        children: [
-                            {
-                                path: "/services/web-development/frontend/react",
-                                label: "React",
-                                load: () => import("./pages/serviceDetails"),
-                            },
-                            {
-                                path: "/services/web-development/frontend/css",
-                                label: "CSS",
-                                load: () => import("./pages/serviceDetails"),
-                            },
-                        ],
-                    },
-                    {
-                        path: "/services/web-development/backend",
-                        label: "Backend",
-                        load: () => import("./pages/serviceDetails"),
-                    },
-                ],
-            },
-            {
-                path: "/services/mobile-development",
-                label: "Mobile Development",
-                load: () => import("./pages/serviceDetails"),
-            },
-        ],
-    },
-    {
-        path: "/contact",
-        label: "Contact",
-        load: () => import("./pages/contact"),
-    },
+    { path: "/", label: "Overview", load: () => import("./pages/home") },
+    { path: "/courses", label: "Courses", load: () => import("./pages/courses") },
+    { path: "/courses/:courseId", label: "Course details", load: () => import("./pages/courseDetails") },
+    { path: "/students", label: "Students", load: () => import("./pages/students") },
+    { path: "/students/:studentId", label: "Student profile", load: () => import("./pages/studentDetails") },
+    { path: "/reports", label: "Reports", load: () => import("./pages/reports") },
+    { path: "/settings", label: "Settings", load: () => import("./pages/settings") },
 ];
-
-const flattenRoutes = (items) =>
-    items.flatMap(({ children = [], ...item }) => [
-        ...(item.path && item.load ? [item] : []),
-        ...flattenRoutes(children),
-    ]);
 
 export const config = {
     website: {
-        name: "Website",
-        description: "A multipage React application.",
+        name: "Northstar Academy",
+        description: "Learning management dashboard for courses, students, and progress.",
     },
 
     assets: {
@@ -101,8 +43,7 @@ export const config = {
     },
 
     navigation,
-
-    routes: flattenRoutes(navigation),
+    routes: navigation,
 
     settings: {
         goTopThreshold: 300,
