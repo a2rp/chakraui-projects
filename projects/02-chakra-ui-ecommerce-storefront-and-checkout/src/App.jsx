@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import Header from "./components/header";
 import Footer from "./components/footer";
 import ScrollToTop from "./components/scrollToTop";
@@ -5,22 +6,35 @@ import GoTop from "./components/goTop";
 import DocumentTitle from "./components/documentTitle";
 import AppRoutes from "./AppRoutes";
 
-import styles from "./App.module.css";
+const getInitialTheme = () => {
+    try {
+        const saved = localStorage.getItem("northstar-theme");
+        if (saved === "light" || saved === "dark") return saved;
+    } catch {
+        // Storage can be disabled by the browser.
+    }
+    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+};
 
 const App = () => {
+    const [theme, setTheme] = useState(getInitialTheme);
+
+    useEffect(() => {
+        document.documentElement.dataset.theme = theme;
+        try {
+            localStorage.setItem("northstar-theme", theme);
+        } catch {
+            // The active theme still works for this session without storage.
+        }
+    }, [theme]);
+
     return (
-        <div className={styles.wrapper}>
+        <div className="app-shell">
             <ScrollToTop />
             <DocumentTitle />
-
-            <Header />
-
-            <main className={styles.main}>
-                <AppRoutes />
-            </main>
-
+            <Header theme={theme} onToggleTheme={() => setTheme((current) => current === "light" ? "dark" : "light")} />
+            <main className="main-content"><AppRoutes /></main>
             <Footer />
-
             <GoTop />
         </div>
     );

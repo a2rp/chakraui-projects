@@ -1,180 +1,47 @@
-import { NavLink } from "react-router-dom";
-import {
-    TbWorld,
-    TbBrandGithub,
-    TbBrandLinkedin,
-    TbBrandFacebook,
-    TbBrandYoutube,
-    TbBrandCodepen,
-    TbMail,
-    TbHeart,
-} from "react-icons/tb";
+import { Link as RouterLink } from "react-router-dom";
+import { Box, Container, Flex, HStack, Link, Text } from "@chakra-ui/react";
+import { ArrowUpRight, Camera, Mail } from "lucide-react";
 
-import { config } from "../../config";
-
-import styles from "./styles.module.css";
-
-const { website, assets, developer, navigation } = config;
-
-const socialLinks = [
-    {
-        label: "Portfolio",
-        href: developer.links.portfolio,
-        icon: <TbWorld />,
-    },
-    {
-        label: "GitHub",
-        href: developer.links.github,
-        icon: <TbBrandGithub />,
-    },
-    {
-        label: "LinkedIn",
-        href: developer.links.linkedin,
-        icon: <TbBrandLinkedin />,
-    },
-    {
-        label: "Facebook",
-        href: developer.links.facebook,
-        icon: <TbBrandFacebook />,
-    },
-    {
-        label: "YouTube",
-        href: developer.links.youtube,
-        icon: <TbBrandYoutube />,
-    },
-    {
-        label: "CodePen",
-        href: developer.links.codepen,
-        icon: <TbBrandCodepen />,
-    },
-    {
-        label: "Email",
-        href: `mailto:${developer.email}`,
-        icon: <TbMail />,
-    },
-];
-
-const FooterLinks = ({ items }) => {
-    return (
-        <ul className={styles.list}>
-            {items.map(({ path, label, children = [] }) => (
-                <li key={path || label}>
-                    {path ? (
-                        <NavLink to={path} end data-hover="text">
-                            {label}
-                        </NavLink>
-                    ) : (
-                        <span>{label}</span>
-                    )}
-
-                    {children.length > 0 && <FooterLinks items={children} />}
-                </li>
-            ))}
-        </ul>
-    );
-};
-
-const Footer = () => {
-    const quickLinks = navigation
-        .filter(({ path }) => Boolean(path))
-        .map(({ path, label }) => ({
-            path,
-            label,
-        }));
-
-    const groups = navigation.filter(({ children }) => children?.length > 0);
-
-    return (
-        <footer className={styles.wrapper}>
-            <div className={styles.container}>
-                <div className={styles.top}>
-                    <div className={styles.brand}>
-                        <NavLink
-                            to="/"
-                            className={styles.logo}
-                            data-hover="none"
-                        >
-                            <img src={assets.logo} alt={website.name} />
-                        </NavLink>
-
-                        <h2>{website.name}</h2>
-
-                        <p>{website.description}</p>
-
-                        <div className={styles.socialLinks}>
-                            {socialLinks.map(({ label, href, icon }) => (
-                                <a
-                                    key={label}
-                                    href={href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label={label}
-                                    title={label}
-                                    data-hover="surface"
-                                >
-                                    {icon}
-                                </a>
-                            ))}
-                        </div>
-                    </div>
-
-                    <nav
-                        className={styles.navigation}
-                        aria-label="Footer navigation"
-                    >
-                        <div className={styles.column}>
-                            <h3>Quick Links</h3>
-
-                            <FooterLinks items={quickLinks} />
-                        </div>
-
-                        {groups.map(({ path, label, children }) => (
-                            <div key={path || label} className={styles.column}>
-                                <h3>{label}</h3>
-
-                                <FooterLinks items={children} />
-                            </div>
-                        ))}
-                    </nav>
-                </div>
-
-                <div className={styles.bottom}>
-                    <div className={styles.copyright}>
-                        <p>
-                            &copy; {new Date().getFullYear()} All rights
-                            reserved.
-                        </p>
-                    </div>
-
-                    <div className={styles.developer}>
-                        <p>
-                            Developed by{" "}
-                            <a
-                                href={developer.links.portfolio}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                data-hover="text"
-                            >
-                                {developer.name}
-                            </a>
-                        </p>
-
-                        <a
-                            href={developer.support.page}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={styles.support}
-                            data-hover="text"
-                        >
-                            <TbHeart aria-hidden="true" />
-
-                            <span>Support</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </footer>
-    );
-};
+const Footer = () => (
+    <Box as="footer" className="site-footer">
+        <Container maxW="1280px" px={{ base: 4, md: 8 }}>
+            <Flex className="footer-grid" justify="space-between" gap={{ base: 8, lg: 16 }}>
+                <Box className="footer-brand">
+                    <Link as={RouterLink} to="/" className="brand-lockup" aria-label="Northstar Market home">
+                        <img src={`${import.meta.env.BASE_URL}logo.png`} alt="" />
+                        <span>northstar<span className="brand-light">market</span></span>
+                    </Link>
+                    <Text className="footer-copy">Useful things, made with care. A considered collection for home, work, and wherever the day takes you.</Text>
+                    <HStack className="social-links" gap={2}>
+                        <Link href="https://www.instagram.com/" aria-label="Instagram"><Camera size={18} /></Link>
+                        <Link href="mailto:hello@northstarmarket.example" aria-label="Email Northstar Market"><Mail size={18} /></Link>
+                    </HStack>
+                </Box>
+                <Box className="footer-links">
+                    <Text className="footer-heading">Discover</Text>
+                    <Link as={RouterLink} to="/shop">Shop all</Link>
+                    <Link as={RouterLink} to="/shop?category=home">Home goods</Link>
+                    <Link as={RouterLink} to="/shop?category=apparel">Apparel</Link>
+                    <Link as={RouterLink} to="/about">Our story</Link>
+                </Box>
+                <Box className="footer-links">
+                    <Text className="footer-heading">Customer care</Text>
+                    <Link as={RouterLink} to="/help">Help & contact</Link>
+                    <Link as={RouterLink} to="/shipping">Shipping & returns</Link>
+                    <Link as={RouterLink} to="/privacy">Privacy</Link>
+                </Box>
+                <Box className="footer-note">
+                    <Text className="footer-heading">A little note</Text>
+                    <Text>Made for everyday rituals, chosen to last, and packed with a lighter footprint.</Text>
+                    <Link as={RouterLink} to="/shop" className="footer-cta">Find your everyday favorite <ArrowUpRight size={16} /></Link>
+                </Box>
+            </Flex>
+            <Flex className="footer-bottom" justify="space-between" align="center" gap={4} wrap="wrap">
+                <Text>© {new Date().getFullYear()} Northstar Market. Demo storefront.</Text>
+                <Text>Built by <Link href="https://www.ashishranjan.net" target="_blank" rel="noreferrer">Ashish Ranjan</Link></Text>
+            </Flex>
+        </Container>
+    </Box>
+);
 
 export default Footer;
