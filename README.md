@@ -84,10 +84,20 @@ Forma System Studio is a frontend-only Chakra UI v3 design system playground wit
 - **Project README:** [Features, routes, setup, and screenshots](projects/07-custom-multi-brand-design-system-and-component-kit/README.md)
 - **Live URL:** [07-custom-multi-brand-design-system.vercel.app](https://07-custom-multi-brand-design-system.vercel.app)
 
+### 08 - Multi-Step SaaS Onboarding and Checkout Wizard
+
+Northstar Workspace is a frontend-only, single-route onboarding wizard with account and workspace validation, selectable plans, monthly or annual billing, a demo checkout, saved browser progress, and responsive layouts.
+
+![Northstar Workspace onboarding](projects/08-multi-step-saas-onboarding-and-checkout-wizard/screenshot.png)
+
+- **Project folder:** [`projects/08-multi-step-saas-onboarding-and-checkout-wizard`](projects/08-multi-step-saas-onboarding-and-checkout-wizard)
+- **Project README:** [Wizard flow, features, and screenshots](projects/08-multi-step-saas-onboarding-and-checkout-wizard/README.md)
+- **Deployed URL (Vercel protection enabled):** [08-multi-step-saas-onboarding-and-c.vercel.app](https://08-multi-step-saas-onboarding-and-c.vercel.app)
+
 ## Run locally
 
 ```bash
-cd projects/07-custom-multi-brand-design-system-and-component-kit
+cd projects/08-multi-step-saas-onboarding-and-checkout-wizard
 npm install
 npm run dev
 ```
