@@ -823,6 +823,18 @@ hr {
 .account-name { margin-top: 4px; color: var(--color-primary); font-size: 12px; font-weight: 700; }
 .account-balance { margin-top: 16px; color: var(--color-primary); font-family: Manrope, Arial, sans-serif; font-size: 23px; font-weight: 700; letter-spacing: -.04em; }
 .account-updated { margin-top: 4px; color: var(--color-text-muted); font-size: 9px; }
+.report-toolbar { display: flex; align-items: center; gap: 12px; margin: -5px 0 16px; }
+.report-toolbar > p { color: var(--color-text-muted); font-size: 10px; }
+.period-switch { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-background); }
+.period-switch button { min-height: 29px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: var(--color-text-muted); font-size: 9px; }
+.period-switch button.selected { background: var(--color-surface); color: var(--color-primary); font-weight: 700; }
+.report-metrics { margin-bottom: 15px; }
+.report-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .75fr); gap: 14px; margin-bottom: 15px; }
+.report-category-list { display: grid; gap: 15px; }
+.report-category-row { display: grid; grid-template-columns: 8px 1fr auto; align-items: center; gap: 8px; color: var(--color-secondary); font-size: 10px; }
+.report-category-row > strong { color: var(--color-primary); font-size: 10px; }
+.report-category-row > .category-track { grid-column: 1 / 4; }
+.report-empty, .report-note { color: var(--color-text-muted); font-size: 11px; line-height: 1.7; }
 .transaction-toolbar { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 17px; }
 .transaction-toolbar > label:not(.transaction-search) select { min-height: 38px; padding: 0 29px 0 10px; border: 1px solid var(--color-border); border-radius: 7px; background: var(--color-background); color: var(--color-primary); font-size: 10px; }
 .transaction-search { display: flex; min-width: min(100%, 260px); min-height: 38px; flex: 1; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid var(--color-border); border-radius: 7px; color: var(--color-text-muted); }
@@ -866,6 +878,7 @@ hr {
     .overview-main-grid, .overview-bottom-grid { grid-template-columns: 1fr; }
     .budget-list { grid-template-columns: 1fr; }
     .account-card-grid { grid-template-columns: 1fr; }
+    .report-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 540px) {
     .topbar { min-height: 64px; padding-inline: 13px; }
