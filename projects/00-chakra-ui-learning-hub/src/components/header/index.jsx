@@ -1,139 +1,28 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useMemo, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { TbMenu2, TbX, TbSearch } from "react-icons/tb";
-
-import HeaderMenu from "../headerMenu";
-import SliderMenu from "../sliderMenu";
-import ThemeToggle from "../themeToggle";
-
+import { Button, CloseButton, Drawer, Flex, IconButton, Input, Link, Portal, Stack, Text } from "@chakra-ui/react";
+import { Menu as MenuIcon, Moon, Search, Sun } from "lucide-react";
 import { config } from "../../config";
-
-import styles from "./styles.module.css";
+import { useColorMode } from "../ui/color-mode";
 
 const Header = () => {
-    const dialogRef = useRef(null);
-
-    const [search, setSearch] = useState("");
-    const [hidden, setHidden] = useState(false);
-
-    const { key } = useLocation();
-
-    const openMenu = () => {
-        if (!dialogRef.current.open) {
-            dialogRef.current.showModal();
-        }
-    };
-
-    const closeMenu = () => {
-        dialogRef.current?.close();
-    };
-
-    const handleBackdropClick = (event) => {
-        if (event.target === event.currentTarget) {
-            closeMenu();
-        }
-    };
-
-    useEffect(() => {
-        dialogRef.current?.close();
-    }, [key]);
-
-    useEffect(() => {
-        let previousScrollY = Math.max(0, window.scrollY);
-
-        const handleScroll = () => {
-            const currentScrollY = Math.max(0, window.scrollY);
-
-            if (
-                dialogRef.current?.open ||
-                currentScrollY <= config.settings.headerScrollThreshold
-            ) {
-                setHidden(false);
-            } else if (currentScrollY !== previousScrollY) {
-                setHidden(currentScrollY > previousScrollY);
-            }
-
-            previousScrollY = currentScrollY;
-        };
-
-        window.addEventListener("scroll", handleScroll, {
-            passive: true,
-        });
-
-        return () => {
-            window.removeEventListener("scroll", handleScroll);
-        };
-    }, []);
-
-    return (
-        <header className={`${styles.wrapper} ${hidden ? styles.hidden : ""}`}>
-            <div className={styles.container}>
-                <NavLink to="/" className={styles.logo} data-hover="none">
-                    <img src={config.assets.logo} alt={config.website.name} />
-                </NavLink>
-
-                <HeaderMenu key={key} />
-
-                <button
-                    type="button"
-                    className={styles.menuButton}
-                    data-hover="text"
-                    aria-haspopup="dialog"
-                    aria-controls="main-menu"
-                    aria-label="Open menu"
-                    title="Open menu"
-                    onClick={openMenu}
-                >
-                    <TbMenu2 aria-hidden="true" />
-                </button>
-            </div>
-
-            <dialog
-                ref={dialogRef}
-                id="main-menu"
-                className={styles.drawer}
-                aria-labelledby="menu-title"
-                onClick={handleBackdropClick}
-                onClose={() => setSearch("")}
-            >
-                <div className={styles.panel}>
-                    <div className={styles.heading}>
-                        <h2 id="menu-title">Menu</h2>
-
-                        <button
-                            type="button"
-                            className={styles.closeButton}
-                            data-hover="surface"
-                            aria-label="Close menu"
-                            onClick={closeMenu}
-                        >
-                            <TbX aria-hidden="true" />
-                        </button>
-                    </div>
-
-                    <div className={styles.search}>
-                        <TbSearch aria-hidden="true" />
-
-                        <input
-                            type="search"
-                            placeholder="Search menu..."
-                            aria-label="Search menu"
-                            value={search}
-                            onChange={(event) => setSearch(event.target.value)}
-                        />
-                    </div>
-
-                    <SliderMenu search={search} onNavigate={closeMenu} />
-
-                    <div className={styles.bottom}>
-                        <span>Appearance</span>
-
-                        <ThemeToggle />
-                    </div>
-                </div>
-            </dialog>
-        </header>
-    );
+    const [open, setOpen] = useState(false);
+    const [query, setQuery] = useState("");
+    const { pathname } = useLocation();
+    const { colorMode, toggleColorMode } = useColorMode();
+    const links = useMemo(() => config.navigation.filter(({ label }) => label.toLowerCase().includes(query.trim().toLowerCase())), [query]);
+    return <Flex as="header" position="sticky" top="0" zIndex="sticky" bg="bg" borderBottomWidth="1px" borderColor="border" minH="68px" align="center">
+        <Flex w="full" maxW="1440px" mx="auto" px={{ base: 4, md: 8 }} align="center" justify="space-between" gap="4">
+            <Link asChild color="fg" fontWeight="bold" textDecoration="none" minW="0"><NavLink to="/" aria-label="Chakra UI Learning Hub home"><Flex align="center" gap="3"><img src={config.assets.logo} alt="" width="42" height="42" style={{ objectFit: "contain", flexShrink: 0 }} /><Text whiteSpace="nowrap" overflow="hidden" textOverflow="ellipsis">{config.website.name}</Text></Flex></NavLink></Link>
+            <Flex display={{ base: "none", xl: "flex" }} align="center" gap="1" overflow="hidden">{config.navigation.slice(0, 5).map(({ path, label }) => <Button asChild key={path} size="sm" variant={pathname === path ? "subtle" : "ghost"} colorPalette="blue"><NavLink to={path}>{label}</NavLink></Button>)}</Flex>
+            <Flex align="center" justify="center" gap="2" flexShrink="0">
+                <IconButton aria-label={colorMode === "dark" ? "Switch to light mode" : "Switch to dark mode"} variant="ghost" onClick={toggleColorMode}>{colorMode === "dark" ? <Sun size={18} /> : <Moon size={18} />}</IconButton>
+                <IconButton aria-label="Open navigation menu" variant="outline" display={{ base: "inline-flex", xl: "none" }} onClick={() => setOpen(true)}><MenuIcon size={20} /></IconButton>
+            </Flex>
+        </Flex>
+        <Drawer.Root open={open} onOpenChange={(event) => setOpen(event.open)} placement="end" size="sm">
+            <Portal><Drawer.Backdrop /><Drawer.Positioner><Drawer.Content><Drawer.Header borderBottomWidth="1px"><Flex w="full" align="center" justify="space-between"><Text fontWeight="semibold">Navigation</Text><Drawer.CloseTrigger asChild><CloseButton aria-label="Close navigation menu" /></Drawer.CloseTrigger></Flex></Drawer.Header><Drawer.Body py="5"><Flex align="center" gap="2" borderWidth="1px" borderColor="border" rounded="md" px="3"><Search size={17} /><Input type="search" aria-label="Search navigation" border="0" px="0" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search menu..." /></Flex><Stack mt="5" gap="1">{links.map(({ path, label }) => <Button asChild key={path} justifyContent="flex-start" variant={pathname === path ? "subtle" : "ghost"} colorPalette="blue" onClick={() => setOpen(false)}><NavLink to={path}>{label}</NavLink></Button>)}</Stack></Drawer.Body></Drawer.Content></Drawer.Positioner></Portal>
+        </Drawer.Root>
+    </Flex>;
 };
-
 export default Header;

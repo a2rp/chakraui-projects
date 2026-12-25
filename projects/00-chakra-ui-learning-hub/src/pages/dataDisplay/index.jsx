@@ -1,1 +1,2 @@
-﻿const Page = () => <div />;`nexport default Page;
+﻿const Page = () => <div />;
+export default Page;

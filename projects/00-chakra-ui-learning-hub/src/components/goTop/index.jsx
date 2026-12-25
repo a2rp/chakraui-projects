@@ -1,53 +1,16 @@
-import { useEffect, useState } from "react";
-import { TbArrowUp } from "react-icons/tb";
-
-import { config } from "../../config";
-
-import styles from "./styles.module.css";
+﻿import { useEffect, useState } from "react";
+import { IconButton } from "@chakra-ui/react";
+import { ArrowUp } from "lucide-react";
 
 const GoTop = () => {
     const [visible, setVisible] = useState(false);
-
     useEffect(() => {
-        const handleScroll = () => {
-            setVisible(window.scrollY > config.settings.goTopThreshold);
-        };
-
-        handleScroll();
-
-        window.addEventListener("scroll", handleScroll, {
-            passive: true,
-        });
-
-        return () => {
-            window.removeEventListener("scroll", handleScroll);
-        };
+        const update = () => setVisible(window.scrollY > 360);
+        window.addEventListener("scroll", update, { passive: true });
+        update();
+        return () => window.removeEventListener("scroll", update);
     }, []);
-
-    const handleClick = () => {
-        window.scrollTo({
-            top: 0,
-            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
-                .matches
-                ? "instant"
-                : "smooth",
-        });
-    };
-
     if (!visible) return null;
-
-    return (
-        <button
-            type="button"
-            className={styles.wrapper}
-            data-hover="surface"
-            onClick={handleClick}
-            aria-label="Scroll to top"
-            title="Scroll to top"
-        >
-            <TbArrowUp />
-        </button>
-    );
+    return <IconButton position="fixed" right={{ base: 4, md: 8 }} bottom={{ base: 4, md: 8 }} zIndex="docked" colorPalette="blue" rounded="full" shadow="lg" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}><ArrowUp size={19} /></IconButton>;
 };
-
 export default GoTop;
