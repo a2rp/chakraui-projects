@@ -1,18 +1,18 @@
 {
-    "name": "basic_structure_multipage_react_router",
+    "name": "chakra-ui-learning-hub",
     "version": "1.0.0",
     "private": true,
-    "description": "A reusable multipage React application structure with React Router.",
+    "description": "A multi-route Chakra UI learning hub with interactive component and pattern examples.",
     "author": "Ashish Ranjan",
     "license": "MIT",
     "type": "module",
     "repository": {
         "type": "git",
-        "url": "https://github.com/a2rp/basic_structure_multipage_react_router.git"
+        "url": "https://github.com/a2rp/chakraui-projects.git"
     },
-    "homepage": "https://github.com/a2rp/basic_structure_multipage_react_router",
+    "homepage": "https://github.com/a2rp/chakraui-projects/tree/main/projects/00-chakra-ui-learning-hub",
     "bugs": {
-        "url": "https://github.com/a2rp/basic_structure_multipage_react_router/issues"
+        "url": "https://github.com/a2rp/chakraui-projects/issues"
     },
     "keywords": [
         "react",
@@ -32,7 +32,10 @@
     "dependencies": {
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
-        "react-icons": "^5.7.0",
+        "@chakra-ui/react": "^3.28.0",
+        "@emotion/react": "^11.14.0",
+        "lucide-react": "^0.468.0",
+        "next-themes": "^0.4.6",
         "react-router-dom": "^7.18.7"
     },
     "devDependencies": {
