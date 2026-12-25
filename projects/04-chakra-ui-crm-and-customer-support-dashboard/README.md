@@ -9,7 +9,7 @@ A responsive, multi-route customer operations dashboard built with React, Chakra
 
 ### Overview
 
-![Northstar Support overview dashboard](./screenshots/01-overview.png)
+![Northstar Support overview dashboard](./screenshot.png)
 
 ### Customer directory
 

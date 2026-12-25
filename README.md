@@ -48,7 +48,7 @@ Northstar Finance is a frontend-only, multi-route money workspace with transacti
 
 Northstar Support is a frontend-only customer operations workspace with searchable customer profiles, support ticket workflows, reports with CSV export, browser-local persistence, responsive navigation, and a light/dark theme.
 
-![Northstar Support overview dashboard](projects/04-chakra-ui-crm-and-customer-support-dashboard/screenshots/01-overview.png)
+![Northstar Support overview dashboard](projects/04-chakra-ui-crm-and-customer-support-dashboard/screenshot.png)
 
 - **Project folder:** [`projects/04-chakra-ui-crm-and-customer-support-dashboard`](projects/04-chakra-ui-crm-and-customer-support-dashboard)
 - **Project README:** [Features, routes, setup, and all screenshots](projects/04-chakra-ui-crm-and-customer-support-dashboard/README.md)
