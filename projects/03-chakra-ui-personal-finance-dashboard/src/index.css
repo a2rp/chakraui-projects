@@ -869,6 +869,31 @@ hr {
 .mobile-sidebar { display: flex; width: min(84vw, 320px); height: 100%; flex-direction: column; padding: 24px 16px 16px; border-right: 1px solid var(--color-border); background: var(--color-background); box-shadow: var(--shadow-lg); }
 .mobile-sidebar .sidebar-brand { margin-bottom: 36px; }
 .mobile-menu-trigger { display: none !important; }
+.settings-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(270px, .8fr); gap: 15px; align-items: start; }
+.settings-main-column, .settings-side-column { display: grid; gap: 15px; min-width: 0; }
+.settings-options { display: grid; }
+.setting-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--color-border); }
+.setting-row:first-child { padding-top: 3px; }
+.setting-row:last-child { padding-bottom: 3px; border-bottom: 0; }
+.setting-row > span:not(.setting-icon) { display: grid; min-width: 0; gap: 4px; }
+.setting-row strong, .settings-profile strong { color: var(--color-primary); font-size: 11px; }
+.setting-row small, .settings-profile small { color: var(--color-text-muted); font-size: 9px; line-height: 1.5; }
+.setting-row select { min-height: 36px; max-width: 190px; padding: 0 28px 0 10px; border: 1px solid var(--color-border); border-radius: 7px; background: var(--color-background); color: var(--color-primary); font-size: 10px; }
+.setting-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: #4b876b; }
+.setting-icon { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 8px; background: var(--color-surface); color: var(--color-secondary); }
+.setting-row:has(.setting-icon) { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 11px; }
+.setting-saved-line { margin-top: 13px; color: var(--color-text-muted); font-size: 9px; }
+.settings-notice { display: flex; align-items: center; gap: 7px; margin: -5px 0 14px; color: #39825e; font-size: 10px; }
+.settings-profile { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.settings-profile > span:last-child { display: grid; gap: 4px; }
+.settings-avatar { display: grid; width: 39px; height: 39px; place-items: center; border-radius: 50%; background: var(--color-surface); color: var(--color-primary); font-size: 11px; font-weight: 700; }
+.profile-field { display: grid; gap: 6px; margin-bottom: 13px; color: var(--color-secondary); font-size: 9px; font-weight: 700; }
+.profile-field input { min-height: 37px; border-color: var(--color-border) !important; color: var(--color-secondary) !important; font-size: 10px !important; }
+.demo-data-note { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 15px; color: var(--color-text-muted); font-size: 10px; line-height: 1.65; }
+.demo-data-note svg { flex: 0 0 auto; margin-top: 2px; color: var(--color-secondary); }
+.reset-demo-button { min-height: 36px !important; padding: 0 11px !important; border: 1px solid var(--color-border) !important; background: transparent !important; color: var(--color-secondary) !important; font-size: 9px !important; }
+.reset-demo-button:hover { border-color: #c45f52 !important; color: #b34e43 !important; }
+.reset-dialog-copy { color: var(--color-secondary); font-size: 11px; line-height: 1.65; }
 @media (max-width: 900px) {
     .workspace { margin-left: 0; }
     .desktop-sidebar { display: none; }
@@ -879,6 +904,7 @@ hr {
     .budget-list { grid-template-columns: 1fr; }
     .account-card-grid { grid-template-columns: 1fr; }
     .report-grid { grid-template-columns: 1fr; }
+    .settings-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 540px) {
     .topbar { min-height: 64px; padding-inline: 13px; }
@@ -895,4 +921,7 @@ hr {
     .transaction-search { grid-column: 1 / -1; }
     .transaction-toolbar > label:not(.transaction-search) select { width: 100%; }
     .finance-form { padding: 18px; }
+    .setting-row { align-items: flex-start; gap: 10px; }
+    .setting-row select { max-width: 145px; }
+    .setting-row:has(.setting-icon) { align-items: center; }
 }

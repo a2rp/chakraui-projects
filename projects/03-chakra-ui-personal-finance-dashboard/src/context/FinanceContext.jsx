@@ -3,17 +3,18 @@ import { FinanceContext } from "./finance-context";
 import { initialAccounts, initialBudgets, initialTransactions } from "../data/finance";
 
 const STORAGE_KEY = "northstar-finance-demo-v1";
+const initialSettings = { currency: "INR", period: "monthly", showPending: true, helpfulNotes: true };
 const createInitialState = () => {
     try {
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored) {
             const parsed = JSON.parse(stored);
-            if (Array.isArray(parsed.accounts) && Array.isArray(parsed.transactions) && Array.isArray(parsed.budgets)) return parsed;
+            if (Array.isArray(parsed.accounts) && Array.isArray(parsed.transactions) && Array.isArray(parsed.budgets)) return { ...parsed, settings: { ...initialSettings, ...parsed.settings } };
         }
     } catch {
         // Continue with local sample data when storage is unavailable or invalid.
     }
-    return { accounts: initialAccounts, transactions: initialTransactions, budgets: initialBudgets, settings: { currency: "INR", period: "monthly" } };
+    return { accounts: initialAccounts, transactions: initialTransactions, budgets: initialBudgets, settings: initialSettings };
 };
 
 const FinanceProvider = ({ children }) => {
@@ -32,7 +33,7 @@ const FinanceProvider = ({ children }) => {
     const updateAccount = (id, updates) => setState((current) => ({ ...current, accounts: current.accounts.map((item) => item.id === id ? { ...item, ...updates } : item) }));
     const addAccount = (account) => setState((current) => ({ ...current, accounts: [...current.accounts, { ...account, id: `acc-${Date.now()}` }] }));
     const updateSettings = (settings) => setState((current) => ({ ...current, settings: { ...current.settings, ...settings } }));
-    const resetDemo = () => setState({ accounts: initialAccounts, transactions: initialTransactions, budgets: initialBudgets, settings: { currency: "INR", period: "monthly" } });
+    const resetDemo = () => setState({ accounts: initialAccounts, transactions: initialTransactions, budgets: initialBudgets, settings: initialSettings });
 
     const value = useMemo(() => ({ ...state, addTransaction, updateTransaction, deleteTransaction, addBudget, updateBudget, deleteBudget, updateAccount, addAccount, updateSettings, resetDemo }), [state]);
     return <FinanceContext.Provider value={value}>{children}</FinanceContext.Provider>;
