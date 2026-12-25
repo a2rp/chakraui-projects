@@ -26,31 +26,27 @@ Taskflow is a responsive, frontend-only project and sprint workspace built with 
 
 The screenshots below were captured from the local app after the current build.
 
-<details>
-<summary>Project directory and project details</summary>
+### Project directory and project details
 
-<img src="screenshots/projects.png" alt="Taskflow project directory" width="720" />
-<img src="screenshots/project-detail.png" alt="Taskflow project detail" width="720" />
+![Taskflow project directory](screenshots/projects.png)
 
-</details>
+![Taskflow project detail](screenshots/project-detail.png)
 
-<details>
-<summary>Sprint board and issue workflows</summary>
+### Sprint board and issue workflows
 
-<img src="screenshots/sprint-board.png" alt="Taskflow sprint board" width="720" />
-<img src="screenshots/issues.png" alt="Taskflow issue register" width="720" />
-<img src="screenshots/issue-detail.png" alt="Taskflow issue details" width="720" />
+![Taskflow sprint board](screenshots/sprint-board.png)
 
-</details>
+![Taskflow issue register](screenshots/issues.png)
 
-<details>
-<summary>Reports, team, and settings</summary>
+![Taskflow issue details](screenshots/issue-detail.png)
 
-<img src="screenshots/reports.png" alt="Taskflow reports" width="720" />
-<img src="screenshots/team.png" alt="Taskflow team management" width="720" />
-<img src="screenshots/settings.png" alt="Taskflow settings" width="720" />
+### Reports, team, and settings
 
-</details>
+![Taskflow reports](screenshots/reports.png)
+
+![Taskflow team management](screenshots/team.png)
+
+![Taskflow settings](screenshots/settings.png)
 
 ## Routes
 
