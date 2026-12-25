@@ -4,7 +4,7 @@ Northstar Market is a frontend-only, multi-route storefront demo built with Chak
 
 ![Northstar Market storefront](screenshot.png)
 
-**Live site:** pending production deployment  
+**Live site:** [02-chakra-ui-ecommerce-storefront-a.vercel.app](https://02-chakra-ui-ecommerce-storefront-a.vercel.app)  
 **Project directory:** `projects/02-chakra-ui-ecommerce-storefront-and-checkout`
 
 ## Features

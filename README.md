@@ -32,7 +32,7 @@ Northstar Market is a frontend-only, multi-route storefront with a searchable ca
 
 - **Project folder:** [`projects/02-chakra-ui-ecommerce-storefront-and-checkout`](projects/02-chakra-ui-ecommerce-storefront-and-checkout)
 - **Project README:** [Features, routes, demo details, and screenshots](projects/02-chakra-ui-ecommerce-storefront-and-checkout/README.md)
-- **Live URL:** pending production deployment
+- **Live URL:** [02-chakra-ui-ecommerce-storefront-a.vercel.app](https://02-chakra-ui-ecommerce-storefront-a.vercel.app)
 
 ## Run locally
 
