@@ -1,117 +1,86 @@
-# Basic Structure - Multipage React Router
+# 03 - Chakra UI Personal Finance Dashboard
 
-A reusable multipage React starter built with Vite, React Router, and CSS Modules. Designed to provide a clean, scalable foundation for modern React applications.
+A frontend-only personal finance workspace for reviewing monthly cash flow, organizing transactions, setting category budgets, managing demo accounts, and exploring reports. It is built with React, Vite, Chakra UI, and React Router.
+
+![Northstar Finance dashboard overview](screenshot.png)
 
 ## Features
 
-- React Router navigation
-- Lazy-loaded pages with Suspense
-- Responsive header and footer
-- Mobile navigation menu
-- Sticky header with scroll direction detection
-- Automatic scroll to top on navigation
-- Floating back-to-top button
-- Dynamic document titles
-- Centralized application configuration
-- Global CSS reset and theme variables
-- Nested CSS Modules
-- Custom loading component
-- Error boundary
-- Custom 404 page
-- Basic SEO and social media metadata
-- Vercel deployment configuration
+- Responsive overview with net worth, income, spending, savings, cash-flow chart, category breakdown, recent activity, and budget check-in.
+- Searchable and sortable transaction register with income, expense, and transfer filters, plus add, edit, and delete actions.
+- Category budgets with spend progress and on-track, near-limit, and over-budget states; budgets can be added, edited, and removed.
+- Account cards with balance editing and local demo transfers between checking and savings accounts.
+- Reports with 3- and 12-month views, category spending mix, cash-flow chart, summary metrics, and CSV export.
+- Settings for display currency, reporting range, pending activity, and helper notes. Currency conversions use fixed illustrative demo rates (INR base: USD 83, EUR 90, GBP 105) and are not live market rates.
+- Data and preferences persist in browser localStorage. Reset restores the original demo accounts, transactions, budgets, and preferences.
+- Light and dark themes, responsive mobile navigation, keyboard-operable dialogs, and personal logo/footer credit.
+- This is a frontend demo: it does not connect to banks, process payments, or send information to a server.
 
-## Tech Stack
+## Routes
 
-- React
-- Vite
-- React Router
-- React Icons
-- CSS Modules
-- ESLint
+| Route | What it contains |
+| --- | --- |
+| `/` | Finance overview and cash flow |
+| `/transactions` | Search, filters, transaction list, and editing |
+| `/budgets` | Category budget tracking and management |
+| `/accounts` | Account balances and demo transfers |
+| `/reports` | Reporting period, spending mix, and CSV export |
+| `/settings` | Workspace preferences and demo reset |
 
-## Getting Started
+## Screenshots
+
+The overview screenshot above is also available as `screenshots/overview.png`. The gallery below includes the routes and important interaction states.
+
+![Transaction register](screenshots/transactions.png)
+![Add or edit transaction](screenshots/transaction-form.png)
+![Budget tracking](screenshots/budgets.png)
+![Edit a category budget](screenshots/budget-form.png)
+![Account balances](screenshots/accounts.png)
+![Add an account](screenshots/account-form.png)
+![Transfer between accounts](screenshots/transfer-form.png)
+![Finance reports](screenshots/reports.png)
+![Workspace preferences](screenshots/settings.png)
+![Demo reset confirmation](screenshots/reset-confirmation.png)
+![Dark theme](screenshots/dark-theme.png)
+![Mobile navigation drawer](screenshots/mobile-navigation.png)
+![Not found route](screenshots/not-found.png)
+
+## Run locally
 
 ```bash
-git clone https://github.com/a2rp/basic_structure_multipage_react_router.git
-cd basic_structure_multipage_react_router
+cd projects/03-chakra-ui-personal-finance-dashboard
 npm install
 npm run dev
 ```
 
-## Available Scripts
+## Validation scripts
 
-| Command           | Description              |
-| ----------------- | ------------------------ |
-| `npm run dev`     | Start development server |
-| `npm run build`   | Create production build  |
-| `npm run preview` | Preview production build |
-| `npm run lint`    | Run ESLint               |
-
-## Project Structure
-
-```text
-public/
-├── favicon.ico
-├── logo.png
-└── preview.png
-
-src/
-├── components/
-│   ├── documentTitle/
-│   ├── errorBoundary/
-│   ├── footer/
-│   ├── goTop/
-│   ├── header/
-│   ├── loading/
-│   └── scrollToTop/
-├── pages/
-│   ├── home/
-│   ├── about/
-│   ├── services/
-│   ├── contact/
-│   └── notFound/
-├── App.jsx
-├── App.module.css
-├── AppRoutes.jsx
-├── config.js
-├── index.css
-├── main.jsx
-└── theme.css
+```bash
+npm test
+npm run lint
+npm run build
 ```
 
-## Customization
+## Tech stack
 
-- `config.js` - Application settings, navigation, assets, and developer information.
-- `theme.css` - Global design variables.
-- `index.css` - Global styles and CSS reset.
-- `AppRoutes.jsx` - Page components and route registration.
-- `public/` - Logo, favicon, and social media preview.
+- React 19 and Vite
+- Chakra UI 3
+- React Router
+- Lucide and React Icons
+- Node.js built-in test runner
 
-## Deployment
+## Project structure
 
-The project is configured for deployment on Vercel, including SPA rewrites for React Router.
+```text
+public/                 Logo and static assets
+src/components/         Shared shell and finance UI
+src/context/            Browser-persisted finance state
+src/data/               Demo records and finance calculations
+src/pages/              Overview, transactions, budgets, accounts, reports, settings
+tests/                  Finance calculation and formatting tests
+screenshots/            Current route and workflow captures
+```
 
-## License
+## License and author
 
-This project is licensed under the MIT License.
-
-## Author
-
-Developed by [Ashish Ranjan](https://www.ashishranjan.net).
-
-## Links
-
-- [Portfolio](https://www.ashishranjan.net)
-- [GitHub](https://github.com/a2rp)
-- [Repositories](https://github.com/a2rp?tab=repositories)
-- [CodePen](https://codepen.io/ash1198)
-- [LinkedIn](https://www.linkedin.com/in/aashishranjan)
-- [Facebook](https://www.facebook.com/theash.ashish)
-- [YouTube](https://www.youtube.com/@ashishranjan-ashz)
-
-## Support
-
-- [Support Page](https://a2rp-donation-page.netlify.app)
-- [Buy Me a Coffee](https://buymeacoffee.com/a2rp)
-- [Patreon](https://www.patreon.com/a2rp)
+MIT. Built by [Ashish Ranjan](https://www.ashishranjan.net).
