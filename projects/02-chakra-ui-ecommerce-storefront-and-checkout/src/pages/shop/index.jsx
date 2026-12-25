@@ -4,6 +4,7 @@ import { Box, Button, Container, Heading, Input, Link, SimpleGrid, Text } from "
 import { ArrowRight, Search, SlidersHorizontal, X } from "lucide-react";
 import ProductCard from "../../components/productCard";
 import { categories, products } from "../../data/products";
+import { filterProducts } from "../../domain/catalog";
 
 const Shop = () => {
     const [searchParams, setSearchParams] = useSearchParams();
@@ -13,19 +14,7 @@ const Shop = () => {
     const activeCategory = searchParams.get("category") || "all";
     const sort = searchParams.get("sort") || "featured";
 
-    const visibleProducts = useMemo(() => {
-        let result = products.filter((product) => {
-            const matchesCategory = activeCategory === "all" || product.category === activeCategory;
-            const matchesQuery = `${product.name} ${product.categoryLabel} ${product.description}`.toLowerCase().includes(query.trim().toLowerCase());
-            const matchesPrice = priceCap === "all" || product.price <= Number(priceCap);
-            const matchesRating = !topRated || product.rating >= 4.8;
-            return matchesCategory && matchesQuery && matchesPrice && matchesRating;
-        });
-        if (sort === "price-low") result = [...result].sort((a, b) => a.price - b.price);
-        if (sort === "price-high") result = [...result].sort((a, b) => b.price - a.price);
-        if (sort === "popular") result = [...result].sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
-        return result;
-    }, [activeCategory, priceCap, query, sort, topRated]);
+    const visibleProducts = useMemo(() => filterProducts(products, { category: activeCategory, priceCap, query, sort, topRated }), [activeCategory, priceCap, query, sort, topRated]);
 
     const updateParam = (key, value, fallback) => {
         const next = new URLSearchParams(searchParams);

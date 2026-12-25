@@ -4,6 +4,7 @@ import { Box, Button, Container, Heading, Link, Text } from "@chakra-ui/react";
 import { ArrowLeft, ArrowRight, Minus, Plus, ShoppingBag, Tag, Trash2 } from "lucide-react";
 import { useStore } from "../../context/StoreContext";
 import { formatPrice, products } from "../../data/products";
+import { calculateCartTotals } from "../../domain/pricing";
 
 const Cart = () => {
     const { cart, setCart } = useStore();
@@ -12,10 +13,7 @@ const Cart = () => {
     const [promoMessage, setPromoMessage] = useState("");
     const navigate = useNavigate();
     const lines = useMemo(() => cart.map((item) => ({ ...item, product: products.find((product) => product.id === item.productId) })).filter((item) => item.product), [cart]);
-    const subtotal = lines.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
-    const discount = promoApplied ? Math.round(subtotal * 0.1 * 100) / 100 : 0;
-    const shipping = subtotal - discount >= 75 || subtotal === 0 ? 0 : 7;
-    const total = subtotal - discount + shipping;
+    const { subtotal, discount, shipping, total } = calculateCartTotals(lines, { promoPercent: promoApplied ? 10 : 0 });
 
     const changeQuantity = (key, delta) => setCart((current) => current.map((item) => item.key === key ? { ...item, quantity: Math.max(1, Math.min(20, item.quantity + delta)) } : item));
     const removeItem = (key) => setCart((current) => current.filter((item) => item.key !== key));
