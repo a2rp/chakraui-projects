@@ -8,7 +8,7 @@ import { chromium } from "playwright";
 const projectRoot = fileURLToPath(new URL("../", import.meta.url));
 const screenshotDir = join(projectRoot, "screenshots");
 const baseUrl = "http://127.0.0.1:4179";
-const server = spawn(process.execPath, [join(projectRoot, "node_modules/vite/bin/vite.js"), "--host", "127.0.0.1", "--port", "4179", "--strictPort"], { cwd: projectRoot, stdio: "ignore", windowsHide: true });
+const server = spawn(process.execPath, [join(projectRoot, "node_modules/vite/bin/vite.js"), "--host", "127.0.0.1", "--port", "4179", "--strictPort", "--bypass-lock"], { cwd: projectRoot, stdio: "ignore", windowsHide: true });
 let browser;
 
 const waitForServer = async () => {
@@ -38,8 +38,13 @@ try {
 
     await page.goto(`${baseUrl}/`, { waitUntil: "domcontentloaded" });
     await page.locator(".home-hero").waitFor();
+    const footerLinks = page.locator(".footer-links").first();
+    assert.equal(await footerLinks.getByRole("link", { name: "Home", exact: true }).getAttribute("href"), "/", "footer Home should link to the storefront");
+    assert.equal(await footerLinks.getByRole("link", { name: "Shop", exact: true }).getAttribute("href"), "/shop", "footer Shop should link to the full catalog");
     await capture(page, "../screenshot.png");
     await capture(page, "home.png");
+    await page.locator(".site-footer").scrollIntoViewIfNeeded();
+    await capture(page, "footer.png", false);
 
     await page.goto(`${baseUrl}/shop?category=home`, { waitUntil: "domcontentloaded" });
     await page.locator(".product-card").first().waitFor();

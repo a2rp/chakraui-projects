@@ -9,7 +9,7 @@ Northstar Market is a frontend-only, multi-route storefront demo built with Chak
 
 ## Features
 
-- Responsive Northstar Market storefront with shared brand logo, light/dark theme, mobile navigation, active route state, and a footer credit linking to Ashish Ranjan’s website.
+- Responsive Northstar Market storefront with shared brand logo, light/dark theme, mobile navigation, active route state, and distinct footer Home (`/`) and Shop (`/shop`) links plus a credit linking to Ashish Ranjan's website.
 - Home page with editorial hero, collection shortcuts, featured products, and shop links.
 - Searchable catalog with category, maximum price, and highly-rated filters; featured, popularity, and price sorting; result counts and an empty state.
 - Product detail pages with product information, color and size options, quantity controls, stock notes, related products, wishlist, and add-to-bag behavior.
@@ -58,11 +58,13 @@ npm run test:e2e
 
 ## Screenshots
 
-### Home and shopping
+### Home, shopping, and footer
 
 ![Home page](screenshots/home.png)
 
 ![Shop catalog](screenshots/shop.png)
+
+![Footer navigation with separate Home and Shop destinations](screenshots/footer.png)
 
 ![Product detail](screenshots/product-detail.png)
 
