@@ -293,6 +293,33 @@ img { display: block; max-width: 100%; }
 .checkout-summary-item { margin-bottom: 12px; }
 .checkout-summary .summary-row { font-size: 10px; }
 .checkout-summary .safe-note { text-align: center; }
+.confirmation-card { padding: clamp(20px, 5vw, 48px); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+.confirmation-check { display: grid; width: 52px; height: 52px; place-items: center; margin-bottom: 19px; border-radius: 50%; background: #e1ece1; color: #355849; }
+:root[data-theme="dark"] .confirmation-check { background: #304035; color: #c5ddc8; }
+.confirmation-card h1 { margin-top: 8px; font-family: Manrope, sans-serif; font-size: clamp(32px, 5vw, 48px); font-weight: 600; letter-spacing: -.06em; }
+.confirmation-lede { margin-top: 7px; color: var(--muted); font-size: 12px; }
+.order-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 23px; padding: 16px; border-radius: 8px; background: var(--surface-soft); }
+.order-meta > div { display: flex; flex-direction: column; gap: 4px; }
+.order-meta span { color: var(--muted); font-size: 9px; }
+.order-meta strong { font-size: 11px; }
+.confirmation-progress { display: flex; align-items: center; gap: 10px; margin: 28px 0; }
+.confirmation-progress > span:not(.progress-line) { display: grid; width: 37px; height: 37px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--surface-soft); color: var(--green-dark); }
+.confirmation-progress > div { display: flex; flex-direction: column; gap: 3px; }
+.confirmation-progress strong { font-size: 10px; }
+.confirmation-progress small { color: var(--muted); font-size: 9px; }
+.progress-line { height: 1px; flex: 1; background: var(--line); }
+.confirmation-items { padding: 17px; border: 1px solid var(--line); border-radius: 9px; }
+.confirmation-items h2 { margin-bottom: 7px; font-family: Manrope, sans-serif; }
+.confirmation-item { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.confirmation-item img { width: 48px; height: 50px; border-radius: 5px; object-fit: cover; }
+.confirmation-item span { display: flex; flex: 1; flex-direction: column; gap: 3px; }
+.confirmation-item strong, .confirmation-item b { font-size: 10px; }
+.confirmation-item small { color: var(--muted); font-size: 9px; }
+.confirmation-address { margin-top: 15px; color: var(--muted); font-size: 10px; }
+.confirmation-demo { margin-top: 16px; padding: 11px; border-left: 2px solid var(--accent); background: var(--surface-soft); color: var(--muted); font-size: 10px; line-height: 1.6; }
+.confirmation-actions { display: flex; align-items: center; gap: 15px; margin-top: 23px; }
+.confirmation-actions button a { display: inline-flex; align-items: center; gap: 8px; }
+.confirmation-actions > a:last-child { color: var(--muted); font-size: 10px; }
 
 @media (max-width: 767px) {
     .announcement { min-height: 31px; font-size: 10px; }
@@ -320,6 +347,8 @@ img { display: block; max-width: 100%; }
     .wishlist-heading { align-items: flex-start; flex-direction: column; }
     .checkout-layout { grid-template-columns: 1fr; gap: 15px; }
     .checkout-summary { grid-row: 1; }
+    .order-meta { grid-template-columns: 1fr 1fr; }
+    .order-meta > div:last-child { grid-column: 1 / -1; }
     .shop-layout { grid-template-columns: 1fr; gap: 18px; }
     .shop-sidebar { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
     .filter-title { grid-column: 1 / -1; }
@@ -348,6 +377,10 @@ img { display: block; max-width: 100%; }
     .checkout-step { flex-direction: column; align-items: flex-start; gap: 5px; font-size: 9px; }
     .checkout-step:not(:last-child)::after { top: 15px; right: 4px; left: 38px; }
     .checkout-actions { justify-content: space-between; }
+    .confirmation-progress { gap: 6px; }
+    .confirmation-progress > span:not(.progress-line) { width: 30px; height: 30px; }
+    .confirmation-progress small { max-width: 84px; }
+    .confirmation-actions { align-items: flex-start; flex-direction: column; }
     .cart-title-note { font-size: 14px; }
     .cart-lines { padding: 0 11px; }
     .cart-table-head { display: none; }
