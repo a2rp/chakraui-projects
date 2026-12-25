@@ -1,111 +1,37 @@
 const navigation = [
-    {
-        path: "/",
-        label: "Home",
-        load: () => import("./pages/home"),
-    },
-    {
-        path: "/about",
-        label: "About",
-        load: () => import("./pages/about"),
-    },
-    {
-        path: "/services",
-        label: "Services",
-        load: () => import("./pages/services"),
-
-        children: [
-            {
-                path: "/services/web-development",
-                label: "Web Development",
-                load: () => import("./pages/serviceDetails"),
-
-                children: [
-                    {
-                        path: "/services/web-development/frontend",
-                        label: "Frontend",
-                        load: () => import("./pages/serviceDetails"),
-
-                        children: [
-                            {
-                                path: "/services/web-development/frontend/react",
-                                label: "React",
-                                load: () => import("./pages/serviceDetails"),
-                            },
-                            {
-                                path: "/services/web-development/frontend/css",
-                                label: "CSS",
-                                load: () => import("./pages/serviceDetails"),
-                            },
-                        ],
-                    },
-                    {
-                        path: "/services/web-development/backend",
-                        label: "Backend",
-                        load: () => import("./pages/serviceDetails"),
-                    },
-                ],
-            },
-            {
-                path: "/services/mobile-development",
-                label: "Mobile Development",
-                load: () => import("./pages/serviceDetails"),
-            },
-        ],
-    },
-    {
-        path: "/contact",
-        label: "Contact",
-        load: () => import("./pages/contact"),
-    },
+    { path: "/", label: "Overview", icon: "overview" },
+    { path: "/projects", label: "Projects", icon: "projects" },
+    { path: "/projects/prj-northstar/board", label: "Sprint board", icon: "board" },
+    { path: "/issues", label: "Issues", icon: "issues" },
+    { path: "/reports", label: "Reports", icon: "reports" },
+    { path: "/team", label: "Team", icon: "team" },
+    { path: "/settings", label: "Settings", icon: "settings" },
 ];
-
-const flattenRoutes = (items) =>
-    items.flatMap(({ children = [], ...item }) => [
-        ...(item.path && item.load ? [item] : []),
-        ...flattenRoutes(children),
-    ]);
 
 export const config = {
     website: {
-        name: "Website",
-        description: "A multipage React application.",
+        name: "Taskflow",
+        description: "A calm workspace for planning projects and moving team work forward.",
     },
-
     assets: {
         favicon: `${import.meta.env.BASE_URL}favicon.ico`,
         logo: `${import.meta.env.BASE_URL}logo.png`,
         preview: `${import.meta.env.BASE_URL}preview.png`,
     },
-
     developer: {
         name: "Ashish Ranjan",
-        username: "a2rp",
-        email: "ash.ranjan09@gmail.com",
-
-        links: {
-            portfolio: "https://www.ashishranjan.net",
-            github: "https://github.com/a2rp",
-            repositories: "https://github.com/a2rp?tab=repositories",
-            linkedin: "https://www.linkedin.com/in/aashishranjan",
-            facebook: "https://www.facebook.com/theash.ashish",
-            youtube: "https://www.youtube.com/@ashishranjan-ashz",
-            codepen: "https://codepen.io/ash1198",
-        },
-
-        support: {
-            page: "https://a2rp-donation-page.netlify.app",
-            buyMeACoffee: "https://buymeacoffee.com/a2rp",
-            patreon: "https://www.patreon.com/a2rp",
-        },
+        links: { portfolio: "https://www.ashishranjan.net" },
     },
-
     navigation,
-
-    routes: flattenRoutes(navigation),
-
-    settings: {
-        goTopThreshold: 300,
-        headerScrollThreshold: 72,
-    },
+    routes: [
+        { path: "/", label: "Overview", load: () => import("./pages/home") },
+        { path: "/projects", label: "Projects", load: () => import("./pages/projects") },
+        { path: "/projects/:projectId", label: "Project details", load: () => import("./pages/projectDetails") },
+        { path: "/projects/:projectId/board", label: "Sprint board", load: () => import("./pages/board") },
+        { path: "/issues", label: "Issues", load: () => import("./pages/issues") },
+        { path: "/issues/:issueId", label: "Issue details", load: () => import("./pages/issueDetails") },
+        { path: "/reports", label: "Reports", load: () => import("./pages/reports") },
+        { path: "/team", label: "Team", load: () => import("./pages/team") },
+        { path: "/settings", label: "Settings", load: () => import("./pages/settings") },
+    ],
 };
