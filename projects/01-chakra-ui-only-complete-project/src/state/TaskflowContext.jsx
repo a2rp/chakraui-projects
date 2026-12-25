@@ -20,6 +20,7 @@ export function TaskflowProvider({ children }) {
         deleteIssue: (issueId) => setState((current) => ({ ...current, issues: current.issues.filter((issue) => issue.id !== issueId) })),
         addProject: (project) => setState((current) => ({ ...current, projects: [project, ...current.projects] })),
         updateProject: (projectId, changes) => setState((current) => ({ ...current, projects: current.projects.map((project) => project.id === projectId ? { ...project, ...changes } : project) })),
+        deleteProject: (projectId) => setState((current) => ({ ...current, projects: current.projects.filter((project) => project.id !== projectId), issues: current.issues.filter((issue) => issue.projectId !== projectId) })),
     }), [state]);
 
     return <TaskflowContext.Provider value={value}>{children}</TaskflowContext.Provider>;
