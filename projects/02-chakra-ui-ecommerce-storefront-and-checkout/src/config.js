@@ -20,7 +20,7 @@ export const config = {
     ],
     routes: [
         { path: "/", label: "Home", load: () => import("./pages/home") },
-        { path: "/shop", label: "Shop", load: () => import("./pages/placeholder") },
+        { path: "/shop", label: "Shop", load: () => import("./pages/shop") },
         { path: "/product/:slug", label: "Product", load: () => import("./pages/placeholder") },
         { path: "/cart", label: "Your bag", load: () => import("./pages/placeholder") },
         { path: "/checkout", label: "Checkout", load: () => import("./pages/placeholder") },
