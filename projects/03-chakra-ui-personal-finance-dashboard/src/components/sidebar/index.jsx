@@ -1,6 +1,6 @@
-import { Box, Link, Text } from "@chakra-ui/react";
+import { Box, Button, Link, Text } from "@chakra-ui/react";
 import { NavLink, useLocation } from "react-router-dom";
-import { ArrowLeftRight, ChartNoAxesCombined, LayoutDashboard, Landmark, Settings2, WalletCards } from "lucide-react";
+import { ArrowLeftRight, ChartNoAxesCombined, LayoutDashboard, Landmark, Settings2, WalletCards, X } from "lucide-react";
 import { config } from "../../config";
 
 const iconMap = {
@@ -31,15 +31,15 @@ const Brand = () => <Link as={NavLink} to="/" className="sidebar-brand" aria-lab
     <span><strong>northstar</strong><small>finance</small></span>
 </Link>;
 
-const Sidebar = ({ mobileOpen, onNavigate }) => <>
+const Sidebar = ({ mobileOpen, mobileMenuRef, onNavigate }) => <>
     <Box as="aside" className="desktop-sidebar" aria-label="Sidebar">
         <Brand />
         <Navigation />
         <Box className="sidebar-account"><span className="avatar">AR</span><span><strong>Ashish Ranjan</strong><small>Personal account</small></span></Box>
     </Box>
     {mobileOpen && <Box className="mobile-sidebar-backdrop" onClick={onNavigate}>
-        <Box as="aside" className="mobile-sidebar" role="dialog" aria-modal="true" aria-label="Mobile navigation" onClick={(event) => event.stopPropagation()}>
-            <Brand />
+        <Box as="aside" ref={mobileMenuRef} id="mobile-navigation" className="mobile-sidebar" role="dialog" aria-modal="true" aria-label="Mobile navigation" tabIndex={-1} onClick={(event) => event.stopPropagation()}>
+            <div className="mobile-sidebar-heading"><Brand /><Button className="icon-button" variant="ghost" aria-label="Close navigation menu" onClick={onNavigate}><X size={19} /></Button></div>
             <Navigation onNavigate={onNavigate} />
             <Box className="sidebar-account"><span className="avatar">AR</span><span><strong>Ashish Ranjan</strong><small>Personal account</small></span></Box>
         </Box>

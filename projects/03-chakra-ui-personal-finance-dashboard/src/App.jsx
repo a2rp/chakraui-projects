@@ -12,14 +12,33 @@ import styles from "./App.module.css";
 const App = () => {
     const [menuOpen, setMenuOpen] = useState(false);
     const menuTrigger = useRef(null);
+    const mobileMenu = useRef(null);
 
     useEffect(() => {
         if (!menuOpen) return undefined;
         const trigger = menuTrigger.current;
+        const menu = mobileMenu.current;
         const previousOverflow = document.body.style.overflow;
         document.body.style.overflow = "hidden";
+        menu?.querySelector("button, a")?.focus();
         const closeOnEscape = (event) => {
-            if (event.key === "Escape") setMenuOpen(false);
+            if (event.key === "Escape") {
+                event.preventDefault();
+                setMenuOpen(false);
+            }
+            if (event.key === "Tab" && menu) {
+                const items = [...menu.querySelectorAll('a[href], button:not([disabled])')];
+                if (!items.length) return;
+                const first = items[0];
+                const last = items.at(-1);
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
         };
         window.addEventListener("keydown", closeOnEscape);
         return () => {
@@ -39,9 +58,9 @@ const App = () => {
         <Box className={styles.shell}>
             <ScrollToTop />
             <DocumentTitle />
-            <Sidebar mobileOpen={menuOpen} onNavigate={() => setMenuOpen(false)} />
+            <Sidebar mobileOpen={menuOpen} mobileMenuRef={mobileMenu} onNavigate={() => setMenuOpen(false)} />
             <Box className={styles.workspace}>
-                <Header menuTrigger={menuTrigger} onOpenMenu={() => setMenuOpen(true)} />
+                <Header menuTrigger={menuTrigger} menuOpen={menuOpen} onOpenMenu={() => setMenuOpen(true)} />
                 <Box as="main" className={styles.main} id="main-content">
                     <AppRoutes />
                 </Box>
