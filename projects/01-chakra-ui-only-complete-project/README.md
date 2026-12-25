@@ -2,6 +2,8 @@
 
 Taskflow is a responsive, frontend-only project and sprint workspace built with React, Vite, React Router, and Chakra UI. It is a learning project for composing Chakra components into a realistic multi-route product interface.
 
+![Taskflow overview dashboard](screenshot.png)
+
 ## Features
 
 - Responsive workspace shell with desktop sidebar and mobile navigation.
@@ -17,6 +19,36 @@ Taskflow is a responsive, frontend-only project and sprint workspace built with 
 - Workspace name, theme, notification preferences, and demo data reset controls.
 - Keyboard-friendly search, help, activity panels, and modal dialogs.
 - Changes are stored in browser `localStorage`; no backend or sign-in is required.
+
+## Screenshots
+
+The screenshots below were captured from the local app after the current build.
+
+<details>
+<summary>Project directory and project details</summary>
+
+<img src="screenshots/projects.png" alt="Taskflow project directory" width="720" />
+<img src="screenshots/project-detail.png" alt="Taskflow project detail" width="720" />
+
+</details>
+
+<details>
+<summary>Sprint board and issue workflows</summary>
+
+<img src="screenshots/sprint-board.png" alt="Taskflow sprint board" width="720" />
+<img src="screenshots/issues.png" alt="Taskflow issue register" width="720" />
+<img src="screenshots/issue-detail.png" alt="Taskflow issue details" width="720" />
+
+</details>
+
+<details>
+<summary>Reports, team, and settings</summary>
+
+<img src="screenshots/reports.png" alt="Taskflow reports" width="720" />
+<img src="screenshots/team.png" alt="Taskflow team management" width="720" />
+<img src="screenshots/settings.png" alt="Taskflow settings" width="720" />
+
+</details>
 
 ## Routes
 
