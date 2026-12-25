@@ -57,6 +57,7 @@ export default function App() {
     const menuButtonRef = useRef(null);
     const closeMenu = () => setMobileOpen(false);
     useEffect(() => {
+        const trigger = menuButtonRef.current;
         if (!mobileOpen) return undefined;
         closeButtonRef.current?.focus();
         const onKeyDown = (event) => {
@@ -65,7 +66,7 @@ export default function App() {
         window.addEventListener("keydown", onKeyDown);
         return () => {
             window.removeEventListener("keydown", onKeyDown);
-            menuButtonRef.current?.focus();
+            trigger?.focus();
         };
     }, [mobileOpen]);
     return <Flex minH="100dvh" bg="bg.subtle" color="fg">

@@ -2,11 +2,13 @@ import { useMemo, useState } from "react";
 import { Box, Button, Flex, Grid, HStack, Input, Text, VStack } from "@chakra-ui/react";
 import { Mail, Plus, Search, Trash2, UserRound } from "lucide-react";
 import { useTaskflow } from "../../state/taskflowContext";
+import { useToast } from "../../state/toastContext";
 
 const colors = ["blue", "purple", "green", "orange", "teal", "pink"];
 
 export default function Team() {
     const { members, issues, addMember, updateMember, deleteMember } = useTaskflow();
+    const { notify } = useToast();
     const [query, setQuery] = useState("");
     const [dialog, setDialog] = useState(null);
     const [name, setName] = useState("");
@@ -21,6 +23,7 @@ export default function Team() {
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError("Enter a valid email address.");
         if (dialog) updateMember(dialog.id, { name: name.trim(), email: email.trim(), role: role.trim() || "Team member", initials: name.trim().split(/\s+/).map((word) => word[0]).join("").slice(0, 2).toUpperCase() });
         else addMember({ id: `usr-${Date.now()}`, name: name.trim(), email: email.trim(), role: role.trim() || "Team member", initials: name.trim().split(/\s+/).map((word) => word[0]).join("").slice(0, 2).toUpperCase(), color: colors[members.length % colors.length] });
+        notify(dialog ? "Team member updated." : "Team member added.");
         setDialog(null);
     };
     return <VStack align="stretch" gap="6"><Flex justify="space-between" align={{ base: "start", md: "center" }} gap="4" direction={{ base: "column", md: "row" }}><Box><Text fontSize="sm" color="fg.muted">Workspace / Team</Text><Text as="h1" mt="2" fontSize="3xl" fontWeight="700">Team members</Text><Text mt="2" color="fg.muted">Manage your demo workspace and see each person’s open work.</Text></Box><Button colorPalette="blue" onClick={() => open()}><Plus size={17} />Add member</Button></Flex>

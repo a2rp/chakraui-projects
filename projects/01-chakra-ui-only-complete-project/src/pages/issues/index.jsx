@@ -4,9 +4,11 @@ import { Box, Button, Flex, HStack, Input, Link, Text, VStack } from "@chakra-ui
 import { CalendarDays, Circle, Clock3, Plus, Search } from "lucide-react";
 import { issueStatuses, priorities } from "../../data/demoData";
 import { useTaskflow } from "../../state/taskflowContext";
+import { useToast } from "../../state/toastContext";
 
 export default function Issues() {
     const { issues, projects, members, addIssue, updateIssue } = useTaskflow();
+    const { notify } = useToast();
     const [query, setQuery] = useState("");
     const [status, setStatus] = useState("All statuses");
     const [priority, setPriority] = useState("All priorities");
@@ -28,6 +30,7 @@ export default function Issues() {
         if (!project) return setError("Create a project before adding an issue.");
         const numeric = issues.filter((issue) => issue.projectId === project.id).length + 1;
         addIssue({ id: `${project.key}-${200 + numeric}`, projectId: project.id, title: title.trim(), description: "", status: "To do", priority: issuePriority, assigneeId: null, labels: [], dueDate: "", estimate: 1, sprint: "Sprint 12", createdAt: new Date().toISOString().slice(0, 10), comments: [] });
+        notify("Issue created and saved.");
         setTitle(""); setError(""); setCreating(false);
     };
     const iconFor = (item) => item === "Done" ? Circle : Clock3;

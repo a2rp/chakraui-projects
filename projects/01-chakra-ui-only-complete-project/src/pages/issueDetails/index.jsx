@@ -4,11 +4,13 @@ import { Box, Button, Flex, HStack, Input, Link, Text, Textarea, VStack } from "
 import { ArrowLeft, CalendarDays, MessageCircle, Paperclip, Send } from "lucide-react";
 import { issueStatuses, priorities } from "../../data/demoData";
 import { useTaskflow } from "../../state/taskflowContext";
+import { useToast } from "../../state/toastContext";
 
 export default function IssueDetails() {
     const { issueId } = useParams();
     const navigate = useNavigate();
     const { issues, projects, members, updateIssue, deleteIssue } = useTaskflow();
+    const { notify } = useToast();
     const issue = issues.find((item) => item.id === issueId);
     const project = projects.find((item) => item.id === issue?.projectId);
     const [comment, setComment] = useState("");
@@ -20,6 +22,7 @@ export default function IssueDetails() {
         if (!comment.trim()) return setError("Write a comment first.");
         const entry = { id: `c-${Date.now()}`, author: "Ashish Ranjan", text: comment.trim(), at: new Date().toISOString() };
         updateIssue(issue.id, { comments: [...(issue.comments || []), entry] });
+        notify("Comment added.");
         setComment(""); setError("");
     };
     return <VStack align="stretch" gap="6" maxW="1100px" mx="auto">
