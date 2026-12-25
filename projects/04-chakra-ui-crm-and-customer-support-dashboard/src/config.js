@@ -68,8 +68,8 @@ const flattenRoutes = (items) =>
 
 export const config = {
     website: {
-        name: "Website",
-        description: "A multipage React application.",
+        name: "Northstar Support",
+        description: "Customer and support workspace for Northstar Studio.",
     },
 
     assets: {
