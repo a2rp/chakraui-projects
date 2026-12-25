@@ -34,6 +34,16 @@ Northstar Market is a frontend-only, multi-route storefront with a searchable ca
 - **Project README:** [Features, routes, demo details, and screenshots](projects/02-chakra-ui-ecommerce-storefront-and-checkout/README.md)
 - **Live URL:** [02-chakra-ui-ecommerce-storefront-a.vercel.app](https://02-chakra-ui-ecommerce-storefront-a.vercel.app)
 
+### 03 - Chakra UI Personal Finance Dashboard
+
+Northstar Finance is a frontend-only, multi-route money workspace with transaction management, editable category budgets, account balances and demo transfers, cash-flow reports, CSV export, browser-local settings, and responsive light/dark layouts.
+
+![Northstar Finance dashboard overview](projects/03-chakra-ui-personal-finance-dashboard/screenshot.png)
+
+- **Project folder:** [`projects/03-chakra-ui-personal-finance-dashboard`](projects/03-chakra-ui-personal-finance-dashboard)
+- **Project README:** [Features, routes, demo details, and fresh screenshots](projects/03-chakra-ui-personal-finance-dashboard/README.md)
+- **Live URL:** Pending deployment
+
 ## Run locally
 
 ```bash
