@@ -1,21 +1,62 @@
-.wrapper {
-    width: 100%;
-
-    > .container {
-        max-width: var(--container-width);
-        margin: 0 auto;
-        padding: 48px var(--container-padding);
-
-        > .title {
-            font-size: 36px;
-            font-weight: 700;
-            color: var(--color-primary);
-            margin-bottom: 16px;
-        }
-
-        > .description {
-            font-size: 16px;
-            color: var(--color-text-muted);
-        }
-    }
+.page { display: grid; gap: 22px; }
+.pageHeading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+.eyebrow { margin-bottom: 5px; color: var(--muted); font-size: 11px; font-weight: 650; }
+.title { font-size: clamp(25px, 3vw, 31px); letter-spacing: -.04em; }
+.subtitle { margin-top: 5px; color: var(--muted); font-size: 13px; }
+.metricGrid { width: 100%; }
+.metricCard { min-height: 156px; padding: 17px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+.metricIcon { display: grid; width: 36px; height: 36px; place-items: center; margin-bottom: 12px; border-radius: 10px; }
+.metricIcon.blue { color: #3979d7; background: #eaf2ff; }
+.metricIcon.purple { color: #7664e8; background: #f0edff; }
+.metricIcon.green { color: #16835d; background: #e8f7f0; }
+.metricIcon.orange { color: #c77b30; background: #fff2e4; }
+.metricLabel { color: var(--muted); font-size: 11px; font-weight: 600; }
+.metricValueRow { display: flex; align-items: baseline; gap: 9px; margin-top: 1px; }
+.metricValueRow strong { font-size: 25px; letter-spacing: -.04em; }
+.metricChange { color: var(--success); font-size: 10px; font-weight: 750; }
+.metricNote { margin-top: 1px; color: var(--muted); font-size: 10px; }
+.contentGrid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr); gap: 16px; }
+.lowerGrid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(290px, .8fr); gap: 16px; }
+.panel { min-width: 0; padding: 19px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+.panelHeading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.panelHeading h2 { font-size: 15px; letter-spacing: -.02em; }
+.panelHeading p { margin-top: 3px; color: var(--muted); font-size: 10px; }
+.headingIcon { flex: 0 0 auto; color: var(--muted); }
+.textLink, .manageLink { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.courseList { display: grid; margin-top: 16px; }
+.courseRow { display: grid; grid-template-columns: 36px minmax(110px, 1fr) minmax(110px, .7fr); align-items: center; gap: 11px; padding: 13px 0; border-top: 1px solid var(--line); }
+.courseMark { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 10px; color: var(--course-color); background: color-mix(in srgb, var(--course-color) 12%, transparent); }
+.courseInfo, .courseProgress { display: grid; min-width: 0; gap: 4px; }
+.courseInfo strong { overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.courseInfo span, .courseProgress span { color: var(--muted); font-size: 9px; }
+.courseProgress > div:first-child { display: flex; align-items: center; justify-content: space-between; }
+.courseProgress strong { font-size: 10px; }
+.progressTrack { height: 5px; overflow: hidden; border-radius: 10px; background: var(--soft); }
+.progressTrack span { display: block; height: 100%; border-radius: inherit; }
+.sessionList { display: grid; margin-top: 13px; }
+.session { display: grid; grid-template-columns: 61px 8px 1fr; align-items: center; gap: 10px; min-height: 55px; border-top: 1px solid var(--line); }
+.session time { color: var(--muted); font-size: 10px; font-weight: 650; }
+.sessionDot { width: 7px; height: 7px; border-radius: 50%; }
+.sessionDot.purple { background: #8673ec; }.sessionDot.blue { background: #4388dd; }.sessionDot.orange { background: #db8d47; }
+.session div:last-child { display: grid; gap: 2px; }
+.session strong { font-size: 10px; }
+.session div span { color: var(--muted); font-size: 9px; }
+.activityList { display: grid; margin-top: 13px; }
+.activity { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 53px; border-top: 1px solid var(--line); }
+.activityAvatar { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; font-size: 9px; font-weight: 750; }
+.activityAvatar.lavender { color: #7259d5; background: #efebff; }.activityAvatar.blue { color: #3275c8; background: #eaf2ff; }.activityAvatar.green { color: #18825f; background: #e7f7ef; }
+.activity p { color: var(--muted); font-size: 10px; line-height: 1.5; }.activity p strong { color: var(--text); }.activity p span { font-size: 9px; }
+.activity time { color: var(--muted); font-size: 9px; white-space: nowrap; }
+.snapshot { display: grid; gap: 1px; margin-top: 18px; }.snapshot strong { font-size: 28px; letter-spacing: -.04em; }.snapshot span { color: var(--muted); font-size: 10px; }
+.snapshotBars { display: flex; height: 8px; gap: 3px; overflow: hidden; margin-top: 14px; border-radius: 9px; }.snapshotBars span { border-radius: inherit; background: #38a982; }.snapshotBars span:nth-child(2) { background: #e4aa50; }.snapshotBars span:nth-child(3) { background: #e47782; }
+.snapshotLegend { display: grid; gap: 7px; margin: 13px 0 15px; }.snapshotLegend span { display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; }.snapshotLegend b { color: var(--text); }
+.manageLink { padding-top: 12px; border-top: 1px solid var(--line); }
+@media (max-width: 1050px) { .contentGrid, .lowerGrid { grid-template-columns: 1fr; } }
+@media (max-width: 620px) {
+    .pageHeading { align-items: flex-start; flex-direction: column; }
+    .pageHeading button { width: 100%; }
+    .courseRow { grid-template-columns: 35px minmax(0, 1fr); }
+    .courseProgress { grid-column: 2; }
+    .activity { grid-template-columns: 30px 1fr; padding: 8px 0; }
+    .activity time { grid-column: 2; margin-top: -10px; }
 }
