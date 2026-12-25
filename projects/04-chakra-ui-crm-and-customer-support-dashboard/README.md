@@ -1,117 +1,92 @@
-# Basic Structure - Multipage React Router
+# Chakra UI CRM and Customer Support Dashboard
 
-A reusable multipage React starter built with Vite, React Router, and CSS Modules. Designed to provide a clean, scalable foundation for modern React applications.
+A responsive, multi-route customer operations dashboard built with React, Chakra UI v3, and React Router. This is a frontend-only demo: customer and ticket changes are saved in the current browser with `localStorage`; no backend or account is required.
+
+**Repository:** [a2rp/chakraui-projects](https://github.com/a2rp/chakraui-projects/tree/main/projects/04-chakra-ui-crm-and-customer-support-dashboard)  
+**Live demo:** Deployment pending
+
+## Screenshots
+
+### Overview
+
+![Northstar Support overview dashboard](./screenshots/01-overview.png)
+
+### Customer directory
+
+![Customer search, filters, and customer list](./screenshots/02-customers.png)
+
+### Customer details
+
+![Customer profile, account value, and support history](./screenshots/03-customer-details.png)
+
+### Support ticket queue
+
+![Support ticket queue with status, priority, and assignee filters](./screenshots/04-tickets.png)
+
+### Ticket details
+
+![Ticket detail and status update controls](./screenshots/05-ticket-details.png)
+
+### Reports
+
+![Customer value and support status reports](./screenshots/06-reports.png)
+
+### Settings
+
+![Workspace preferences and demo data reset](./screenshots/07-settings.png)
+
+### Mobile navigation
+
+![Responsive mobile navigation drawer](./screenshots/08-mobile-navigation.png)
 
 ## Features
 
-- React Router navigation
-- Lazy-loaded pages with Suspense
-- Responsive header and footer
-- Mobile navigation menu
-- Sticky header with scroll direction detection
-- Automatic scroll to top on navigation
-- Floating back-to-top button
-- Dynamic document titles
-- Centralized application configuration
-- Global CSS reset and theme variables
-- Nested CSS Modules
-- Custom loading component
-- Error boundary
-- Custom 404 page
-- Basic SEO and social media metadata
-- Vercel deployment configuration
+- Dashboard overview with customer, account health, ticket, and value metrics, plus recent activity and a support queue.
+- Customer directory with search, status filters, add, edit, delete, and customer profile details.
+- Ticket queue with subject/customer search and status, priority, and assignee filters.
+- Ticket create, detail, assignment, priority and status updates, and delete workflows.
+- Reports for customer value by plan and ticket status, with a downloadable CSV export.
+- Light/dark theme preference, confirmed demo-data reset, fixed desktop sidebar, and small-screen navigation drawer.
+- Local browser persistence, responsive layouts, keyboard dismissal for overlays, and empty states.
 
-## Tech Stack
+## Routes
 
-- React
-- Vite
-- React Router
-- React Icons
-- CSS Modules
-- ESLint
+| Route | Page |
+| --- | --- |
+| `/` | Overview |
+| `/customers` | Customer directory |
+| `/customers/:customerId` | Customer profile and support history |
+| `/tickets` | Searchable support queue |
+| `/tickets/:ticketId` | Ticket details and workflow controls |
+| `/reports` | Customer and support reports |
+| `/settings` | Workspace settings and demo reset |
 
-## Getting Started
+## Run locally
 
 ```bash
-git clone https://github.com/a2rp/basic_structure_multipage_react_router.git
-cd basic_structure_multipage_react_router
+cd projects/04-chakra-ui-crm-and-customer-support-dashboard
 npm install
 npm run dev
 ```
 
-## Available Scripts
+Create a production bundle with `npm run build`; `npm run preview` serves that bundle locally.
 
-| Command           | Description              |
-| ----------------- | ------------------------ |
-| `npm run dev`     | Start development server |
-| `npm run build`   | Create production build  |
-| `npm run preview` | Preview production build |
-| `npm run lint`    | Run ESLint               |
+## Verification
 
-## Project Structure
-
-```text
-public/
-├── favicon.ico
-├── logo.png
-└── preview.png
-
-src/
-├── components/
-│   ├── documentTitle/
-│   ├── errorBoundary/
-│   ├── footer/
-│   ├── goTop/
-│   ├── header/
-│   ├── loading/
-│   └── scrollToTop/
-├── pages/
-│   ├── home/
-│   ├── about/
-│   ├── services/
-│   ├── contact/
-│   └── notFound/
-├── App.jsx
-├── App.module.css
-├── AppRoutes.jsx
-├── config.js
-├── index.css
-├── main.jsx
-└── theme.css
+```bash
+npm run lint
+npm test
+npm run build
 ```
 
-## Customization
+For browser smoke tests, start the app at `http://127.0.0.1:4173` in one terminal, then run `npm run test:e2e` in another. Playwright checks customer creation and persistence, ticket creation and status updates, CSV download, and mobile navigation.
 
-- `config.js` - Application settings, navigation, assets, and developer information.
-- `theme.css` - Global design variables.
-- `index.css` - Global styles and CSS reset.
-- `AppRoutes.jsx` - Page components and route registration.
-- `public/` - Logo, favicon, and social media preview.
+Refresh the screenshots from the same local server with `npm run screenshots`. The capture script writes the PNGs into `screenshots/` using headless Chromium.
 
-## Deployment
+## Demo data
 
-The project is configured for deployment on Vercel, including SPA rewrites for React Router.
+The app starts with sample Northstar customers and support tickets. Changes are isolated to the browser running the demo. Use **Settings → Reset demo data** to restore the original sample records. This project does not connect to a server or store customer data remotely.
 
-## License
+## Credits
 
-This project is licensed under the MIT License.
-
-## Author
-
-Developed by [Ashish Ranjan](https://www.ashishranjan.net).
-
-## Links
-
-- [Portfolio](https://www.ashishranjan.net)
-- [GitHub](https://github.com/a2rp)
-- [Repositories](https://github.com/a2rp?tab=repositories)
-- [CodePen](https://codepen.io/ash1198)
-- [LinkedIn](https://www.linkedin.com/in/aashishranjan)
-- [Facebook](https://www.facebook.com/theash.ashish)
-- [YouTube](https://www.youtube.com/@ashishranjan-ashz)
-
-## Support
-
-- [Support Page](https://a2rp-donation-page.netlify.app)
-- [Buy Me a Coffee](https://buymeacoffee.com/a2rp)
-- [Patreon](https://www.patreon.com/a2rp)
+Built by [Ashish Ranjan](https://www.ashishranjan.net).
