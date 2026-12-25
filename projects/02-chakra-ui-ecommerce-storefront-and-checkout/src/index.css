@@ -282,6 +282,8 @@ html[data-theme="dark"] .chakra-button.primary-button { color: #151916 !importan
 .delivery-option b { color: var(--ink); font-size: 10px; }
 .checkout-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 23px; }
 .checkout-actions button { display: inline-flex !important; align-items: center; gap: 7px; min-height: 42px !important; padding-inline: 16px !important; font-size: 11px !important; }
+.checkout-actions .checkout-back-button { border: 1px solid var(--line) !important; background: var(--surface) !important; color: var(--ink) !important; }
+.checkout-actions .checkout-back-button:hover { background: var(--surface-soft) !important; }
 .review-block { position: relative; margin-top: 16px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; font-size: 11px; line-height: 1.7; }
 .review-label { margin-bottom: 5px; color: var(--muted); font-size: 9px; font-weight: 700; text-transform: uppercase; }
 .review-block button { position: absolute; top: 13px; right: 13px; color: var(--green-dark); font-size: 9px; font-weight: 700; }
