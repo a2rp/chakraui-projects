@@ -11,11 +11,14 @@ const iconMap = { overview: LayoutDashboard, projects: FolderKanban, board: Chec
 
 function Sidebar({ onNavigate, mobile = false, workspaceName }) {
     const location = useLocation();
+    const activePath = config.navigation
+        .filter(({ path }) => path === "/" ? location.pathname === "/" : location.pathname === path || location.pathname.startsWith(`${path}/`))
+        .sort((left, right) => right.path.length - left.path.length)[0]?.path;
     return <VStack as="nav" aria-label="Main navigation" align="stretch" gap="1" w="full">
         <Text px="3" pt="5" pb="2" fontSize="xs" fontWeight="700" color="fg.muted" letterSpacing=".12em">WORKSPACE</Text>
         {config.navigation.map(({ path, label, icon }) => {
             const Icon = iconMap[icon] || LayoutDashboard;
-            const active = path === "/" ? location.pathname === "/" : location.pathname === path || location.pathname.startsWith(`${path}/`);
+            const active = path === activePath;
             return <Link key={path} asChild _hover={{ textDecoration: "none" }}>
                 <NavLink to={path} onClick={onNavigate} aria-current={active ? "page" : undefined}>
                     <HStack px="3" py="2.5" mx="2" borderRadius="lg" gap="3" color={active ? "blue.600" : "fg"} bg={active ? "blue.subtle" : "transparent"} fontWeight={active ? "600" : "500"} _hover={{ bg: active ? "blue.subtle" : "bg.muted" }}>
