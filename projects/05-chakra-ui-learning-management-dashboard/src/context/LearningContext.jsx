@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { seedCourses, seedStudents } from "../data/learningData";
-import { LearningContext } from "./learningContext";
+import { LearningContext } from "./context";
 const COURSES_KEY = "northstar-academy-courses";
 const STUDENTS_KEY = "northstar-academy-students";
 

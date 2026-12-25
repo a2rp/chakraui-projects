@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { LearningContext } from "./learningContext";
+import { LearningContext } from "./context";
 
 export const useLearning = () => {
     const value = useContext(LearningContext);

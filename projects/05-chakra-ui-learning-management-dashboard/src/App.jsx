@@ -55,7 +55,7 @@ const App = () => {
                 <div className={styles.sidebarNote}><span className={styles.statusDot} />Learning workspace</div>
             </aside>
             {drawerOpen && <button type="button" className={styles.backdrop} aria-label="Close navigation menu" onClick={closeDrawer} />}
-            <aside className={`${styles.mobileDrawer} ${drawerOpen ? styles.drawerOpen : ""}`} aria-label="Mobile navigation" aria-hidden={!drawerOpen}>
+            <aside className={`${styles.mobileDrawer} ${drawerOpen ? styles.drawerOpen : ""}`} aria-label="Mobile navigation" aria-hidden={!drawerOpen} inert={!drawerOpen}>
                 <div className={styles.drawerHeading}>
                     <span>Navigation</span>
                     <button type="button" className={styles.iconButton} aria-label="Close menu" onClick={closeDrawer}><X size={20} /></button>
