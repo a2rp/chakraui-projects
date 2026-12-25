@@ -237,6 +237,16 @@ img { display: block; max-width: 100%; }
 .cart-empty { min-height: 340px; }
 .cart-empty button { margin-top: 18px; }
 .cart-empty button a { display: inline-flex; align-items: center; gap: 8px; }
+.wishlist-heart { position: absolute; z-index: 1; top: 10px; right: 10px; display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); }
+.wishlist-heart:hover, .wishlist-heart.saved, .wishlist-detail.saved { color: #a45f51 !important; }
+.product-image-link { position: absolute !important; inset: 0; }
+.product-image-link img { width: 100%; height: 100%; object-fit: cover; }
+.product-image-link .product-badge { z-index: 1; }
+.wishlist-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin: 10px 0 28px; }
+.wishlist-heading h1 { font-family: Manrope, sans-serif; font-size: clamp(30px, 4vw, 42px); font-weight: 600; letter-spacing: -.06em; }
+.wishlist-heading p { margin-top: 7px; color: var(--muted); font-size: 12px; }
+.wishlist-empty { min-height: 340px; }
+.wishlist-empty button { display: inline-flex !important; align-items: center; gap: 8px; margin-top: 18px; }
 
 @media (max-width: 767px) {
     .announcement { min-height: 31px; font-size: 10px; }
@@ -261,6 +271,7 @@ img { display: block; max-width: 100%; }
     .detail-info { padding-top: 0; }
     .cart-layout { grid-template-columns: 1fr; gap: 18px; }
     .order-summary { position: static; }
+    .wishlist-heading { align-items: flex-start; flex-direction: column; }
     .shop-layout { grid-template-columns: 1fr; gap: 18px; }
     .shop-sidebar { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
     .filter-title { grid-column: 1 / -1; }

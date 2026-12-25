@@ -10,7 +10,7 @@ const links = [
     { to: "/about", label: "Our story" },
 ];
 
-const Header = ({ theme, cartCount = 0, onToggleTheme }) => {
+const Header = ({ theme, cartCount = 0, wishlistCount = 0, onToggleTheme }) => {
     const [menuOpen, setMenuOpen] = useState(false);
     const location = useLocation();
 
@@ -54,7 +54,7 @@ const Header = ({ theme, cartCount = 0, onToggleTheme }) => {
                                 <RouterLink to="/shop" aria-label="Search products"><Search size={19} /></RouterLink>
                             </Button>
                             <Button className="header-icon" variant="ghost" asChild display={{ base: "none", sm: "inline-flex" }}>
-                                <RouterLink to="/wishlist" aria-label="Wishlist"><Heart size={19} /></RouterLink>
+                                <RouterLink to="/wishlist" aria-label={`Wishlist, ${wishlistCount} saved items`}><Heart size={19} />{wishlistCount > 0 && <span className="cart-count">{wishlistCount}</span>}</RouterLink>
                             </Button>
                             <Button className="header-icon cart-header" variant="ghost" asChild>
                                 <RouterLink to="/cart" aria-label={`Shopping cart, ${cartCount} items`}><ShoppingBag size={19} /><span className="cart-count">{cartCount}</span></RouterLink>

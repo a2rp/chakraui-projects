@@ -4,6 +4,7 @@ const StoreContext = createContext(null);
 
 export const StoreProvider = ({ children }) => {
     const [cart, setCart] = useState([]);
+    const [wishlist, setWishlist] = useState([]);
     const addToCart = (product, selection) => {
         const key = `${product.id}:${selection.color}:${selection.size || "one-size"}`;
         setCart((current) => {
@@ -12,7 +13,8 @@ export const StoreProvider = ({ children }) => {
             return [...current, { key, productId: product.id, quantity: Math.min(selection.quantity, product.stock), color: selection.color, size: selection.size || "One size" }];
         });
     };
-    const value = useMemo(() => ({ cart, setCart, addToCart, cartCount: cart.reduce((sum, item) => sum + item.quantity, 0) }), [cart]);
+    const toggleWishlist = (productId) => setWishlist((current) => current.includes(productId) ? current.filter((id) => id !== productId) : [...current, productId]);
+    const value = useMemo(() => ({ cart, setCart, addToCart, wishlist, toggleWishlist, cartCount: cart.reduce((sum, item) => sum + item.quantity, 0) }), [cart, wishlist]);
     return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 };
 

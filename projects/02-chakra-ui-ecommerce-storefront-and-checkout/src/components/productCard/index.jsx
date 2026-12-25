@@ -1,16 +1,24 @@
 import { Link as RouterLink } from "react-router-dom";
 import { Box, Button, Heading, HStack, Link, Text } from "@chakra-ui/react";
-import { ArrowUpRight, Star } from "lucide-react";
+import { ArrowUpRight, Heart, Star } from "lucide-react";
+import { useStore } from "../../context/StoreContext";
 import { formatPrice } from "../../data/products";
 
 const ProductCard = ({ product, compact = false }) => (
-    <Box className={`product-card${compact ? " product-card-compact" : ""}`}>
-        <Link as={RouterLink} to={`/product/${product.slug}`} className="product-image-link" aria-label={`View ${product.name}`}>
-            <Box className="product-image-wrap">
+    <ProductCardContent product={product} compact={compact} />
+);
+
+const ProductCardContent = ({ product, compact }) => {
+    const { wishlist, toggleWishlist } = useStore();
+    const saved = wishlist.includes(product.id);
+    return <Box className={`product-card${compact ? " product-card-compact" : ""}`}>
+        <Box className="product-image-wrap">
+            <Link as={RouterLink} to={`/product/${product.slug}`} className="product-image-link" aria-label={`View ${product.name}`}>
                 <img src={product.image} alt={product.name} loading="lazy" />
                 <span className="product-badge">{product.badge}</span>
-            </Box>
-        </Link>
+            </Link>
+            <button className={saved ? "wishlist-heart saved" : "wishlist-heart"} onClick={() => toggleWishlist(product.id)} aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`} aria-pressed={saved}><Heart size={17} fill={saved ? "currentColor" : "none"} /></button>
+        </Box>
         <Box className="product-card-content">
             <HStack justify="space-between" align="start" gap={2}>
                 <Box minW={0}>
@@ -24,7 +32,7 @@ const ProductCard = ({ product, compact = false }) => (
             </HStack>
             {!compact && <Button asChild className="card-quick-link" variant="outline" size="sm"><RouterLink to={`/product/${product.slug}`}>Explore item <ArrowUpRight size={14} /></RouterLink></Button>}
         </Box>
-    </Box>
-);
+    </Box>;
+};
 
 export default ProductCard;

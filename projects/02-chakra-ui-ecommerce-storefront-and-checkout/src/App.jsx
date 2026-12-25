@@ -19,7 +19,7 @@ const getInitialTheme = () => {
 
 const App = () => {
     const [theme, setTheme] = useState(getInitialTheme);
-    const { cartCount } = useStore();
+    const { cartCount, wishlist } = useStore();
 
     useEffect(() => {
         document.documentElement.dataset.theme = theme;
@@ -34,7 +34,7 @@ const App = () => {
         <div className="app-shell">
             <ScrollToTop />
             <DocumentTitle />
-            <Header theme={theme} cartCount={cartCount} onToggleTheme={() => setTheme((current) => current === "light" ? "dark" : "light")} />
+            <Header theme={theme} cartCount={cartCount} wishlistCount={wishlist.length} onToggleTheme={() => setTheme((current) => current === "light" ? "dark" : "light")} />
             <main className="main-content"><AppRoutes /></main>
             <Footer />
             <GoTop />
