@@ -27,7 +27,7 @@ const Footer = () => {
                 </Box>
                 <Box className="footer-links">
                     <Text className="footer-heading">Discover</Text>
-                    <Link as={RouterLink} to="/shop">Shop all</Link>
+                    <Link as={RouterLink} to="/shop?category=all">Shop all</Link>
                     <Link as={RouterLink} to="/shop?category=home">Home goods</Link>
                     <Link as={RouterLink} to="/shop?category=apparel">Apparel</Link>
                     <Link as={RouterLink} to="/about">Our story</Link>
