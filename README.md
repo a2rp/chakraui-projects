@@ -82,6 +82,7 @@ Forma System Studio is a frontend-only Chakra UI v3 design system playground wit
 
 - **Project folder:** [`projects/07-custom-multi-brand-design-system-and-component-kit`](projects/07-custom-multi-brand-design-system-and-component-kit)
 - **Project README:** [Features, routes, setup, and screenshots](projects/07-custom-multi-brand-design-system-and-component-kit/README.md)
+- **Live URL:** [07-custom-multi-brand-design-system.vercel.app](https://07-custom-multi-brand-design-system.vercel.app)
 
 ## Run locally
 

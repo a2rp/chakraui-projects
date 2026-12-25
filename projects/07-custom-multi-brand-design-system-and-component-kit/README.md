@@ -2,6 +2,8 @@
 
 Forma System Studio is a frontend-only Chakra UI v3 design system playground. Switch between three brand identities, preview semantic light and dark themes, and explore reusable component recipes.
 
+**Live demo:** [07-custom-multi-brand-design-system.vercel.app](https://07-custom-multi-brand-design-system.vercel.app)
+
 ![Forma System Studio overview](screenshot.png)
 
 ## Features
