@@ -54,10 +54,20 @@ Northstar Support is a frontend-only customer operations workspace with searchab
 - **Project README:** [Features, routes, setup, and all screenshots](projects/04-chakra-ui-crm-and-customer-support-dashboard/README.md)
 - **Live URL:** [04-chakra-ui-crm-and-customer-suppo.vercel.app](https://04-chakra-ui-crm-and-customer-suppo.vercel.app)
 
+### 05 - Chakra UI Learning Management Dashboard
+
+Northstar Academy is a frontend-only learning workspace with course and student management, course enrollment, learner progress tracking, progress reports with CSV export, browser-local settings, and responsive light/dark navigation.
+
+![Northstar Academy learning dashboard](projects/05-chakra-ui-learning-management-dashboard/screenshots/01-overview.png)
+
+- **Project folder:** [`projects/05-chakra-ui-learning-management-dashboard`](projects/05-chakra-ui-learning-management-dashboard)
+- **Project README:** [Features, routes, setup, and all screenshots](projects/05-chakra-ui-learning-management-dashboard/README.md)
+- **Live URL:** Deployment pending.
+
 ## Run locally
 
 ```bash
-cd projects/00-chakra-ui-learning-hub
+cd projects/05-chakra-ui-learning-management-dashboard
 npm install
 npm run dev
 ```

@@ -1,117 +1,83 @@
-# Basic Structure - Multipage React Router
+# 05 - Chakra UI Learning Management Dashboard
 
-A reusable multipage React starter built with Vite, React Router, and CSS Modules. Designed to provide a clean, scalable foundation for modern React applications.
+Northstar Academy is a frontend-only, multi-route learning workspace for managing courses, learners, enrollments, and learning progress. It uses Chakra UI, React Router, and browser-local demo data; no backend or login is required.
 
 ## Features
 
-- React Router navigation
-- Lazy-loaded pages with Suspense
-- Responsive header and footer
-- Mobile navigation menu
-- Sticky header with scroll direction detection
-- Automatic scroll to top on navigation
-- Floating back-to-top button
-- Dynamic document titles
-- Centralized application configuration
-- Global CSS reset and theme variables
-- Nested CSS Modules
-- Custom loading component
-- Error boundary
-- Custom 404 page
-- Basic SEO and social media metadata
-- Vercel deployment configuration
+- Overview dashboard with live course, learner, completion, and lesson metrics.
+- Course catalog with search, category/status filters, create/edit/delete, and lesson details.
+- Student directory with search/status filters, profiles, course enrollment, and remove/edit actions.
+- Learner progress controls; updates recalculate course completion and remain after refresh.
+- Reports for learner progress and course performance, with separate CSV exports.
+- Local profile and notification preferences, light/dark theme, and demo data reset.
+- Fixed desktop sidebar, route-aware active navigation, responsive mobile drawer, and Ashish Ranjan footer link.
+- Vercel SPA rewrite for direct multi-route navigation and refresh.
 
-## Tech Stack
+## Routes
 
-- React
-- Vite
-- React Router
-- React Icons
-- CSS Modules
-- ESLint
+| Route | Purpose |
+| --- | --- |
+| `/` | Overview dashboard |
+| `/courses` | Search, filter, and manage courses |
+| `/courses/:courseId` | Course summary and lesson outline |
+| `/students` | Learner directory and enrollment management |
+| `/students/:studentId` | Learner profile and progress controls |
+| `/reports` | Progress summaries and CSV exports |
+| `/settings` | Preferences, theme, and demo data reset |
 
-## Getting Started
+## Screenshots
+
+### Overview
+
+![Northstar Academy overview dashboard](screenshots/01-overview.png)
+
+### Courses and course details
+
+![Course catalog](screenshots/02-courses.png)
+
+![Create course form](screenshots/03-create-course.png)
+
+![Course details and curriculum](screenshots/04-course-details.png)
+
+### Students and progress
+
+![Student directory](screenshots/05-students.png)
+
+![Student enrollment form](screenshots/06-enroll-student.png)
+
+![Student progress profile](screenshots/07-student-progress.png)
+
+### Reports, settings, and mobile navigation
+
+![Learning reports](screenshots/08-reports.png)
+
+![Workspace settings](screenshots/09-settings.png)
+
+![Mobile navigation drawer](screenshots/10-mobile-menu.png)
+
+## Run locally
 
 ```bash
-git clone https://github.com/a2rp/basic_structure_multipage_react_router.git
-cd basic_structure_multipage_react_router
+cd projects/05-chakra-ui-learning-management-dashboard
 npm install
 npm run dev
 ```
 
-## Available Scripts
+Run checks and refresh screenshots with:
 
-| Command           | Description              |
-| ----------------- | ------------------------ |
-| `npm run dev`     | Start development server |
-| `npm run build`   | Create production build  |
-| `npm run preview` | Preview production build |
-| `npm run lint`    | Run ESLint               |
-
-## Project Structure
-
-```text
-public/
-├── favicon.ico
-├── logo.png
-└── preview.png
-
-src/
-├── components/
-│   ├── documentTitle/
-│   ├── errorBoundary/
-│   ├── footer/
-│   ├── goTop/
-│   ├── header/
-│   ├── loading/
-│   └── scrollToTop/
-├── pages/
-│   ├── home/
-│   ├── about/
-│   ├── services/
-│   ├── contact/
-│   └── notFound/
-├── App.jsx
-├── App.module.css
-├── AppRoutes.jsx
-├── config.js
-├── index.css
-├── main.jsx
-└── theme.css
+```bash
+npm test
+npm run lint
+npm run build
+npm run screenshots
 ```
 
-## Customization
+The screenshot command uses Playwright Chromium in headless mode. Install its browser once with `npx playwright install chromium` if it is not already available.
 
-- `config.js` - Application settings, navigation, assets, and developer information.
-- `theme.css` - Global design variables.
-- `index.css` - Global styles and CSS reset.
-- `AppRoutes.jsx` - Page components and route registration.
-- `public/` - Logo, favicon, and social media preview.
+## Demo data
 
-## Deployment
-
-The project is configured for deployment on Vercel, including SPA rewrites for React Router.
+Course, student, progress, and preference data are stored in this browser’s local storage. Use **Settings → Reset demo data** to restore the original sample records. CSV exports download the current local records.
 
 ## License
 
-This project is licensed under the MIT License.
-
-## Author
-
-Developed by [Ashish Ranjan](https://www.ashishranjan.net).
-
-## Links
-
-- [Portfolio](https://www.ashishranjan.net)
-- [GitHub](https://github.com/a2rp)
-- [Repositories](https://github.com/a2rp?tab=repositories)
-- [CodePen](https://codepen.io/ash1198)
-- [LinkedIn](https://www.linkedin.com/in/aashishranjan)
-- [Facebook](https://www.facebook.com/theash.ashish)
-- [YouTube](https://www.youtube.com/@ashishranjan-ashz)
-
-## Support
-
-- [Support Page](https://a2rp-donation-page.netlify.app)
-- [Buy Me a Coffee](https://buymeacoffee.com/a2rp)
-- [Patreon](https://www.patreon.com/a2rp)
+MIT. See [LICENSE](LICENSE).
