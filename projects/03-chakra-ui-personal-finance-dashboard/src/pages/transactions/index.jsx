@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+﻿import { useEffect, useMemo, useRef, useState } from "react";
 import { Box, Button, Input, Text } from "@chakra-ui/react";
 import { ArrowDown, ArrowRight, ArrowUp, Pencil, Plus, Search, Trash2, X } from "lucide-react";
 import PageHeading from "../../components/ui/PageHeading";
@@ -12,7 +12,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 const emptyForm = () => ({ merchant: "", type: "expense", amount: "", category: "food", accountId: "acc-checking", date: today(), note: "" });
 
 const Transactions = () => {
-    const { accounts, transactions, addTransaction, updateTransaction, deleteTransaction } = useFinance();
+    const { accounts, transactions, settings, addTransaction, updateTransaction, deleteTransaction } = useFinance();
     const [query, setQuery] = useState("");
     const [typeFilter, setTypeFilter] = useState("all");
     const [categoryFilter, setCategoryFilter] = useState("all");
@@ -29,10 +29,10 @@ const Transactions = () => {
         if (!modalOpen && dialog.open) dialog.close();
     }, [modalOpen]);
 
-    const visible = useMemo(() => transactions.filter((item) => {
+    const visible = useMemo(() => transactions.filter((item) => settings.showPending !== false || item.status !== "pending").filter((item) => {
         const matchesQuery = `${item.merchant} ${item.note} ${getCategory(item.category).label}`.toLowerCase().includes(query.trim().toLowerCase());
         return matchesQuery && (typeFilter === "all" || item.type === typeFilter) && (categoryFilter === "all" || item.category === categoryFilter);
-    }).toSorted((a, b) => sort === "oldest" ? a.date.localeCompare(b.date) : sort === "amount-high" ? b.amount - a.amount : sort === "amount-low" ? a.amount - b.amount : b.date.localeCompare(a.date)), [transactions, query, typeFilter, categoryFilter, sort]);
+    }).toSorted((a, b) => sort === "oldest" ? a.date.localeCompare(b.date) : sort === "amount-high" ? b.amount - a.amount : sort === "amount-low" ? a.amount - b.amount : b.date.localeCompare(a.date)), [transactions, settings.showPending, query, typeFilter, categoryFilter, sort]);
 
     const openCreate = () => { setEditingId(null); setForm(emptyForm()); setModalOpen(true); };
     const openEdit = (item) => { setEditingId(item.id); setForm({ merchant: item.merchant, type: item.type, amount: String(item.amount), category: item.category, accountId: item.accountId, date: item.date, note: item.note || "" }); setModalOpen(true); };
@@ -66,10 +66,10 @@ const Transactions = () => {
                 const account = getAccount(accounts, item.accountId);
                 return <tr key={item.id}>
                     <td className="transaction-date-cell">{formatShortDate(item.date)}</td>
-                    <td><div className="transaction-description"><span className="transaction-symbol" style={{ "--category-color": category.color }}>{item.type === "income" ? <ArrowDown size={15} /> : item.type === "transfer" ? <ArrowRight size={15} /> : <ArrowUp size={15} />}</span><span><strong>{item.merchant}</strong><small>{category.label}{item.note ? ` · ${item.note}` : ""}</small></span></div></td>
+                    <td><div className="transaction-description"><span className="transaction-symbol" style={{ "--category-color": category.color }}>{item.type === "income" ? <ArrowDown size={15} /> : item.type === "transfer" ? <ArrowRight size={15} /> : <ArrowUp size={15} />}</span><span><strong>{item.merchant}</strong><small>{category.label}{item.note ? ` Â· ${item.note}` : ""}</small></span></div></td>
                     <td>{account?.name || "Account removed"}</td>
                     <td><StatusBadge tone={item.status === "pending" ? "warning" : "success"}>{item.status}</StatusBadge></td>
-                    <td className={`numeric-cell ${item.type === "income" ? "amount-positive" : ""}`}>{item.type === "income" ? "+" : item.type === "transfer" ? "" : "−"}{formatMoney(item.amount)}</td>
+                    <td className={`numeric-cell ${item.type === "income" ? "amount-positive" : ""}`}>{item.type === "income" ? "+" : item.type === "transfer" ? "" : "âˆ’"}{formatMoney(item.amount, settings.currency)}</td>
                     <td><div className="row-actions"><Button variant="ghost" className="table-action" aria-label={`Edit ${item.merchant}`} onClick={() => openEdit(item)}><Pencil size={14} /></Button><Button variant="ghost" className="table-action danger-action" aria-label={`Delete ${item.merchant}`} onClick={() => remove(item)}><Trash2 size={14} /></Button></div></td>
                 </tr>;
             })}</tbody></table></div> : <EmptyState icon={Search} title="No transactions found" description="Try changing your filters or add a transaction to the demo." action={query || typeFilter !== "all" || categoryFilter !== "all" ? "Clear filters" : undefined} onAction={() => { setQuery(""); setTypeFilter("all"); setCategoryFilter("all"); }} />}
@@ -78,7 +78,7 @@ const Transactions = () => {
             <form className="finance-form" onSubmit={submit}>
                 <div className="dialog-heading"><div><Text className="eyebrow">ACCOUNT ACTIVITY</Text><h2 id="transaction-dialog-title">{editingId ? "Edit transaction" : "Add transaction"}</h2></div><Button type="button" variant="ghost" className="dialog-close" aria-label="Close transaction form" onClick={() => setModalOpen(false)}><X size={18} /></Button></div>
                 <label>Description<Input name="merchant" required maxLength={70} value={form.merchant} onChange={update} placeholder="e.g. Neighborhood market" /></label>
-                <div className="form-two-columns"><label>Type<select name="type" value={form.type} onChange={update}><option value="expense">Expense</option><option value="income">Income</option><option value="transfer">Transfer</option></select></label><label>Amount (₹)<Input name="amount" type="number" min="1" step="1" required value={form.amount} onChange={update} /></label></div>
+                <div className="form-two-columns"><label>Type<select name="type" value={form.type} onChange={update}><option value="expense">Expense</option><option value="income">Income</option><option value="transfer">Transfer</option></select></label><label>Amount (â‚¹)<Input name="amount" type="number" min="1" step="1" required value={form.amount} onChange={update} /></label></div>
                 <div className="form-two-columns"><label>Category<select name="category" value={form.category} onChange={update}>{availableCategories.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label><label>Account<select name="accountId" value={form.accountId} onChange={update}>{accounts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label></div>
                 <div className="form-two-columns"><label>Date<Input name="date" type="date" required value={form.date} onChange={update} /></label><label>Note (optional)<Input name="note" maxLength={100} value={form.note} onChange={update} /></label></div>
                 <div className="dialog-actions"><Button type="button" className="button-secondary" onClick={() => setModalOpen(false)}>Cancel</Button><Button type="submit" className="button-primary">{editingId ? "Save changes" : "Add transaction"}</Button></div>

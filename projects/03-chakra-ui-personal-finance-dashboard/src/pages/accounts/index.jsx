@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+﻿import { useEffect, useMemo, useRef, useState } from "react";
 import { Box, Button, Input, Text } from "@chakra-ui/react";
 import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight, Landmark, Pencil, Plus, Wallet, X } from "lucide-react";
 import PageHeading from "../../components/ui/PageHeading";
@@ -8,10 +8,10 @@ import StatusBadge from "../../components/ui/StatusBadge";
 import useFinance from "../../context/useFinance";
 import { formatMoney } from "../../data/finance";
 
-const blankAccount = () => ({ name: "", institution: "", type: "checking", balance: "", accountNumber: "•• 0000", color: "green" });
+const blankAccount = () => ({ name: "", institution: "", type: "checking", balance: "", accountNumber: "â€¢â€¢ 0000", color: "green" });
 
 const Accounts = () => {
-    const { accounts, addAccount, updateAccount, addTransaction } = useFinance();
+    const { accounts, settings, addAccount, updateAccount, addTransaction } = useFinance();
     const [accountOpen, setAccountOpen] = useState(false);
     const [transferOpen, setTransferOpen] = useState(false);
     const [editingId, setEditingId] = useState(null);
@@ -65,17 +65,17 @@ const Accounts = () => {
     return <Box className="accounts-page">
         <PageHeading eyebrow="CONNECTED IN ONE PLACE" title="Accounts" description="Keep an eye on balances across the places you save, spend, and invest." action={<><Button className="button-secondary" onClick={openMoveMoney} disabled={cashAccounts.length < 2}><ArrowLeftRight size={15} /> Move money</Button><Button className="button-primary" onClick={openCreate}><Plus size={15} /> Add account</Button></>} />
         <div className="metric-grid account-metrics">
-            <MetricCard label="Assets" value={formatMoney(assets)} note="Across cash and investments" icon={Wallet} />
-            <MetricCard label="Credit balance" value={formatMoney(debt)} note="Current amount owed" icon={ArrowUpRight} tone="amber" />
-            <MetricCard label="Net worth" value={formatMoney(assets - debt)} note="Assets minus credit balance" icon={ArrowDownLeft} tone="blue" />
+            <MetricCard label="Assets" value={formatMoney(assets, settings.currency)} note={settings.helpfulNotes ? "Across cash and investments" : undefined} icon={Wallet} />
+            <MetricCard label="Credit balance" value={formatMoney(debt, settings.currency)} note={settings.helpfulNotes ? "Current amount owed" : undefined} icon={ArrowUpRight} tone="amber" />
+            <MetricCard label="Net worth" value={formatMoney(assets - debt, settings.currency)} note={settings.helpfulNotes ? "Assets minus credit balance" : undefined} icon={ArrowDownLeft} tone="blue" />
             <MetricCard label="Accounts" value={String(accounts.length)} note={`${cashAccounts.length} available for transfers`} icon={Landmark} tone="violet" />
         </div>
-        <Panel title="Your accounts" description="Balances shown in Indian rupees" className="accounts-panel">
+        <Panel title="Your accounts" description={settings.helpfulNotes ? `Balances shown in ${settings.currency}` : undefined} className="accounts-panel">
             {accounts.length ? <div className="account-card-grid">{accounts.map((account) => <article className="account-card" key={account.id}>
                 <div className="account-card-head"><span className={`account-icon ${account.color}`}><Landmark size={18} /></span><StatusBadge tone={account.type === "credit" ? "warning" : "success"}>{account.type}</StatusBadge><Button variant="ghost" className="table-action" aria-label={`Edit ${account.name}`} onClick={() => openEdit(account)}><Pencil size={14} /></Button></div>
                 <Text className="account-institution">{account.institution} {account.accountNumber}</Text>
                 <Text className="account-name">{account.name}</Text>
-                <Text className="account-balance">{formatMoney(account.balance)}</Text>
+                <Text className="account-balance">{formatMoney(account.balance, settings.currency)}</Text>
                 <Text className="account-updated">Updated {account.updatedAt || "just now"}</Text>
             </article>)}</div> : <div className="budget-empty"><Text>No accounts added yet.</Text><Button className="button-primary" onClick={openCreate}>Add your first account</Button></div>}
         </Panel>
@@ -84,16 +84,16 @@ const Accounts = () => {
                 <div className="dialog-heading"><div><Text className="eyebrow">ACCOUNT DETAILS</Text><h2 id="account-dialog-title">{editingId ? "Edit account" : "Add account"}</h2></div><Button type="button" variant="ghost" className="dialog-close" aria-label="Close account form" onClick={() => setAccountOpen(false)}><X size={18} /></Button></div>
                 <label>Account name<Input required maxLength={50} value={accountForm.name} onChange={(event) => setAccountForm((current) => ({ ...current, name: event.target.value }))} placeholder="e.g. Travel savings" /></label>
                 <div className="form-two-columns"><label>Institution<Input required maxLength={50} value={accountForm.institution} onChange={(event) => setAccountForm((current) => ({ ...current, institution: event.target.value }))} placeholder="Bank or provider" /></label><label>Type<select value={accountForm.type} onChange={(event) => setAccountForm((current) => ({ ...current, type: event.target.value }))}><option value="checking">Checking</option><option value="savings">Savings</option><option value="investment">Investment</option><option value="credit">Credit</option></select></label></div>
-                <label>Current balance (₹)<Input required type="number" min="0" step="1" value={accountForm.balance} onChange={(event) => setAccountForm((current) => ({ ...current, balance: event.target.value }))} /></label>
+                <label>Current balance (â‚¹)<Input required type="number" min="0" step="1" value={accountForm.balance} onChange={(event) => setAccountForm((current) => ({ ...current, balance: event.target.value }))} /></label>
                 <div className="dialog-actions"><Button type="button" className="button-secondary" onClick={() => setAccountOpen(false)}>Cancel</Button><Button type="submit" className="button-primary">{editingId ? "Save changes" : "Add account"}</Button></div>
             </form>
         </dialog>
         <dialog ref={transferDialog} className="finance-dialog" aria-labelledby="transfer-dialog-title" onClose={() => setTransferOpen(false)} onClick={(event) => { if (event.target === event.currentTarget) setTransferOpen(false); }}>
             <form className="finance-form" onSubmit={submitTransfer}>
                 <div className="dialog-heading"><div><Text className="eyebrow">DEMO TRANSFER</Text><h2 id="transfer-dialog-title">Move money</h2></div><Button type="button" variant="ghost" className="dialog-close" aria-label="Close transfer form" onClick={() => setTransferOpen(false)}><X size={18} /></Button></div>
-                <label>From<select required value={transfer.from} onChange={(event) => setTransfer((current) => ({ ...current, from: event.target.value, to: current.to === event.target.value ? cashAccounts.find((item) => item.id !== event.target.value)?.id || "" : current.to }))}>{cashAccounts.map((item) => <option key={item.id} value={item.id}>{item.name} · {formatMoney(item.balance)}</option>)}</select></label>
+                <label>From<select required value={transfer.from} onChange={(event) => setTransfer((current) => ({ ...current, from: event.target.value, to: current.to === event.target.value ? cashAccounts.find((item) => item.id !== event.target.value)?.id || "" : current.to }))}>{cashAccounts.map((item) => <option key={item.id} value={item.id}>{item.name} Â· {formatMoney(item.balance, settings.currency)}</option>)}</select></label>
                 <label>To<select required value={transfer.to} onChange={(event) => setTransfer((current) => ({ ...current, to: event.target.value }))}>{cashAccounts.filter((item) => item.id !== transfer.from).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
-                <div className="form-two-columns"><label>Amount (₹)<Input required type="number" min="1" max={accounts.find((item) => item.id === transfer.from)?.balance || 0} step="1" value={transfer.amount} onChange={(event) => setTransfer((current) => ({ ...current, amount: event.target.value }))} /></label><label>Date<Input required type="date" value={transfer.date} onChange={(event) => setTransfer((current) => ({ ...current, date: event.target.value }))} /></label></div>
+                <div className="form-two-columns"><label>Amount (â‚¹)<Input required type="number" min="1" max={accounts.find((item) => item.id === transfer.from)?.balance || 0} step="1" value={transfer.amount} onChange={(event) => setTransfer((current) => ({ ...current, amount: event.target.value }))} /></label><label>Date<Input required type="date" value={transfer.date} onChange={(event) => setTransfer((current) => ({ ...current, date: event.target.value }))} /></label></div>
                 <div className="dialog-actions"><Button type="button" className="button-secondary" onClick={() => setTransferOpen(false)}>Cancel</Button><Button type="submit" className="button-primary">Transfer funds</Button></div>
             </form>
         </dialog>

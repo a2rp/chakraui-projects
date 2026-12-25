@@ -11,7 +11,7 @@ import { DEMO_MONTH, categories, formatMoney, getCategory } from "../../data/fin
 const emptyForm = () => ({ category: "food", limit: "10000" });
 
 const Budgets = () => {
-    const { budgets, transactions, addBudget, updateBudget, deleteBudget } = useFinance();
+    const { budgets, transactions, settings, addBudget, updateBudget, deleteBudget } = useFinance();
     const [modalOpen, setModalOpen] = useState(false);
     const [editingId, setEditingId] = useState(null);
     const [form, setForm] = useState(emptyForm);
@@ -48,14 +48,14 @@ const Budgets = () => {
     return <Box className="budgets-page">
         <PageHeading eyebrow="PLAN WITH ROOM TO BREATHE" title="Budgets" description="Set a comfortable limit, then keep an eye on how the month is going." action={<Button className="button-primary" onClick={openCreate} disabled={availableCategories.length === 0}><Plus size={15} /> New budget</Button>} />
         <div className="metric-grid budget-metrics">
-            <MetricCard label="Planned this month" value={formatMoney(planned)} note={`${budgets.length} category budgets`} icon={Wallet} />
-            <MetricCard label="Spent so far" value={formatMoney(spent)} note={`${planned ? Math.round((spent / planned) * 100) : 0}% of planned amount`} icon={CircleDollarSign} tone="blue" />
-            <MetricCard label="Still available" value={formatMoney(Math.max(0, planned - spent))} note="Across your budgets" icon={Wallet} tone="violet" />
+            <MetricCard label="Planned this month" value={formatMoney(planned, settings.currency)} note={settings.helpfulNotes ? `${budgets.length} category budgets` : undefined} icon={Wallet} />
+            <MetricCard label="Spent so far" value={formatMoney(spent, settings.currency)} note={settings.helpfulNotes ? `${planned ? Math.round((spent / planned) * 100) : 0}% of planned amount` : undefined} icon={CircleDollarSign} tone="blue" />
+            <MetricCard label="Still available" value={formatMoney(Math.max(0, planned - spent), settings.currency)} note={settings.helpfulNotes ? "Across your budgets" : undefined} icon={Wallet} tone="violet" />
             <MetricCard label="Near limit" value={String(nearLimit)} note="At 85% or more" icon={AlertTriangle} tone="amber" />
         </div>
-        <Panel title="December plan" description="Your category limits compared with recorded spending" className="budget-panel">
+        <Panel title="December plan" description={settings.helpfulNotes ? "Your category limits compared with recorded spending" : undefined} className="budget-panel">
             {budgetRows.length ? <div className="budget-list">{budgetRows.map((budget) => <article className="budget-card" key={budget.id}>
-                <div className="budget-card-head"><span className="budget-category-icon" style={{ "--category-color": budget.categoryInfo.color }}>{budget.categoryInfo.label.slice(0, 1)}</span><div className="budget-card-name"><strong>{budget.categoryInfo.label}</strong><small>{formatMoney(budget.remaining)} remaining</small></div><div className="budget-card-total"><strong>{formatMoney(budget.spent)}</strong><small>of {formatMoney(budget.limit)}</small></div><div className="budget-card-actions"><Button variant="ghost" className="table-action" aria-label={`Edit ${budget.categoryInfo.label} budget`} onClick={() => openEdit(budget)}><Pencil size={14} /></Button><Button variant="ghost" className="table-action danger-action" aria-label={`Delete ${budget.categoryInfo.label} budget`} onClick={() => remove(budget)}><Trash2 size={14} /></Button></div></div>
+                <div className="budget-card-head"><span className="budget-category-icon" style={{ "--category-color": budget.categoryInfo.color }}>{budget.categoryInfo.label.slice(0, 1)}</span><div className="budget-card-name"><strong>{budget.categoryInfo.label}</strong><small>{formatMoney(budget.remaining, settings.currency)} remaining</small></div><div className="budget-card-total"><strong>{formatMoney(budget.spent, settings.currency)}</strong><small>of {formatMoney(budget.limit, settings.currency)}</small></div><div className="budget-card-actions"><Button variant="ghost" className="table-action" aria-label={`Edit ${budget.categoryInfo.label} budget`} onClick={() => openEdit(budget)}><Pencil size={14} /></Button><Button variant="ghost" className="table-action danger-action" aria-label={`Delete ${budget.categoryInfo.label} budget`} onClick={() => remove(budget)}><Trash2 size={14} /></Button></div></div>
                 <div className="budget-large-track"><span className={budget.percent >= 100 ? "over-limit" : budget.percent >= 85 ? "near-limit" : ""} style={{ width: `${Math.min(100, budget.percent)}%`, "--category-color": budget.categoryInfo.color }} /></div>
                 <Flex justify="space-between" align="center" gap={3}><Text>{budget.percent}% used</Text>{budget.percent >= 100 ? <StatusBadge tone="danger">Over budget</StatusBadge> : budget.percent >= 85 ? <StatusBadge tone="warning">Near limit</StatusBadge> : <StatusBadge tone="success">On track</StatusBadge>}</Flex>
             </article>)}</div> : <div className="budget-empty"><Text>No budgets yet. Add a category budget to start planning.</Text><Button className="button-secondary" onClick={openCreate}><Plus size={14} /> Create a budget</Button></div>}

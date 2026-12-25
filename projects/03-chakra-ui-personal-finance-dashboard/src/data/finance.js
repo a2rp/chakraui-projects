@@ -70,10 +70,14 @@ export const monthlyTrend = [
     { month: "Dec", income: 138500, expenses: 53979 },
 ];
 
-const formatter = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+const currencyRates = { INR: 1, USD: 1 / 83, EUR: 1 / 90, GBP: 1 / 105 };
+const currencyFormatters = new Map();
 const shortDateFormatter = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short" });
 
-export const formatMoney = (value) => formatter.format(value);
+export const formatMoney = (value, currency = "INR") => {
+    if (!currencyFormatters.has(currency)) currencyFormatters.set(currency, new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en-US", { style: "currency", currency, maximumFractionDigits: currency === "INR" ? 0 : 2 }));
+    return currencyFormatters.get(currency).format(value * (currencyRates[currency] || 1));
+};
 export const formatShortDate = (value) => shortDateFormatter.format(new Date(`${value}T12:00:00`));
 export const getCategory = (id) => categories.find((category) => category.id === id) || { id, label: "Other", color: "#8792a3", kind: "expense" };
 export const getAccount = (accounts, id) => accounts.find((account) => account.id === id) || null;
