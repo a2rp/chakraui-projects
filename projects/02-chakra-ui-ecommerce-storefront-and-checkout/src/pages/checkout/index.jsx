@@ -9,14 +9,14 @@ const steps = ["Your details", "Delivery", "Review"];
 const initialForm = { firstName: "", lastName: "", email: "", address: "", city: "", postal: "", country: "United States", delivery: "standard" };
 
 const Checkout = () => {
-    const { cart, setCart, setLastOrder } = useStore();
+    const { cart, setCart, lastOrder, setLastOrder } = useStore();
     const navigate = useNavigate();
     const orderId = useId().replaceAll(":", "").slice(-7).toUpperCase();
     const [step, setStep] = useState(0);
     const [form, setForm] = useState(initialForm);
     const [errors, setErrors] = useState({});
     const lines = cart.map((item) => ({ ...item, product: products.find((product) => product.id === item.productId) })).filter((item) => item.product);
-    if (!lines.length) return <Navigate to="/cart" replace />;
+    if (!lines.length) return <Navigate to={lastOrder ? "/order-confirmation" : "/cart"} replace />;
     const subtotal = lines.reduce((sum, line) => sum + line.product.price * line.quantity, 0);
     const shipping = form.delivery === "express" ? 14 : subtotal >= 75 ? 0 : 7;
     const total = subtotal + shipping;

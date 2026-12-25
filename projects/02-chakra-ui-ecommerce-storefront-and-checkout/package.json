@@ -27,6 +27,7 @@
         "dev": "vite",
         "build": "vite build",
         "test": "node --test",
+        "test:e2e": "node scripts/smoke-and-screenshots.mjs",
         "lint": "eslint .",
         "preview": "vite preview"
     },
@@ -48,6 +49,7 @@
         "eslint-plugin-react-hooks": "^7.1.1",
         "eslint-plugin-react-refresh": "^0.5.8",
         "globals": "^17.14.0",
+        "playwright": "^1.66.1",
         "vite": "^8.4.0"
     }
 }
