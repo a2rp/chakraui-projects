@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { Box, Flex, HStack, IconButton, Image, Link, Text, VStack } from "@chakra-ui/react";
 import { Activity, BarChart3, Bell, CheckSquare, CircleHelp, FolderKanban, LayoutDashboard, Menu, Moon, Search, Settings, Sun, Users, X } from "lucide-react";
@@ -27,11 +27,11 @@ function Sidebar({ onNavigate, mobile = false }) {
     </VStack>;
 }
 
-function Header({ onOpenMenu }) {
+function Header({ onOpenMenu, menuButtonRef }) {
     const { colorMode, toggleColorMode } = useColorMode();
     return <Flex as="header" h="16" px={{ base: "4", md: "6" }} align="center" justify="space-between" borderBottomWidth="1px" borderColor="border" bg="bg" position="sticky" top="0" zIndex="5">
         <HStack gap="3">
-            <IconButton aria-label="Open navigation" display={{ base: "inline-flex", lg: "none" }} variant="ghost" onClick={onOpenMenu}><Menu size={20} /></IconButton>
+            <IconButton ref={menuButtonRef} aria-label="Open navigation" aria-haspopup="dialog" display={{ base: "inline-flex", lg: "none" }} variant="ghost" onClick={onOpenMenu}><Menu size={20} /></IconButton>
             <HStack gap="2" display={{ base: "none", sm: "flex" }}><Text fontWeight="700">Taskflow</Text><Text fontSize="sm" color="fg.muted">Sprint workspace</Text></HStack>
         </HStack>
         <HStack gap="1">
@@ -53,7 +53,21 @@ function Footer() {
 
 export default function App() {
     const [mobileOpen, setMobileOpen] = useState(false);
+    const closeButtonRef = useRef(null);
+    const menuButtonRef = useRef(null);
     const closeMenu = () => setMobileOpen(false);
+    useEffect(() => {
+        if (!mobileOpen) return undefined;
+        closeButtonRef.current?.focus();
+        const onKeyDown = (event) => {
+            if (event.key === "Escape") closeMenu();
+        };
+        window.addEventListener("keydown", onKeyDown);
+        return () => {
+            window.removeEventListener("keydown", onKeyDown);
+            menuButtonRef.current?.focus();
+        };
+    }, [mobileOpen]);
     return <Flex minH="100dvh" bg="bg.subtle" color="fg">
         <Box as="aside" display={{ base: "none", lg: "block" }} w="250px" flexShrink="0" borderRightWidth="1px" borderColor="border" bg="bg" position="sticky" top="0" h="100dvh">
             <HStack h="16" px="5" borderBottomWidth="1px" borderColor="border" gap="3"><Image src={config.assets.logo} alt="Ashish Ranjan logo" objectFit="contain" w="9" h="9" /><Box><Text fontWeight="700" lineHeight="1.2">Taskflow</Text><Text fontSize="xs" color="fg.muted">Team workspace</Text></Box></HStack>
@@ -61,12 +75,12 @@ export default function App() {
             <Box position="absolute" bottom="4" left="4" right="4" p="3" borderRadius="lg" bg="bg.muted"><Text fontSize="xs" color="fg.muted">Northstar Studio · Demo workspace</Text></Box>
         </Box>
         <Flex direction="column" minW="0" flex="1">
-            <Header onOpenMenu={() => setMobileOpen(true)} />
+            <Header menuButtonRef={menuButtonRef} onOpenMenu={() => setMobileOpen(true)} />
             <Box as="main" flex="1" minW="0" px={{ base: "4", md: "8" }} py={{ base: "5", md: "8" }}><AppRoutes /></Box>
             <Footer />
         </Flex>
-        {mobileOpen && <><Box position="fixed" inset="0" bg="blackAlpha.600" zIndex="10" onClick={closeMenu} aria-hidden="true" /><Box as="section" position="fixed" insetBlock="0" left="0" w="min(86vw, 320px)" bg="bg" zIndex="11" shadow="2xl" aria-label="Mobile navigation">
-            <HStack h="16" px="4" justify="space-between" borderBottomWidth="1px" borderColor="border"><HStack gap="3"><Image src={config.assets.logo} alt="Ashish Ranjan logo" objectFit="contain" w="9" h="9" /><Text fontWeight="700">Taskflow</Text></HStack><IconButton aria-label="Close navigation" variant="ghost" onClick={closeMenu}><X size={20} /></IconButton></HStack>
+        {mobileOpen && <><Box position="fixed" inset="0" bg="blackAlpha.600" zIndex="10" onClick={closeMenu} aria-hidden="true" /><Box as="section" role="dialog" aria-modal="true" aria-label="Mobile navigation" position="fixed" insetBlock="0" left="0" w="min(86vw, 320px)" bg="bg" zIndex="11" shadow="2xl">
+            <HStack h="16" px="4" justify="space-between" borderBottomWidth="1px" borderColor="border"><HStack gap="3"><Image src={config.assets.logo} alt="Ashish Ranjan logo" objectFit="contain" w="9" h="9" /><Text fontWeight="700">Taskflow</Text></HStack><IconButton ref={closeButtonRef} aria-label="Close navigation" variant="ghost" onClick={closeMenu}><X size={20} /></IconButton></HStack>
             <Sidebar mobile onNavigate={closeMenu} />
         </Box></>}
     </Flex>;
