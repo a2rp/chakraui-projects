@@ -20,5 +20,6 @@ export const config = {
         { path: "/customers/:customerId", label: "Customer details", load: () => import("./pages/customerDetails") },
         { path: "/tickets", label: "Support tickets", load: () => import("./pages/tickets") },
         { path: "/tickets/:ticketId", label: "Ticket details", load: () => import("./pages/ticketDetails") },
+        { path: "/reports", label: "Reports", load: () => import("./pages/reports") },
     ],
 };
