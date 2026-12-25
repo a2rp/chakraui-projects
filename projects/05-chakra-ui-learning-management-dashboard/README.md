@@ -2,6 +2,8 @@
 
 Northstar Academy is a frontend-only, multi-route learning workspace for managing courses, learners, enrollments, and learning progress. It uses Chakra UI, React Router, and browser-local demo data; no backend or login is required.
 
+**Live demo:** [05-chakra-ui-learning-management-da.vercel.app](https://05-chakra-ui-learning-management-da.vercel.app)
+
 ## Features
 
 - Overview dashboard with live course, learner, completion, and lesson metrics.

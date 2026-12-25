@@ -62,7 +62,7 @@ Northstar Academy is a frontend-only learning workspace with course and student 
 
 - **Project folder:** [`projects/05-chakra-ui-learning-management-dashboard`](projects/05-chakra-ui-learning-management-dashboard)
 - **Project README:** [Features, routes, setup, and all screenshots](projects/05-chakra-ui-learning-management-dashboard/README.md)
-- **Live URL:** Deployment pending.
+- **Live URL:** [05-chakra-ui-learning-management-da.vercel.app](https://05-chakra-ui-learning-management-da.vercel.app)
 
 ## Run locally
 
