@@ -18,10 +18,10 @@
         "react",
         "vite",
         "react-router",
-        "css-modules",
-        "multipage",
-        "starter-template",
-        "boilerplate"
+        "chakra-ui",
+        "component-library",
+        "design-system",
+        "frontend-learning"
     ],
     "scripts": {
         "dev": "vite",
