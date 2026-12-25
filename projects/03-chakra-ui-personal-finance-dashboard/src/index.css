@@ -806,6 +806,23 @@ hr {
 .budget-card > div:last-child p { color: var(--color-text-muted); font-size: 9px; }
 .budget-empty { display: grid; justify-items: center; gap: 12px; padding: 42px 16px; }
 .budget-empty p { color: var(--color-text-muted); font-size: 11px; }
+.account-metrics { margin-bottom: 15px; }
+.account-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.account-card { display: grid; min-width: 0; padding: 17px; border: 1px solid var(--color-border); border-radius: 11px; background: var(--color-background); }
+.account-card-head { display: flex; align-items: center; gap: 8px; }
+.account-card-head .table-action { margin-left: auto; }
+.account-icon { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 9px; background: #eaf3ed; color: #43816b; }
+.account-icon.blue { background: #eaf0fa; color: #4775b1; }
+.account-icon.violet { background: #f1edfa; color: #795da9; }
+.account-icon.amber { background: #fbf1df; color: #a97527; }
+:root[data-theme="dark"] .account-icon { background: #24382d; color: #9ed5bd; }
+:root[data-theme="dark"] .account-icon.blue { background: #253247; color: #a8c8f3; }
+:root[data-theme="dark"] .account-icon.violet { background: #312b3e; color: #c1aceb; }
+:root[data-theme="dark"] .account-icon.amber { background: #3b3020; color: #eac58c; }
+.account-institution { margin-top: 16px; color: var(--color-text-muted); font-size: 9px; }
+.account-name { margin-top: 4px; color: var(--color-primary); font-size: 12px; font-weight: 700; }
+.account-balance { margin-top: 16px; color: var(--color-primary); font-family: Manrope, Arial, sans-serif; font-size: 23px; font-weight: 700; letter-spacing: -.04em; }
+.account-updated { margin-top: 4px; color: var(--color-text-muted); font-size: 9px; }
 .transaction-toolbar { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 17px; }
 .transaction-toolbar > label:not(.transaction-search) select { min-height: 38px; padding: 0 29px 0 10px; border: 1px solid var(--color-border); border-radius: 7px; background: var(--color-background); color: var(--color-primary); font-size: 10px; }
 .transaction-search { display: flex; min-width: min(100%, 260px); min-height: 38px; flex: 1; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid var(--color-border); border-radius: 7px; color: var(--color-text-muted); }
@@ -848,6 +865,7 @@ hr {
     .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .overview-main-grid, .overview-bottom-grid { grid-template-columns: 1fr; }
     .budget-list { grid-template-columns: 1fr; }
+    .account-card-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 540px) {
     .topbar { min-height: 64px; padding-inline: 13px; }
