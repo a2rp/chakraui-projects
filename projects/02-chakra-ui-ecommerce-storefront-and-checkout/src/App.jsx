@@ -5,6 +5,7 @@ import ScrollToTop from "./components/scrollToTop";
 import GoTop from "./components/goTop";
 import DocumentTitle from "./components/documentTitle";
 import AppRoutes from "./AppRoutes";
+import { useStore } from "./context/StoreContext";
 
 const getInitialTheme = () => {
     try {
@@ -18,6 +19,7 @@ const getInitialTheme = () => {
 
 const App = () => {
     const [theme, setTheme] = useState(getInitialTheme);
+    const { cartCount } = useStore();
 
     useEffect(() => {
         document.documentElement.dataset.theme = theme;
@@ -32,7 +34,7 @@ const App = () => {
         <div className="app-shell">
             <ScrollToTop />
             <DocumentTitle />
-            <Header theme={theme} onToggleTheme={() => setTheme((current) => current === "light" ? "dark" : "light")} />
+            <Header theme={theme} cartCount={cartCount} onToggleTheme={() => setTheme((current) => current === "light" ? "dark" : "light")} />
             <main className="main-content"><AppRoutes /></main>
             <Footer />
             <GoTop />
