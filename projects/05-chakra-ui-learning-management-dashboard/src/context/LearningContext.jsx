@@ -44,9 +44,20 @@ export const LearningProvider = ({ children }) => {
         },
         updateStudent: (id, updates) => {
             const existing = students.find((item) => item.id === id);
-            setStudents((items) => items.map((item) => item.id === id ? { ...item, ...updates } : item));
+            const nextStudents = students.map((item) => item.id === id ? { ...item, ...updates } : item);
+            setStudents(nextStudents);
             if (existing && existing.course !== updates.course) {
                 setCourses((items) => items.map((course) => course.title === existing.course ? { ...course, students: Math.max(0, course.students - 1) } : course.title === updates.course ? { ...course, students: course.students + 1 } : course));
+            }
+            if (existing && updates.progress !== undefined) {
+                const touchedCourses = new Set([existing.course, updates.course]);
+                setCourses((items) => items.map((course) => {
+                    if (!touchedCourses.has(course.title)) return course;
+                    const enrolled = nextStudents.filter((student) => student.course === course.title);
+                    if (enrolled.length === 0) return course;
+                    const completion = Math.round(enrolled.reduce((total, student) => total + student.progress, 0) / enrolled.length);
+                    return { ...course, completion };
+                }));
             }
         },
         deleteStudent: (id) => {
