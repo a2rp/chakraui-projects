@@ -1,10 +1,13 @@
-import { useTheme } from "next-themes";
+import { useContext } from "react";
+import { ColorModeContext } from "./themeContext";
 
-export const useColorMode = () => {
-    const { resolvedTheme, setTheme } = useTheme();
-    const colorMode = resolvedTheme === "dark" ? "dark" : "light";
+export function useColorMode() {
+    const context = useContext(ColorModeContext);
+    if (!context) throw new Error("useColorMode must be used inside Provider");
     return {
-        colorMode,
-        toggleColorMode: () => setTheme(colorMode === "dark" ? "light" : "dark"),
+        colorMode: context.resolvedTheme,
+        theme: context.theme,
+        setColorMode: context.setTheme,
+        toggleColorMode: () => context.setTheme(context.resolvedTheme === "dark" ? "light" : "dark"),
     };
-};
+}

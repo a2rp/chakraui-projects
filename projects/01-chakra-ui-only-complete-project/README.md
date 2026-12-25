@@ -92,7 +92,7 @@ Taskflow runs entirely in the browser. Projects, issues, team members, comments,
 - Chakra UI v3 with Emotion
 - React Router
 - Lucide icons
-- `next-themes`
+- Browser color-mode provider with saved light, dark, and system preferences
 
 ## License and author
 
