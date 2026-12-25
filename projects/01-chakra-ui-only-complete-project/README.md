@@ -2,6 +2,8 @@
 
 Taskflow is a responsive, frontend-only project and sprint workspace built with React, Vite, React Router, and Chakra UI. It is a learning project for composing Chakra components into a realistic multi-route product interface.
 
+**Live app:** [01-chakra-ui-only-complete-project.vercel.app](https://01-chakra-ui-only-complete-project.vercel.app)
+
 ![Taskflow overview dashboard](screenshot.png)
 
 ## Features

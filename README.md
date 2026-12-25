@@ -22,7 +22,7 @@ Taskflow is a frontend-only team workspace with multi-route project and issue ma
 
 - **Project folder:** [`projects/01-chakra-ui-only-complete-project`](projects/01-chakra-ui-only-complete-project)
 - **Project README:** [Features, routes, setup, and screenshots](projects/01-chakra-ui-only-complete-project/README.md)
-- **Live URL:** Pending first Vercel deployment.
+- **Live URL:** [01-chakra-ui-only-complete-project.vercel.app](https://01-chakra-ui-only-complete-project.vercel.app)
 
 ## Run locally
 
