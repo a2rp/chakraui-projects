@@ -12,6 +12,7 @@
 .headerActions { min-width: 185px; justify-content: flex-end; }
 .brandSelectWrap { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 8px; border: 1px solid var(--chakra-colors-line); border-radius: 9px; background: var(--chakra-colors-panel); }
 .brandSelectWrap select { min-height: 32px; padding: 0 18px 0 0; border: 0; outline: 0; background: transparent; color: var(--chakra-colors-fg); font-size: 12px; cursor: pointer; }
+.brandSelectWrap select option { color: #20202d; background-color: #ffffff; }
 .brandSelectWrap select:focus-visible { outline: 2px solid var(--chakra-colors-brand-solid); outline-offset: 2px; }
 .selectSwatch { width: 9px; height: 9px; border-radius: 50%; }
 .modeButton { width: 36px; min-width: 36px; height: 36px; border-color: var(--chakra-colors-line); color: var(--chakra-colors-fg); }
