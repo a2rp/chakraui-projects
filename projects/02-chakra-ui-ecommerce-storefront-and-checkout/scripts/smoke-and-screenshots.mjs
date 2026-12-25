@@ -108,6 +108,10 @@ try {
     const themeToggle = page.getByRole("button", { name: "Switch to dark mode" });
     await themeToggle.click();
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+    await page.goto(`${baseUrl}/product/everyday-canvas-tote`, { waitUntil: "domcontentloaded" });
+    const darkButtonColor = await page.getByRole("button", { name: "Add to bag" }).evaluate((element) => getComputedStyle(element).color);
+    assert.equal(darkButtonColor, "rgb(21, 25, 22)", "dark theme buttons should use dark text");
+    await capture(page, "dark-theme.png");
     await page.reload({ waitUntil: "domcontentloaded" });
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark", "theme should persist across refresh");
 

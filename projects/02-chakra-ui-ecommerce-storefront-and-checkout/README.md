@@ -80,6 +80,8 @@ npm run test:e2e
 
 ![Order confirmation](screenshots/order-confirmation.png)
 
+![Dark theme product detail](screenshots/dark-theme.png)
+
 ### Mobile navigation and not found
 
 ![Mobile menu](screenshots/mobile-menu.png)
