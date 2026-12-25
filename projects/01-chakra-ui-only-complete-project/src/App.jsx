@@ -88,6 +88,35 @@ export default function App() {
         window.addEventListener("keydown", onKeyDown);
         return () => { window.removeEventListener("keydown", onKeyDown); panelTriggerRef.current?.focus(); };
     }, [panel]);
+    useEffect(() => {
+        const onDialogKeyDown = (event) => {
+            const dialog = document.querySelector('[role="dialog"][aria-modal="true"]');
+            if (!dialog) return;
+            if (event.key === "Escape") {
+                event.preventDefault();
+                const close = dialog.querySelector('[aria-label^="Close"], [data-dialog-close]') || [...dialog.querySelectorAll("button")].find((button) => button.textContent.trim() === "Cancel");
+                close?.click();
+                return;
+            }
+            if (event.key !== "Tab") return;
+            const focusable = [...dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter((element) => element.getClientRects().length > 0);
+            if (!focusable.length) {
+                event.preventDefault();
+                dialog.setAttribute("tabindex", "-1");
+                dialog.focus();
+                return;
+            }
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+                event.preventDefault(); last.focus();
+            } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+                event.preventDefault(); first.focus();
+            }
+        };
+        document.addEventListener("keydown", onDialogKeyDown, true);
+        return () => document.removeEventListener("keydown", onDialogKeyDown, true);
+    }, []);
     return <Flex minH="100dvh" bg="bg.subtle" color="fg">
         <Box as="aside" display={{ base: "none", lg: "block" }} w="250px" flexShrink="0" borderRightWidth="1px" borderColor="border" bg="bg" position="sticky" top="0" h="100dvh">
             <HStack h="16" px="5" borderBottomWidth="1px" borderColor="border" gap="3"><Image src={config.assets.logo} alt="Ashish Ranjan logo" objectFit="contain" w="9" h="9" /><Box><Text fontWeight="700" lineHeight="1.2">Taskflow</Text><Text fontSize="xs" color="fg.muted">Team workspace</Text></Box></HStack>
