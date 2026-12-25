@@ -1,2 +1,18 @@
-﻿const Page = () => <div />;
-export default Page;
+import { useState } from "react";
+import { NavLink } from "react-router-dom";
+import { Breadcrumb, Button, Container, Heading, HStack, Tabs, Text, Box, Badge, Stack } from "@chakra-ui/react";
+import { ArrowLeft, ArrowRight, ChevronRight, Home } from "lucide-react";
+import { config } from "../../config";
+
+const Navigation = () => {
+    const [page, setPage] = useState(2);
+    const [tab, setTab] = useState("activity");
+    return <Container maxW="1100px" py={{ base: 8, md: 12 }} px={{ base: 4, md: 8 }}><Stack gap="10">
+        <Box maxW="760px"><Badge colorPalette="blue" mb="3">07 · NAVIGATION</Badge><Heading size={{ base: "2xl", md: "4xl" }}>Help people know where they are</Heading><Text mt="3" color="fg.muted">Clear route state, breadcrumbs, tabs, and pagination give a product predictable ways to move through content.</Text></Box>
+        <Box p={{ base: 4, md: 6 }} borderWidth="1px" borderColor="border" rounded="xl" bg="bg.panel"><Heading size="md" mb="4">Breadcrumbs</Heading><Breadcrumb.Root><Breadcrumb.List><Breadcrumb.Item><Breadcrumb.Link asChild><NavLink to="/"><HStack gap="1"><Home size={15} /><Text>Overview</Text></HStack></NavLink></Breadcrumb.Link></Breadcrumb.Item><Breadcrumb.Separator><ChevronRight size={14} /></Breadcrumb.Separator><Breadcrumb.Item><Breadcrumb.Link href="#">Learning paths</Breadcrumb.Link></Breadcrumb.Item><Breadcrumb.Separator><ChevronRight size={14} /></Breadcrumb.Separator><Breadcrumb.Item><Breadcrumb.CurrentLink>Navigation</Breadcrumb.CurrentLink></Breadcrumb.Item></Breadcrumb.List></Breadcrumb.Root><Text mt="4" color="fg.muted" fontSize="sm">The current location is announced as the final breadcrumb item.</Text></Box>
+        <Box p={{ base: 4, md: 6 }} borderWidth="1px" borderColor="border" rounded="xl" bg="bg.panel"><Heading size="md" mb="4">Tabs</Heading><Tabs.Root value={tab} onValueChange={(event) => setTab(event.value)} colorPalette="blue"><Tabs.List><Tabs.Trigger value="activity">Activity</Tabs.Trigger><Tabs.Trigger value="members">Members</Tabs.Trigger><Tabs.Trigger value="settings">Settings</Tabs.Trigger><Tabs.Indicator /></Tabs.List><Tabs.Content value="activity"><Text py="5">The latest component examples and updates appear here.</Text></Tabs.Content><Tabs.Content value="members"><Text py="5">Eight people are learning in this workspace.</Text></Tabs.Content><Tabs.Content value="settings"><Text py="5">Theme and display preferences are managed in settings.</Text></Tabs.Content></Tabs.Root></Box>
+        <Box p={{ base: 4, md: 6 }} borderWidth="1px" borderColor="border" rounded="xl" bg="bg.panel"><Heading size="md" mb="2">Pagination</Heading><Text color="fg.muted" fontSize="sm" mb="5">Page {page} of 5 · Results 11-20</Text><HStack gap="2" flexWrap="wrap"><Button size="sm" variant="outline" disabled={page === 1} onClick={() => setPage((value) => value - 1)}><ArrowLeft size={15} /> Previous</Button>{[1, 2, 3, 4, 5].map((number) => <Button key={number} size="sm" variant={page === number ? "solid" : "outline"} colorPalette={page === number ? "blue" : "gray"} aria-current={page === number ? "page" : undefined} onClick={() => setPage(number)}>{number}</Button>)}<Button size="sm" variant="outline" disabled={page === 5} onClick={() => setPage((value) => value + 1)}>Next <ArrowRight size={15} /></Button></HStack></Box>
+        <Box p="5" rounded="xl" bg="blue.subtle" borderWidth="1px" borderColor="blue.muted"><Text fontWeight="semibold">Route navigation</Text><Text mt="1" color="fg.muted" fontSize="sm">The shared sidebar highlights the current route, including when you refresh or open a deep link.</Text><Button asChild mt="4" size="sm" variant="outline" colorPalette="blue"><NavLink to={config.navigation[1].path}>Open foundations</NavLink></Button></Box>
+    </Stack></Container>;
+};
+export default Navigation;
