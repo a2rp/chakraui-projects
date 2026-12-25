@@ -1,117 +1,95 @@
-# Basic Structure - Multipage React Router
+# 02 - Chakra UI E-commerce Storefront & Checkout
 
-A reusable multipage React starter built with Vite, React Router, and CSS Modules. Designed to provide a clean, scalable foundation for modern React applications.
+Northstar Market is a frontend-only, multi-route storefront demo built with Chakra UI. It brings together a considered product catalog, responsive shopping flows, wishlist, local cart, and a validated three-step checkout.
+
+![Northstar Market storefront](screenshot.png)
+
+**Live site:** pending production deployment  
+**Project directory:** `projects/02-chakra-ui-ecommerce-storefront-and-checkout`
 
 ## Features
 
-- React Router navigation
-- Lazy-loaded pages with Suspense
-- Responsive header and footer
-- Mobile navigation menu
-- Sticky header with scroll direction detection
-- Automatic scroll to top on navigation
-- Floating back-to-top button
-- Dynamic document titles
-- Centralized application configuration
-- Global CSS reset and theme variables
-- Nested CSS Modules
-- Custom loading component
-- Error boundary
-- Custom 404 page
-- Basic SEO and social media metadata
-- Vercel deployment configuration
+- Responsive Northstar Market storefront with shared brand logo, light/dark theme, mobile navigation, active route state, and a footer credit linking to Ashish Ranjan’s website.
+- Home page with editorial hero, collection shortcuts, featured products, and shop links.
+- Searchable catalog with category, maximum price, and highly-rated filters; featured, popularity, and price sorting; result counts and an empty state.
+- Product detail pages with product information, color and size options, quantity controls, stock notes, related products, wishlist, and add-to-bag behavior.
+- Cart with quantity updates, item removal, subtotal, shipping threshold, `WELCOME10` demo code, order total, and checkout handoff.
+- Wishlist with saved products and an empty state.
+- Three-step checkout for customer details, delivery, and review. The flow validates required fields and creates a local demo order without requesting payment details.
+- Confirmation page showing order number, item summary, delivery method, and address.
+- Cart, wishlist, last demo order, and theme preference persist in this browser using `localStorage`. Use **Reset demo data** in the footer to clear the store demo state.
+- Vercel SPA rewrite for direct route visits and browser refresh.
 
-## Tech Stack
+## Routes
 
-- React
-- Vite
-- React Router
-- React Icons
-- CSS Modules
-- ESLint
+| Route | Page |
+| --- | --- |
+| `/` | Storefront home |
+| `/shop` | Search, filters, and product catalog |
+| `/product/:slug` | Product detail |
+| `/cart` | Shopping bag and order summary |
+| `/checkout` | Contact, delivery, and order review |
+| `/order-confirmation` | Most recent demo order |
+| `/wishlist` | Saved products |
+| `/about` | Our story |
+| `/help` | Help and contact |
+| `/shipping` | Shipping and returns |
+| `/privacy` | Privacy information |
 
-## Getting Started
+## Run locally
 
 ```bash
-git clone https://github.com/a2rp/basic_structure_multipage_react_router.git
-cd basic_structure_multipage_react_router
-npm install
+cd projects/02-chakra-ui-ecommerce-storefront-and-checkout
+npm ci
 npm run dev
 ```
 
-## Available Scripts
+Useful checks:
 
-| Command           | Description              |
-| ----------------- | ------------------------ |
-| `npm run dev`     | Start development server |
-| `npm run build`   | Create production build  |
-| `npm run preview` | Preview production build |
-| `npm run lint`    | Run ESLint               |
-
-## Project Structure
-
-```text
-public/
-├── favicon.ico
-├── logo.png
-└── preview.png
-
-src/
-├── components/
-│   ├── documentTitle/
-│   ├── errorBoundary/
-│   ├── footer/
-│   ├── goTop/
-│   ├── header/
-│   ├── loading/
-│   └── scrollToTop/
-├── pages/
-│   ├── home/
-│   ├── about/
-│   ├── services/
-│   ├── contact/
-│   └── notFound/
-├── App.jsx
-├── App.module.css
-├── AppRoutes.jsx
-├── config.js
-├── index.css
-├── main.jsx
-└── theme.css
+```bash
+npm test
+npm run lint
+npm run build
+npx playwright install chromium
+npm run test:e2e
 ```
 
-## Customization
+`test:e2e` starts an isolated Vite server, exercises the main shopping and checkout flows in headless Chromium, and refreshes the screenshots below.
 
-- `config.js` - Application settings, navigation, assets, and developer information.
-- `theme.css` - Global design variables.
-- `index.css` - Global styles and CSS reset.
-- `AppRoutes.jsx` - Page components and route registration.
-- `public/` - Logo, favicon, and social media preview.
+## Screenshots
 
-## Deployment
+### Home and shopping
 
-The project is configured for deployment on Vercel, including SPA rewrites for React Router.
+![Home page](screenshots/home.png)
 
-## License
+![Shop catalog](screenshots/shop.png)
 
-This project is licensed under the MIT License.
+![Product detail](screenshots/product-detail.png)
 
-## Author
+### Saved items and checkout
 
-Developed by [Ashish Ranjan](https://www.ashishranjan.net).
+![Wishlist](screenshots/wishlist.png)
 
-## Links
+![Shopping bag](screenshots/cart.png)
 
-- [Portfolio](https://www.ashishranjan.net)
-- [GitHub](https://github.com/a2rp)
-- [Repositories](https://github.com/a2rp?tab=repositories)
-- [CodePen](https://codepen.io/ash1198)
-- [LinkedIn](https://www.linkedin.com/in/aashishranjan)
-- [Facebook](https://www.facebook.com/theash.ashish)
-- [YouTube](https://www.youtube.com/@ashishranjan-ashz)
+![Checkout contact step](screenshots/checkout-contact.png)
 
-## Support
+![Checkout delivery step](screenshots/checkout-delivery.png)
 
-- [Support Page](https://a2rp-donation-page.netlify.app)
-- [Buy Me a Coffee](https://buymeacoffee.com/a2rp)
-- [Patreon](https://www.patreon.com/a2rp)
+![Checkout review step](screenshots/checkout-review.png)
+
+![Order confirmation](screenshots/order-confirmation.png)
+
+### Mobile navigation and not found
+
+![Mobile menu](screenshots/mobile-menu.png)
+
+![Not found page](screenshots/not-found.png)
+
+## Demo boundaries
+
+This project has no backend, account system, inventory service, email delivery, or payment integration. Product content and order behavior are sample data held in the current browser. A demo confirmation does not represent a real purchase or shipment.
+
+## Credits
+
+Built by [Ashish Ranjan](https://www.ashishranjan.net). The shared logo asset is stored in `public/logo.png`.
