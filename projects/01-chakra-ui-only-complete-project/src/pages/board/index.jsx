@@ -2,14 +2,14 @@ import { useState } from "react";
 import { Link as RouterLink, useParams } from "react-router-dom";
 import { Box, Button, Flex, Grid, HStack, Link, Text, VStack } from "@chakra-ui/react";
 import { ArrowLeft, CalendarDays, Circle, Clock3, Plus, Sparkles } from "lucide-react";
-import { issueStatuses, members } from "../../data/demoData";
+import { issueStatuses } from "../../data/demoData";
 import { useTaskflow } from "../../state/taskflowContext";
 
 const statusIcon = { "To do": Circle, "In progress": Clock3, "In review": Clock3, Done: Circle };
 
 export default function Board() {
     const { projectId = "prj-northstar" } = useParams();
-    const { projects, issues, updateIssue } = useTaskflow();
+    const { projects, issues, members, updateIssue } = useTaskflow();
     const project = projects.find((item) => item.id === projectId);
     const projectIssues = issues.filter((issue) => issue.projectId === projectId);
     const [dragging, setDragging] = useState(null);

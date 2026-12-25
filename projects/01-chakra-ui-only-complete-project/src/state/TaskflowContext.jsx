@@ -21,6 +21,9 @@ export function TaskflowProvider({ children }) {
         addProject: (project) => setState((current) => ({ ...current, projects: [project, ...current.projects] })),
         updateProject: (projectId, changes) => setState((current) => ({ ...current, projects: current.projects.map((project) => project.id === projectId ? { ...project, ...changes } : project) })),
         deleteProject: (projectId) => setState((current) => ({ ...current, projects: current.projects.filter((project) => project.id !== projectId), issues: current.issues.filter((issue) => issue.projectId !== projectId) })),
+        addMember: (member) => setState((current) => ({ ...current, members: [member, ...current.members] })),
+        updateMember: (memberId, changes) => setState((current) => ({ ...current, members: current.members.map((member) => member.id === memberId ? { ...member, ...changes } : member) })),
+        deleteMember: (memberId) => setState((current) => ({ ...current, members: current.members.filter((member) => member.id !== memberId), issues: current.issues.map((issue) => issue.assigneeId === memberId ? { ...issue, assigneeId: null } : issue) })),
     }), [state]);
 
     return <TaskflowContext.Provider value={value}>{children}</TaskflowContext.Provider>;

@@ -2,13 +2,13 @@ import { useState } from "react";
 import { Link as RouterLink, useNavigate, useParams } from "react-router-dom";
 import { Box, Button, Flex, HStack, Input, Link, Text, Textarea, VStack } from "@chakra-ui/react";
 import { ArrowLeft, CalendarDays, MessageCircle, Paperclip, Send } from "lucide-react";
-import { issueStatuses, members, priorities } from "../../data/demoData";
+import { issueStatuses, priorities } from "../../data/demoData";
 import { useTaskflow } from "../../state/taskflowContext";
 
 export default function IssueDetails() {
     const { issueId } = useParams();
     const navigate = useNavigate();
-    const { issues, projects, updateIssue, deleteIssue } = useTaskflow();
+    const { issues, projects, members, updateIssue, deleteIssue } = useTaskflow();
     const issue = issues.find((item) => item.id === issueId);
     const project = projects.find((item) => item.id === issue?.projectId);
     const [comment, setComment] = useState("");

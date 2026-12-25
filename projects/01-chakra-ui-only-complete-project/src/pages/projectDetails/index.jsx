@@ -3,12 +3,11 @@ import { Link as RouterLink, useNavigate, useParams } from "react-router-dom";
 import { Box, Button, Flex, Grid, HStack, Input, Link, Text, VStack } from "@chakra-ui/react";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Circle, Clock3, Pencil, Trash2 } from "lucide-react";
 import { useTaskflow } from "../../state/taskflowContext";
-import { members } from "../../data/demoData";
 
 export default function ProjectDetails() {
     const { projectId } = useParams();
     const navigate = useNavigate();
-    const { projects, issues, updateProject, deleteProject } = useTaskflow();
+    const { projects, issues, members, updateProject, deleteProject } = useTaskflow();
     const project = projects.find((item) => item.id === projectId);
     const projectIssues = issues.filter((issue) => issue.projectId === projectId);
     const [editing, setEditing] = useState(false);

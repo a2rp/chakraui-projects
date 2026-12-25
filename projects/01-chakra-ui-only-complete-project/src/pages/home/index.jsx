@@ -2,12 +2,11 @@ import { Link as RouterLink } from "react-router-dom";
 import { Box, Flex, Grid, HStack, Link, Text, VStack } from "@chakra-ui/react";
 import { ArrowRight, CheckCircle2, Clock3, FolderKanban, ListTodo, Plus, Sparkles } from "lucide-react";
 import { useTaskflow } from "../../state/taskflowContext";
-import { members } from "../../data/demoData";
 
 const cardStyle = { borderWidth: "1px", borderColor: "border", borderRadius: "xl", bg: "bg", overflow: "hidden" };
 
 export default function Home() {
-    const { projects, issues } = useTaskflow();
+    const { projects, issues, members } = useTaskflow();
     const doneCount = issues.filter((issue) => issue.status === "Done").length;
     const activeProjects = projects.filter((project) => project.status === "Active").length;
     const mine = issues.find((issue) => issue.assigneeId === "usr-ashish" && issue.status !== "Done");

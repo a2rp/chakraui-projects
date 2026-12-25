@@ -2,11 +2,11 @@ import { useMemo, useState } from "react";
 import { Link as RouterLink } from "react-router-dom";
 import { Box, Button, Flex, HStack, Input, Link, Text, VStack } from "@chakra-ui/react";
 import { CalendarDays, Circle, Clock3, Plus, Search } from "lucide-react";
-import { issueStatuses, members, priorities } from "../../data/demoData";
+import { issueStatuses, priorities } from "../../data/demoData";
 import { useTaskflow } from "../../state/taskflowContext";
 
 export default function Issues() {
-    const { issues, projects, addIssue, updateIssue } = useTaskflow();
+    const { issues, projects, members, addIssue, updateIssue } = useTaskflow();
     const [query, setQuery] = useState("");
     const [status, setStatus] = useState("All statuses");
     const [priority, setPriority] = useState("All priorities");

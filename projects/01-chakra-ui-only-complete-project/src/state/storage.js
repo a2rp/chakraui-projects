@@ -1,9 +1,9 @@
-import { initialIssues, projects } from "../data/demoData";
+import { initialIssues, members, projects } from "../data/demoData";
 
 const STORAGE_KEY = "taskflow-demo-v1";
 
 export function createInitialState() {
-    return { projects, issues: initialIssues };
+    return { projects, issues: initialIssues, members };
 }
 
 export function loadState() {
@@ -12,7 +12,7 @@ export function loadState() {
         if (!raw) return createInitialState();
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed.projects) || !Array.isArray(parsed.issues)) return createInitialState();
-        return { projects: parsed.projects, issues: parsed.issues };
+        return { projects: parsed.projects, issues: parsed.issues, members: Array.isArray(parsed.members) ? parsed.members : members };
     } catch {
         return createInitialState();
     }

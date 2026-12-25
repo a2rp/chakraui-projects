@@ -1,14 +1,14 @@
 import { useMemo, useState } from "react";
 import { Box, Button, Flex, Grid, HStack, Text, VStack } from "@chakra-ui/react";
 import { Download, FileBarChart2, Target, TrendingUp } from "lucide-react";
-import { issueStatuses, members, priorities } from "../../data/demoData";
+import { issueStatuses, priorities } from "../../data/demoData";
 import { useTaskflow } from "../../state/taskflowContext";
 
 const colors = { "To do": "gray.400", "In progress": "blue.500", "In review": "purple.500", Done: "green.500" };
 const ReportCard = ({ title, children }) => <Box p="5" borderWidth="1px" borderColor="border" borderRadius="xl" bg="bg"><Text fontWeight="700">{title}</Text>{children}</Box>;
 
 export default function Reports() {
-    const { issues, projects } = useTaskflow();
+    const { issues, projects, members } = useTaskflow();
     const [projectId, setProjectId] = useState("all");
     const rows = useMemo(() => projectId === "all" ? issues : issues.filter((issue) => issue.projectId === projectId), [issues, projectId]);
     const total = rows.length;
