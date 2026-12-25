@@ -1,111 +1,31 @@
 const navigation = [
-    {
-        path: "/",
-        label: "Home",
-        load: () => import("./pages/home"),
-    },
-    {
-        path: "/about",
-        label: "About",
-        load: () => import("./pages/about"),
-    },
-    {
-        path: "/services",
-        label: "Services",
-        load: () => import("./pages/services"),
-
-        children: [
-            {
-                path: "/services/web-development",
-                label: "Web Development",
-                load: () => import("./pages/serviceDetails"),
-
-                children: [
-                    {
-                        path: "/services/web-development/frontend",
-                        label: "Frontend",
-                        load: () => import("./pages/serviceDetails"),
-
-                        children: [
-                            {
-                                path: "/services/web-development/frontend/react",
-                                label: "React",
-                                load: () => import("./pages/serviceDetails"),
-                            },
-                            {
-                                path: "/services/web-development/frontend/css",
-                                label: "CSS",
-                                load: () => import("./pages/serviceDetails"),
-                            },
-                        ],
-                    },
-                    {
-                        path: "/services/web-development/backend",
-                        label: "Backend",
-                        load: () => import("./pages/serviceDetails"),
-                    },
-                ],
-            },
-            {
-                path: "/services/mobile-development",
-                label: "Mobile Development",
-                load: () => import("./pages/serviceDetails"),
-            },
-        ],
-    },
-    {
-        path: "/contact",
-        label: "Contact",
-        load: () => import("./pages/contact"),
-    },
+    { path: "/", label: "Overview" },
+    { path: "/transactions", label: "Transactions" },
+    { path: "/budgets", label: "Budgets" },
+    { path: "/accounts", label: "Accounts" },
+    { path: "/reports", label: "Reports" },
+    { path: "/settings", label: "Settings" },
 ];
-
-const flattenRoutes = (items) =>
-    items.flatMap(({ children = [], ...item }) => [
-        ...(item.path && item.load ? [item] : []),
-        ...flattenRoutes(children),
-    ]);
 
 export const config = {
     website: {
         name: "Northstar Finance",
         description: "A clear, thoughtful personal finance dashboard demo.",
     },
-
     assets: {
         favicon: `${import.meta.env.BASE_URL}favicon.ico`,
         logo: `${import.meta.env.BASE_URL}logo.png`,
         preview: `${import.meta.env.BASE_URL}preview.png`,
     },
-
     developer: {
         name: "Ashish Ranjan",
-        username: "a2rp",
-        email: "ash.ranjan09@gmail.com",
-
-        links: {
-            portfolio: "https://www.ashishranjan.net",
-            github: "https://github.com/a2rp",
-            repositories: "https://github.com/a2rp?tab=repositories",
-            linkedin: "https://www.linkedin.com/in/aashishranjan",
-            facebook: "https://www.facebook.com/theash.ashish",
-            youtube: "https://www.youtube.com/@ashishranjan-ashz",
-            codepen: "https://codepen.io/ash1198",
-        },
-
-        support: {
-            page: "https://a2rp-donation-page.netlify.app",
-            buyMeACoffee: "https://buymeacoffee.com/a2rp",
-            patreon: "https://www.patreon.com/a2rp",
-        },
+        links: { portfolio: "https://www.ashishranjan.net" },
     },
-
     navigation,
-
-    routes: flattenRoutes(navigation),
-
-    settings: {
-        goTopThreshold: 300,
-        headerScrollThreshold: 72,
-    },
+    routes: navigation.map(({ path, label }) => ({
+        path,
+        label,
+        load: () => import("./pages/placeholder"),
+    })),
+    settings: { goTopThreshold: 480 },
 };
