@@ -1,5 +1,5 @@
 import { Component } from "react";
-import { TbAlertTriangle, TbRefresh } from "react-icons/tb";
+import { AlertTriangle, RefreshCw } from "lucide-react";
 
 import styles from "./styles.module.css";
 
@@ -31,7 +31,7 @@ class ErrorBoundary extends Component {
             return (
                 <div className={styles.wrapper}>
                     <div className={styles.container}>
-                        <TbAlertTriangle className={styles.icon} />
+                        <AlertTriangle className={styles.icon} />
 
                         <h1 className={styles.title}>Something went wrong.</h1>
 
@@ -46,7 +46,7 @@ class ErrorBoundary extends Component {
                             data-hover="surface"
                             onClick={this.handleReload}
                         >
-                            <TbRefresh />
+                            <RefreshCw />
                             Reload Page
                         </button>
                     </div>
