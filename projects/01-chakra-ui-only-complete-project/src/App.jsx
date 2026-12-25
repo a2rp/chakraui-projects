@@ -9,7 +9,7 @@ import { useTaskflow } from "./state/taskflowContext";
 
 const iconMap = { overview: LayoutDashboard, projects: FolderKanban, board: CheckSquare, issues: Activity, reports: BarChart3, team: Users, settings: Settings };
 
-function Sidebar({ onNavigate, mobile = false }) {
+function Sidebar({ onNavigate, mobile = false, workspaceName }) {
     const location = useLocation();
     return <VStack as="nav" aria-label="Main navigation" align="stretch" gap="1" w="full">
         <Text px="3" pt="5" pb="2" fontSize="xs" fontWeight="700" color="fg.muted" letterSpacing=".12em">WORKSPACE</Text>
@@ -24,7 +24,7 @@ function Sidebar({ onNavigate, mobile = false }) {
                 </NavLink>
             </Link>;
         })}
-        {mobile && <Text px="5" pt="4" fontSize="xs" color="fg.muted">Northstar Studio · Demo workspace</Text>}
+        {mobile && <Text px="5" pt="4" fontSize="xs" color="fg.muted">{workspaceName} · Demo workspace</Text>}
     </VStack>;
 }
 
@@ -56,11 +56,21 @@ export default function App() {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [panel, setPanel] = useState(null);
     const [search, setSearch] = useState("");
+    const [workspaceName, setWorkspaceName] = useState(() => {
+        try { return JSON.parse(localStorage.getItem("taskflow-workspace-name")) || "Northstar Studio"; } catch { return "Northstar Studio"; }
+    });
     const closeButtonRef = useRef(null);
     const menuButtonRef = useRef(null);
     const searchInputRef = useRef(null);
     const panelTriggerRef = useRef(null);
     const { issues } = useTaskflow();
+    useEffect(() => {
+        const updateWorkspace = () => {
+            try { setWorkspaceName(JSON.parse(localStorage.getItem("taskflow-workspace-name")) || "Northstar Studio"); } catch { setWorkspaceName("Northstar Studio"); }
+        };
+        window.addEventListener("taskflow-workspace-change", updateWorkspace);
+        return () => window.removeEventListener("taskflow-workspace-change", updateWorkspace);
+    }, []);
     const closeMenu = () => setMobileOpen(false);
     const closePanel = () => setPanel(null);
     const openPanel = (name, trigger) => { panelTriggerRef.current = trigger; setPanel(name); setSearch(""); };
@@ -119,9 +129,9 @@ export default function App() {
     }, []);
     return <Flex minH="100dvh" bg="bg.subtle" color="fg">
         <Box as="aside" display={{ base: "none", lg: "block" }} w="250px" flexShrink="0" borderRightWidth="1px" borderColor="border" bg="bg" position="sticky" top="0" h="100dvh">
-            <HStack h="16" px="5" borderBottomWidth="1px" borderColor="border" gap="3"><Image src={config.assets.logo} alt="Ashish Ranjan logo" objectFit="contain" w="9" h="9" /><Box><Text fontWeight="700" lineHeight="1.2">Taskflow</Text><Text fontSize="xs" color="fg.muted">Team workspace</Text></Box></HStack>
-            <Sidebar />
-            <Box position="absolute" bottom="4" left="4" right="4" p="3" borderRadius="lg" bg="bg.muted"><Text fontSize="xs" color="fg.muted">Northstar Studio · Demo workspace</Text></Box>
+            <HStack h="16" px="5" borderBottomWidth="1px" borderColor="border" gap="3"><Image src={config.assets.logo} alt="Ashish Ranjan logo" objectFit="contain" w="9" h="9" /><Box minW="0"><Text fontWeight="700" lineHeight="1.2">Taskflow</Text><Text fontSize="xs" color="fg.muted" truncate>{workspaceName}</Text></Box></HStack>
+            <Sidebar workspaceName={workspaceName} />
+            <Box position="absolute" bottom="4" left="4" right="4" p="3" borderRadius="lg" bg="bg.muted"><Text fontSize="xs" color="fg.muted" truncate>{workspaceName} · Demo workspace</Text></Box>
         </Box>
         <Flex direction="column" minW="0" flex="1">
             <Header menuButtonRef={menuButtonRef} onOpenMenu={() => setMobileOpen(true)} onOpenPanel={openPanel} />
@@ -130,7 +140,7 @@ export default function App() {
         </Flex>
         {mobileOpen && <><Box position="fixed" inset="0" bg="blackAlpha.600" zIndex="10" onClick={closeMenu} aria-hidden="true" /><Box as="section" role="dialog" aria-modal="true" aria-label="Mobile navigation" position="fixed" insetBlock="0" left="0" w="min(86vw, 320px)" bg="bg" zIndex="11" shadow="2xl">
             <HStack h="16" px="4" justify="space-between" borderBottomWidth="1px" borderColor="border"><HStack gap="3"><Image src={config.assets.logo} alt="Ashish Ranjan logo" objectFit="contain" w="9" h="9" /><Text fontWeight="700">Taskflow</Text></HStack><IconButton ref={closeButtonRef} aria-label="Close navigation" variant="ghost" onClick={closeMenu}><X size={20} /></IconButton></HStack>
-            <Sidebar mobile onNavigate={closeMenu} />
+            <Sidebar mobile workspaceName={workspaceName} onNavigate={closeMenu} />
         </Box></>}
         {panel && <Box position="fixed" inset="0" zIndex="30" display="grid" placeItems="start center" pt={{ base: "12vh", md: "18vh" }} px="4"><Box position="absolute" inset="0" bg="blackAlpha.600" onClick={closePanel} /><Box role="dialog" aria-modal="true" aria-label={panel === "search" ? "Search workspace" : panel === "help" ? "Taskflow help" : "Notifications"} position="relative" w="full" maxW={panel === "search" ? "2xl" : "lg"} maxH="70vh" overflowY="auto" bg="bg" borderWidth="1px" borderColor="border" borderRadius="xl" shadow="2xl">
             <HStack justify="space-between" px="5" py="4" borderBottomWidth="1px" borderColor="border"><Text fontWeight="700">{panel === "search" ? "Search workspace" : panel === "help" ? "Quick help" : "Notifications"}</Text><IconButton aria-label="Close panel" size="sm" variant="ghost" onClick={closePanel}><X size={18} /></IconButton></HStack>
