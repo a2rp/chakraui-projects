@@ -1,0 +1,39 @@
+.page { max-width: 1240px; margin: 4px auto 0; }
+.heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 15px; margin-bottom: 22px; }
+.eyebrow { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; color: var(--brand); font-size: 10px; font-weight: 750; letter-spacing: 1px; }
+.heading h1 { margin: 0; font: 800 clamp(24px, 3vw, 31px) Manrope, sans-serif; letter-spacing: -1.1px; }
+.heading p, .sectionHeading p { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
+.currentBadge { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 20px; font-size: 9px; }
+.currentBadge span { width: 8px; height: 8px; border-radius: 50%; }
+.palettePanel, .valuesPanel, .codePanel { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); }
+.palettePanel { padding: 17px; }
+.sectionHeading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sectionHeading h2 { margin: 0; font: 700 13px Manrope, sans-serif; }
+.sectionHeading p { font-size: 10px; }
+.search { display: flex; width: 180px; height: 33px; align-items: center; gap: 7px; padding: 0 9px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); }
+.search input { width: 100%; border: 0; outline: 0; color: var(--text); background: transparent; font-size: 10px; }
+.swatchGrid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 9px; margin-top: 19px; }
+.swatch { min-width: 0; padding: 0; border: 0; color: var(--text); background: transparent; text-align: left; }
+.swatchColor { display: grid; height: clamp(54px, 7vw, 84px); place-items: center; border: 1px solid #17223c12; border-radius: 8px; transition: transform .15s ease; }
+.swatch:hover .swatchColor { transform: translateY(-2px); }
+.swatchColor > span { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 50%; color: var(--text); background: #ffffffd9; opacity: 0; }
+.swatch:hover .swatchColor > span { opacity: 1; }
+.swatch strong, .swatch code { display: block; margin-top: 7px; }
+.swatch strong { font-size: 10px; }
+.swatch code { color: var(--muted); font: 8px ui-monospace, monospace; }
+.noResults { grid-column: 1 / -1; padding: 25px; color: var(--muted); font-size: 11px; text-align: center; }
+.contentGrid { display: grid; grid-template-columns: minmax(280px, .82fr) minmax(0, 1.18fr); gap: 14px; margin-top: 14px; }
+.valuesPanel, .codePanel { padding: 15px; }
+.tokenRows { margin-top: 13px; }
+.tokenRow { display: flex; align-items: center; gap: 9px; padding: 11px 0; border-top: 1px solid var(--line); }
+.tokenSwatch { width: 29px; height: 29px; flex: 0 0 auto; border: 1px solid #17223c12; border-radius: 7px; }
+.tokenName { display: grid; min-width: 0; gap: 3px; flex: 1; }
+.tokenName strong { color: var(--text); font: 600 10px ui-monospace, monospace; }
+.tokenName small { color: var(--muted); font-size: 8px; }
+.tokenRow code { color: var(--muted); font: 9px ui-monospace, monospace; }
+.tokenRow button { display: grid; width: 28px; height: 28px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); background: var(--surface); }
+.tokenRow button:hover { color: var(--brand); border-color: var(--brand); }
+.copyButton { display: flex; align-items: center; gap: 5px; height: 27px !important; padding: 0 8px !important; border-color: var(--line) !important; border-radius: 7px !important; color: var(--muted) !important; font-size: 9px !important; }
+.codePanel > .sectionHeading { margin-bottom: 13px; }
+@media (max-width: 980px) { .swatchGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); } .contentGrid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .heading { align-items: flex-start; flex-direction: column; } .currentBadge { align-self: flex-start; } .palettePanel { padding: 12px; } .sectionHeading { align-items: flex-start; flex-direction: column; } .search { width: 100%; } .swatchGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; } .swatchColor { height: 47px; } .tokenRow { gap: 6px; } .tokenName small { display: none; } }

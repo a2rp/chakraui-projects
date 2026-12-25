@@ -1,0 +1,14 @@
+.tree { display: flex; min-width: 0; flex-direction: column; border-right: 1px solid var(--line); background: var(--subtle); color: var(--muted); font: 10px ui-monospace, monospace; }
+.treeHeader { display: flex; height: 34px; align-items: center; justify-content: space-between; padding: 0 11px; border-bottom: 1px solid var(--line); color: #989faf; font: 700 8px "DM Sans", sans-serif; letter-spacing: .8px; }
+.fileRoot, .branch, .file, .leaf { display: flex; min-width: 0; align-items: center; gap: 7px; color: inherit; text-align: left; white-space: nowrap; }
+.fileRoot { min-height: 29px; padding: 0 10px; color: var(--text); }
+.branch, .file, .leaf { width: 100%; min-height: 26px; padding: 0 9px; border: 0; background: transparent; font: inherit; }
+.branch:hover, .file:hover, .leaf:hover { color: var(--text); background: var(--hover); }
+.branch > svg:first-child { color: #959dad; }
+.children { padding-left: 12px; }
+.shades { padding-left: 15px; }
+.leaf { min-height: 23px; padding-left: 10px; }
+.leaf svg { color: var(--brand); }
+.selected { color: var(--brand); background: var(--brand-soft); }
+.treeFooter { display: flex; justify-content: space-between; margin-top: auto; padding: 9px 10px; border-top: 1px solid var(--line); color: var(--muted); font: 8px "DM Sans", sans-serif; }
+@media (max-width: 480px) { .tree { border-right: 0; border-bottom: 1px solid var(--line); } .treeFooter { display: none; } }

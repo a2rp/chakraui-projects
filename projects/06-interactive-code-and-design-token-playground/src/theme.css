@@ -1,0 +1,23 @@
+:root {
+    color-scheme: light;
+    --brand: #635bff;
+    --brand-soft: #635bff18;
+    --page: #f5f7fb;
+    --surface: #ffffff;
+    --subtle: #f8f9fc;
+    --hover: #f1f3f8;
+    --text: #202638;
+    --muted: #737c8f;
+    --line: #e8ebf1;
+    --card-radius: 16px;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #11141b;
+    --surface: #191e28;
+    --subtle: #202632;
+    --hover: #252c39;
+    --text: #eef1f8;
+    --muted: #9ca5b6;
+    --line: #2d3543;
+}

@@ -64,15 +64,25 @@ Northstar Academy is a frontend-only learning workspace with course and student 
 - **Project README:** [Features, routes, setup, and all screenshots](projects/05-chakra-ui-learning-management-dashboard/README.md)
 - **Live URL:** [05-chakra-ui-learning-management-da.vercel.app](https://05-chakra-ui-learning-management-da.vercel.app)
 
+### 06 - Interactive Code and Design Token Playground
+
+Token Studio is a frontend-only Chakra UI workspace for editing brand colors and radii, previewing components live, exploring a generated token scale, and copying a Chakra theme configuration. It includes a component gallery, responsive navigation, and a browser-local theme inspector.
+
+![Token Studio theme editor](projects/06-interactive-code-and-design-token-playground/screenshot.png)
+
+- **Project folder:** [`projects/06-interactive-code-and-design-token-playground`](projects/06-interactive-code-and-design-token-playground)
+- **Project README:** [Features, routes, setup, and screenshots](projects/06-interactive-code-and-design-token-playground/README.md)
+- **Live URL:** [06-interactive-code-and-design-toke.vercel.app](https://06-interactive-code-and-design-toke.vercel.app) (public production URL)
+
 ## Run locally
 
 ```bash
-cd projects/05-chakra-ui-learning-management-dashboard
+cd projects/06-interactive-code-and-design-token-playground
 npm install
 npm run dev
 ```
 
-Run `npm test`, `npm run lint`, and `npm run build` from a project folder to validate it. Projects 02, 03, and 04 also provide `npm run test:e2e` for headless browser smoke checks.
+Run `npm run lint` and `npm run build` from the project folder to validate it.
 
 ## License
 

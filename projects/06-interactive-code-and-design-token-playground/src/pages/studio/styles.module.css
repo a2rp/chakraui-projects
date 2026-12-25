@@ -1,0 +1,71 @@
+.page { --studio-line: var(--line); }
+.heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin: 4px 0 23px; }
+.eyebrow { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; color: var(--brand); font-size: 10px; font-weight: 750; letter-spacing: 1.05px; }
+.heading h1 { margin: 0; font: 800 clamp(24px, 3vw, 31px) Manrope, sans-serif; letter-spacing: -1.15px; }
+.heading p, .panelHeading p, .previewTop p, .codeHeader p { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+.resetButton { display: flex; align-items: center; gap: 7px; height: 34px; border-color: var(--line) !important; border-radius: 8px !important; color: var(--muted) !important; background: var(--surface) !important; font-size: 11px !important; }
+.studioGrid { display: grid; grid-template-columns: minmax(235px, .74fr) minmax(0, 1.65fr); align-items: start; gap: 17px; }
+.panel, .previewPanel, .codePanel { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); }
+.panelHeading, .previewTop, .codeHeader { display: flex; align-items: flex-start; justify-content: space-between; padding: 16px 17px; border-bottom: 1px solid var(--line); }
+.panelHeading h2, .previewTop h2, .codeHeader h2 { margin: 0; font: 700 13px Manrope, sans-serif; }
+.panelHeading p, .previewTop p, .codeHeader p { font-size: 10px; }
+.step { display: grid; width: 28px; height: 24px; place-items: center; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); font-size: 9px; }
+.panelBody { padding: 16px 17px 14px; }
+.sectionDivider { height: 1px; margin: 16px 0; background: var(--line); }
+.fieldHeading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; color: var(--text); font-size: 11px; font-weight: 650; }
+.muted { color: var(--muted); font-size: 10px; font-weight: 450; }
+.presetGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.preset { display: flex; min-width: 0; align-items: center; gap: 8px; padding: 8px 7px; border: 1px solid transparent; border-radius: 9px; color: var(--muted); background: var(--subtle); font-size: 10px; text-align: left; }
+.preset:hover { color: var(--text); border-color: var(--line); }
+.presetActive { color: var(--text); border-color: color-mix(in srgb, var(--brand) 42%, transparent); background: var(--brand-soft); }
+.presetSwatch { display: grid; width: 24px; height: 24px; flex: 0 0 auto; place-items: center; border-radius: 7px; color: white; }
+.radiusOptions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.radiusOption { display: grid; min-height: 49px; align-content: center; justify-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); background: var(--surface); font-size: 9px; }
+.radiusOption > span { width: 20px; height: 16px; border: 2px solid var(--muted); }
+.radiusActive { color: var(--brand); border-color: var(--brand); background: var(--brand-soft); }
+.radiusActive > span { border-color: var(--brand); }
+.controlNote { display: flex; align-items: center; gap: 8px; margin-top: 17px; color: var(--muted); font-size: 9px; }
+.noteDot { width: 6px; height: 6px; border-radius: 50%; background: #34b98b; }
+.previewTop { align-items: center; }
+.liveBadge { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 20px; font-size: 9px; }
+.liveBadge span { width: 5px; height: 5px; border-radius: 50%; background: #19a777; }
+.canvas { padding: 15px; background: var(--subtle); }
+.previewWindow { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 8px 24px #17223c0c; }
+.previewNav { display: flex; height: 43px; align-items: center; gap: 18px; padding: 0 14px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 9px; }
+.previewLogo { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 7px; color: white; font-size: 10px; font-weight: 750; }
+.previewNav strong { margin-left: -12px; color: var(--text); font: 750 10px Manrope, sans-serif; }
+.previewAvatar { display: grid; width: 23px; height: 23px; place-items: center; margin-left: auto; border-radius: 50%; color: var(--text); background: var(--hover); font-size: 8px; font-weight: 700; }
+.previewContent { padding: 17px; }
+.previewWelcome { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.previewOverline { color: var(--muted); font-size: 7px; font-weight: 700; letter-spacing: .7px; }
+.previewWelcome h3 { margin: 5px 0 3px; color: var(--text); font: 750 16px Manrope, sans-serif; letter-spacing: -.4px; }
+.previewWelcome h3 span { color: var(--brand); }
+.previewWelcome p { margin: 0; color: var(--muted); font-size: 9px; }
+.primaryPreview { height: 30px !important; padding: 0 11px !important; color: white !important; font-size: 9px !important; }
+.metricGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.metricCard, .activityCard, .taskCard { border: 1px solid var(--line) !important; background: var(--surface) !important; box-shadow: none !important; }
+.metricCard [data-part="body"], .activityCard [data-part="body"], .taskCard [data-part="body"] { padding: 11px !important; }
+.metricLabel { display: block; color: var(--muted); font-size: 8px; }
+.metricValue { display: block; margin-top: 6px; color: var(--text); font: 750 20px Manrope, sans-serif; }
+.metricDelta { display: block; margin-top: 5px; font-size: 8px; font-weight: 600; }
+.previewLower { display: grid; grid-template-columns: 1.15fr .85fr; gap: 9px; margin-top: 9px; }
+.cardTitle { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; color: var(--text); font-size: 9px; }
+.cardTitle button { display: flex; align-items: center; gap: 3px; border: 0; color: var(--muted); background: transparent; font-size: 8px; }
+.activityRow { display: flex; align-items: center; gap: 7px; padding: 7px 0; border-top: 1px solid var(--line); }
+.activityRow > span { display: grid; width: 23px; height: 23px; flex: 0 0 auto; place-items: center; border-radius: 50%; font-size: 8px; font-weight: 700; }
+.activityRow strong, .activityRow small { display: block; overflow: hidden; max-width: 140px; text-overflow: ellipsis; white-space: nowrap; }
+.activityRow strong { color: var(--text); font-size: 8px; font-weight: 600; }
+.activityRow small { margin-top: 3px; color: var(--muted); font-size: 7px; }
+.taskInput { display: flex; align-items: center; gap: 6px; padding: 6px 0; color: var(--muted); font-size: 8px; }
+.taskInput input { accent-color: var(--brand); }
+.previewInput { height: 26px !important; margin-top: 5px; border-color: var(--line) !important; border-radius: 6px !important; background: var(--subtle) !important; font-size: 8px !important; }
+.canvasFoot { display: flex; justify-content: space-between; padding: 10px 2px 0; color: var(--muted); font-size: 9px; }
+.canvasFoot span:first-child { display: flex; align-items: center; gap: 6px; }
+.canvasFoot i { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
+.codePanel { grid-column: 1 / -1; }
+.codeHeader { padding-top: 13px; padding-bottom: 13px; }
+.fileType { display: grid; width: 28px; height: 26px; place-items: center; border-radius: 7px; color: #c99538; background: #d9aa4020; font: 750 9px ui-monospace, monospace; }
+.codeLayout { display: grid; grid-template-columns: 180px 1fr; min-height: 230px; }
+@media (max-width: 1120px) { .studioGrid { grid-template-columns: minmax(220px, .8fr) minmax(0, 1.3fr); } .previewNav { gap: 12px; } }
+@media (max-width: 760px) { .studioGrid { grid-template-columns: 1fr; } .codePanel { grid-column: auto; } .panelBody { padding: 14px; } .heading { align-items: flex-start; } .heading p { max-width: 420px; line-height: 1.55; } }
+@media (max-width: 480px) { .heading { flex-direction: column; margin-bottom: 17px; } .resetButton { align-self: flex-start; } .canvas { padding: 8px; } .previewNav { gap: 8px; padding: 0 8px; } .previewNav > span:not(.previewAvatar) { display: none; } .previewNav strong { margin-left: -5px; } .previewContent { padding: 11px 9px; } .previewWelcome h3 { font-size: 13px; } .primaryPreview { height: 27px !important; padding: 0 7px !important; font-size: 8px !important; } .metricGrid { gap: 5px; } .metricCard [data-part="body"] { padding: 8px 6px !important; } .metricValue { font-size: 17px; } .previewLower { grid-template-columns: 1fr; } .codeLayout { grid-template-columns: 1fr; } }
