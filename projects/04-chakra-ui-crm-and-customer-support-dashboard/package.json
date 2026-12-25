@@ -29,6 +29,7 @@
         "lint": "eslint .",
         "test": "vitest run",
         "test:e2e": "playwright test",
+        "screenshots": "node scripts/capture-screenshots.mjs",
         "preview": "vite preview"
     },
     "dependencies": {
