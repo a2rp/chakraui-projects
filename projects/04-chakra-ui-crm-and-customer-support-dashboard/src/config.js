@@ -17,5 +17,6 @@ export const config = {
     routes: [
         { path: "/", label: "Overview", load: () => import("./pages/home") },
         { path: "/customers", label: "Customers", load: () => import("./pages/customers") },
+        { path: "/customers/:customerId", label: "Customer details", load: () => import("./pages/customerDetails") },
     ],
 };

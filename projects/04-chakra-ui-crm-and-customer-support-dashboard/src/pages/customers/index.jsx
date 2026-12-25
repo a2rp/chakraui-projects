@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { Button, Input } from "@chakra-ui/react";
 import { TbSearch, TbPlus, TbPencil, TbTrash, TbArrowUpRight, TbX } from "react-icons/tb";
 
@@ -65,7 +66,7 @@ const Customers = () => {
                                 <td>{customer.company}</td><td>{customer.plan}</td>
                                 <td><span className={`${styles.status} ${styles[customer.status.toLowerCase().replaceAll(" ", "-")]}`}>{customer.status}</span></td>
                                 <td>${Number(customer.value || 0).toLocaleString()}</td><td>{customer.owner}</td>
-                                <td><div className={styles.rowActions}><button type="button" aria-label={`Edit ${customer.name}`} title="Edit customer" onClick={() => openEdit(customer)}><TbPencil /></button><button type="button" aria-label={`Delete ${customer.name}`} title="Delete customer" onClick={() => remove(customer)}><TbTrash /></button><a href={`/customers/${customer.id}`} aria-label={`View ${customer.name}`} title="Customer details"><TbArrowUpRight /></a></div></td>
+                                <td><div className={styles.rowActions}><button type="button" aria-label={`Edit ${customer.name}`} title="Edit customer" onClick={() => openEdit(customer)}><TbPencil /></button><button type="button" aria-label={`Delete ${customer.name}`} title="Delete customer" onClick={() => remove(customer)}><TbTrash /></button><Link to={`/customers/${customer.id}`} aria-label={`View ${customer.name}`} title="Customer details"><TbArrowUpRight /></Link></div></td>
                             </tr>)}
                             {filtered.length === 0 && <tr><td colSpan="7"><div className={styles.empty}><TbSearch aria-hidden="true" /><strong>No customers found</strong><span>Try another search or status filter.</span></div></td></tr>}
                         </tbody>
