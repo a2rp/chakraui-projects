@@ -787,6 +787,25 @@ hr {
 .budget-track > span { display: block; height: 100%; border-radius: inherit; background: #4b876b; }
 .budget-track > span.near-limit { background: #d39a55; }
 .budget-preview > div:last-child p { color: var(--color-text-muted); font-size: 9px; }
+.budget-metrics { margin-bottom: 15px; }
+.budget-panel { padding-bottom: 23px; }
+.budget-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.budget-card { display: grid; min-width: 0; gap: 12px; padding: 15px; border: 1px solid var(--color-border); border-radius: 10px; }
+.budget-card-head { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto; align-items: center; gap: 9px; }
+.budget-category-icon { display: grid; width: 33px; height: 33px; place-items: center; border-radius: 9px; background: color-mix(in srgb, var(--category-color) 14%, var(--color-background)); color: var(--category-color); font-size: 13px; font-weight: 700; }
+.budget-card-name, .budget-card-total { display: grid; min-width: 0; gap: 3px; }
+.budget-card-name strong { overflow: hidden; color: var(--color-primary); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.budget-card-name small, .budget-card-total small { color: var(--color-text-muted); font-size: 9px; }
+.budget-card-total { text-align: right; }
+.budget-card-total strong { color: var(--color-primary); font-size: 11px; }
+.budget-card-actions { display: flex; gap: 0; }
+.budget-large-track { height: 7px; overflow: hidden; border-radius: 9px; background: var(--color-surface); }
+.budget-large-track span { display: block; height: 100%; border-radius: inherit; background: var(--category-color); }
+.budget-large-track span.near-limit { background: #d39a55; }
+.budget-large-track span.over-limit { background: #c45f52; }
+.budget-card > div:last-child p { color: var(--color-text-muted); font-size: 9px; }
+.budget-empty { display: grid; justify-items: center; gap: 12px; padding: 42px 16px; }
+.budget-empty p { color: var(--color-text-muted); font-size: 11px; }
 .transaction-toolbar { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 17px; }
 .transaction-toolbar > label:not(.transaction-search) select { min-height: 38px; padding: 0 29px 0 10px; border: 1px solid var(--color-border); border-radius: 7px; background: var(--color-background); color: var(--color-primary); font-size: 10px; }
 .transaction-search { display: flex; min-width: min(100%, 260px); min-height: 38px; flex: 1; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid var(--color-border); border-radius: 7px; color: var(--color-text-muted); }
@@ -828,6 +847,7 @@ hr {
     .main { padding-top: 24px; }
     .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .overview-main-grid, .overview-bottom-grid { grid-template-columns: 1fr; }
+    .budget-list { grid-template-columns: 1fr; }
 }
 @media (max-width: 540px) {
     .topbar { min-height: 64px; padding-inline: 13px; }

@@ -25,7 +25,7 @@ export const config = {
     routes: navigation.map(({ path, label }) => ({
         path,
         label,
-        load: path === "/" ? () => import("./pages/overview") : path === "/transactions" ? () => import("./pages/transactions") : () => import("./pages/placeholder"),
+        load: path === "/" ? () => import("./pages/overview") : path === "/transactions" ? () => import("./pages/transactions") : path === "/budgets" ? () => import("./pages/budgets") : () => import("./pages/placeholder"),
     })),
     settings: { goTopThreshold: 480 },
 };
