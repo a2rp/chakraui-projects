@@ -57,7 +57,31 @@ src/config.js           Site metadata and route registry
 
 ## Screenshots
 
-The root `screenshot.png` shows the current app. More route screenshots will be added as part of the final walkthrough.
+The root `screenshot.png` shows the current overview. Fresh route captures are also available below.
+
+| Overview | Foundations |
+| --- | --- |
+| ![Overview](./screenshots/overview.png) | ![Foundations](./screenshots/foundations.png) |
+
+| Typography and icons | Forms and inputs |
+| --- | --- |
+| ![Typography and icons](./screenshots/typography-icons.png) | ![Forms and inputs](./screenshots/forms-inputs.png) |
+
+| Buttons and actions | Data display |
+| --- | --- |
+| ![Buttons and actions](./screenshots/buttons-actions.png) | ![Data display](./screenshots/data-display.png) |
+
+| Feedback and overlays | Navigation |
+| --- | --- |
+| ![Feedback and overlays](./screenshots/feedback-overlays.png) | ![Navigation](./screenshots/navigation.png) |
+
+| Utilities | Theme studio |
+| --- | --- |
+| ![Utilities](./screenshots/utilities.png) | ![Theme studio](./screenshots/theme-studio.png) |
+
+| Pattern playground |
+| --- |
+| ![Pattern playground](./screenshots/patterns.png) |
 
 ## License and author
 
