@@ -44,6 +44,16 @@ Northstar Finance is a frontend-only, multi-route money workspace with transacti
 - **Project README:** [Features, routes, demo details, and fresh screenshots](projects/03-chakra-ui-personal-finance-dashboard/README.md)
 - **Live URL:** [03-chakra-ui-personal-finance-dashb.vercel.app](https://03-chakra-ui-personal-finance-dashb.vercel.app)
 
+### 04 - Chakra UI CRM & Customer Support Dashboard
+
+Northstar Support is a frontend-only customer operations workspace with searchable customer profiles, support ticket workflows, reports with CSV export, browser-local persistence, responsive navigation, and a light/dark theme.
+
+![Northstar Support overview dashboard](projects/04-chakra-ui-crm-and-customer-support-dashboard/screenshots/01-overview.png)
+
+- **Project folder:** [`projects/04-chakra-ui-crm-and-customer-support-dashboard`](projects/04-chakra-ui-crm-and-customer-support-dashboard)
+- **Project README:** [Features, routes, setup, and all screenshots](projects/04-chakra-ui-crm-and-customer-support-dashboard/README.md)
+- **Live URL:** Deployment pending
+
 ## Run locally
 
 ```bash
@@ -52,7 +62,7 @@ npm install
 npm run dev
 ```
 
-Run `npm test`, `npm run lint`, and `npm run build` from a project folder to validate it. Projects 02 and 03 also provide `npm run test:e2e` for headless browser smoke checks.
+Run `npm test`, `npm run lint`, and `npm run build` from a project folder to validate it. Projects 02, 03, and 04 also provide `npm run test:e2e` for headless browser smoke checks.
 
 ## License
 
