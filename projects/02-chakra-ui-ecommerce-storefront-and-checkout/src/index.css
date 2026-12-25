@@ -79,6 +79,8 @@ img { display: block; max-width: 100%; }
 .footer-cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 15px; color: var(--green-dark); font-weight: 700; }
 .footer-bottom { min-height: 54px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
 .footer-bottom a { color: var(--ink); font-weight: 700; }
+.reset-demo-button { color: var(--muted); font-size: 10px; text-decoration: underline; text-underline-offset: 3px; }
+.reset-demo-button:hover { color: var(--green-dark); }
 .home-hero { display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: clamp(32px, 7vw, 100px); min-height: 570px; padding: 54px 0 66px; }
 .hero-copy { max-width: 560px; }
 .eyebrow { display: flex; align-items: center; gap: 8px; }
