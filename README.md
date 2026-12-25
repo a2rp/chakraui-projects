@@ -1,14 +1,20 @@
-﻿# Chakra UI Projects
+# Chakra UI Projects
 
-This repository contains Chakra UI learning projects and complete frontend applications. Projects progress from component fundamentals to responsive product interfaces.
+Frontend learning projects built with Chakra UI. The sequence starts with component fundamentals and moves toward complete product interface patterns.
 
 ## Projects
 
-Projects are organized as numbered folders under `projects/`. Each project will include its own README, screenshots, setup instructions, and live URL after deployment.
+### 00 - Chakra UI Learning Hub
 
-## Run a project locally
+A responsive, multi-route component workshop with interactive examples for Chakra UI foundations, inputs, data display, navigation, feedback, theme controls, utilities, and practical product patterns.
 
-Open a project's directory and run its app-specific scripts. For example:
+![Chakra UI Learning Hub](projects/00-chakra-ui-learning-hub/screenshot.png)
+
+- **Project folder:** [`projects/00-chakra-ui-learning-hub`](projects/00-chakra-ui-learning-hub)
+- **Project README:** [Features, routes, and screenshots](projects/00-chakra-ui-learning-hub/README.md)
+- **Live URL:** To be added after deployment.
+
+## Run locally
 
 ```bash
 cd projects/00-chakra-ui-learning-hub
@@ -16,15 +22,8 @@ npm install
 npm run dev
 ```
 
-Run `npm run lint` and `npm run build` in each project directory to validate it.
+Run `npm run lint` and `npm run build` from the project folder to validate it.
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-### 00 - Chakra UI Learning Hub
-
-A multi-route learning app with interactive examples for Chakra foundations, forms, data display, navigation, overlays, theming, and practical UI patterns.
-
-- **Project directory:** [`projects/00-chakra-ui-learning-hub`](https://github.com/a2rp/chakraui-projects/tree/main/projects/00-chakra-ui-learning-hub)
-- **Project README:** [Read project coverage](projects/00-chakra-ui-learning-hub/README.md)
