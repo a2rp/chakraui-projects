@@ -4,8 +4,8 @@ import { Box, Button, Container, Flex, HStack, Link, Text } from "@chakra-ui/rea
 import { Heart, Menu, Moon, Search, ShoppingBag, Sun, X } from "lucide-react";
 
 const links = [
+    { to: "/", label: "Home" },
     { to: "/shop", label: "Shop" },
-    { to: "/shop?category=home", label: "Home" },
     { to: "/shop?category=apparel", label: "Apparel" },
     { to: "/about", label: "Our story" },
 ];

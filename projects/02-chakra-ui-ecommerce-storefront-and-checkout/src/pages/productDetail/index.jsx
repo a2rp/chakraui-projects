@@ -45,7 +45,7 @@ const ProductDetail = () => {
                     <div className="detail-accordions"><details open><summary>What makes it special</summary><ul>{product.details.map((detail) => <li key={detail}>{detail}</li>)}</ul></details><details><summary>Care & materials</summary><p>Made with {product.material.toLowerCase()}. Please refer to the care label and product notes for the best way to keep it in good shape.</p></details></div>
                 </Box>
             </div>
-            {related.length > 0 && <section className="detail-related"><div className="section-heading"><div><Text className="eyebrow">GOOD COMPANY</Text><Heading as="h2">You may also like</Heading></div><Link as={RouterLink} to={`/shop?category=${product.category}`} className="section-link">More in {product.categoryLabel} <ArrowRight size={15} /></Link></div><SimpleGrid columns={{ base: 2, md: 4 }} gap={{ base: 3, md: 5 }}>{related.map((item) => <ProductCard key={item.id} product={item} compact />)}</SimpleGrid></section>}
+            {related.length > 0 && <section className="detail-related"><div className="section-heading"><div><Text className="eyebrow">GOOD COMPANY</Text><Heading as="h2">You may also like</Heading></div><Link as={RouterLink} to={`/shop?category=${product.category}`} className="section-link">More in Shop <ArrowRight size={15} /></Link></div><SimpleGrid columns={{ base: 2, md: 4 }} gap={{ base: 3, md: 5 }}>{related.map((item) => <ProductCard key={item.id} product={item} compact />)}</SimpleGrid></section>}
         </Container>
     );
 };
