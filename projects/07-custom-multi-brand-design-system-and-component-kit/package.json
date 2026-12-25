@@ -1,0 +1,50 @@
+{
+    "name": "chakra-ui-custom-multi-brand-design-system",
+    "version": "1.0.0",
+    "private": true,
+    "description": "A multi-brand Chakra UI design system and component kit playground.",
+    "author": "Ashish Ranjan",
+    "license": "MIT",
+    "type": "module",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/a2rp/chakraui-projects.git"
+    },
+    "homepage": "https://github.com/a2rp/chakraui-projects/tree/main/projects/07-custom-multi-brand-design-system-and-component-kit",
+    "bugs": {
+        "url": "https://github.com/a2rp/chakraui-projects/issues"
+    },
+    "keywords": [
+        "react",
+        "vite",
+        "chakra-ui",
+        "design-system",
+        "multi-brand",
+        "component-recipes"
+    ],
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "lint": "eslint .",
+        "preview": "vite preview"
+    },
+    "dependencies": {
+        "@chakra-ui/react": "^3.38.0",
+        "@emotion/react": "^11.14.0",
+        "lucide-react": "^1.96.0",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "react-router-dom": "^7.18.7"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
+        "@vitejs/plugin-react": "^6.3.0",
+        "eslint": "^10.15.0",
+        "eslint-plugin-react-hooks": "^7.1.1",
+        "eslint-plugin-react-refresh": "^0.5.8",
+        "globals": "^17.14.0",
+        "vite": "^8.4.0"
+    }
+}

@@ -1,0 +1,50 @@
+.page { display: grid; gap: 16px; }
+.pageHeading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding-bottom: 8px; }
+.pageHeading h1 { margin-top: 7px; font-size: clamp(32px, 4vw, 46px); letter-spacing: -.055em; }
+.eyebrow { display: flex; align-items: center; gap: 7px; color: var(--chakra-colors-brand-solid); font-size: 9px; font-weight: 750; letter-spacing: .14em; }
+.subtitle { max-width: 620px; margin-top: 9px; color: var(--chakra-colors-fg-muted); font-size: 12px; line-height: 1.7; }
+.section { min-width: 0; border: 1px solid var(--chakra-colors-line); border-radius: 13px; background: var(--chakra-colors-panel); }
+.sectionHead { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 18px; }
+.sectionHead h2 { font-size: 15px; letter-spacing: -.025em; }
+.sectionHead p { margin-top: 4px; color: var(--chakra-colors-fg-muted); font-size: 10px; }
+.brandGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.brandCard { display: flex; min-width: 0; align-items: center; gap: 10px; padding: 13px; border: 1px solid var(--chakra-colors-line); border-radius: 10px; background: var(--chakra-colors-panel); color: var(--chakra-colors-fg); text-align: left; cursor: pointer; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+.brandCard:hover { transform: translateY(-1px); border-color: var(--chakra-colors-brand-solid); }
+.brandCardActive { border-color: var(--chakra-colors-brand-solid); background: var(--chakra-colors-brand-soft); }
+.brandDot { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; border-radius: 9px; color: white; }
+.brandInfo { display: grid; min-width: 0; gap: 2px; }
+.brandInfo strong { font-size: 11px; }
+.brandInfo small { color: var(--chakra-colors-fg-muted); font-size: 9px; }
+.brandCard > code { margin-left: auto; color: var(--chakra-colors-fg-muted); font-family: var(--chakra-fonts-mono); font-size: 9px; }
+.activeHex { color: var(--chakra-colors-brand-solid); font-family: var(--chakra-fonts-mono); font-size: 10px; }
+.scaleGrid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
+.scaleToken { display: grid; min-width: 0; gap: 8px; }
+.swatch { display: block; height: clamp(42px, 5vw, 64px); border: 1px solid #0000000d; border-radius: 8px; }
+.scaleToken div { display: flex; justify-content: space-between; gap: 4px; }
+.scaleToken strong { font-size: 9px; }
+.scaleToken code { color: var(--chakra-colors-fg-muted); font-family: var(--chakra-fonts-mono); font-size: 8px; }
+.previewGrid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 12px; }
+.semanticRow { display: flex; align-items: center; gap: 10px; min-height: 54px; border-bottom: 1px solid var(--chakra-colors-line); }
+.semanticRow:last-child { border-bottom: 0; }
+.semanticSwatch { width: 25px; height: 25px; flex: 0 0 auto; border: 1px solid var(--chakra-colors-line); border-radius: 7px; }
+.semanticRow div { display: grid; gap: 2px; }
+.semanticRow strong { font-family: var(--chakra-fonts-mono); font-size: 10px; }
+.semanticRow small { color: var(--chakra-colors-fg-muted); font-size: 9px; }
+.semanticRow code { margin-left: auto; color: var(--chakra-colors-fg-muted); font-family: var(--chakra-fonts-mono); font-size: 9px; }
+.code { max-height: 360px; overflow: auto; padding: 16px; border: 1px solid #30303d; border-radius: 10px; color: #dcdeed; background: #171821; font-family: var(--chakra-fonts-mono); font-size: 10px; line-height: 1.7; white-space: pre; }
+.livePreview { border: 1px solid var(--chakra-colors-line); border-radius: 13px; background: var(--chakra-colors-panel); }
+.previewHeader { margin-bottom: 14px; }
+.previewHeader h2 { margin-top: 5px; font-size: 17px; letter-spacing: -.035em; }
+.previewSurface { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 19px; border: 1px solid var(--chakra-colors-line); border-radius: 11px; background: var(--chakra-colors-canvas); }
+.previewSurface h3 { margin-top: 6px; font-size: 18px; letter-spacing: -.04em; }
+.previewSurface p:not(.previewOverline) { margin-top: 5px; color: var(--chakra-colors-fg-muted); font-size: 10px; }
+.previewOverline { color: var(--chakra-colors-brand-solid); font-size: 8px; font-weight: 750; letter-spacing: .13em; }
+
+@media (max-width: 850px) { .brandGrid { grid-template-columns: 1fr; } .brandCard > code { font-size: 8px; } .previewGrid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+    .pageHeading { align-items: flex-start; flex-direction: column; }
+    .scaleGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 13px; }
+    .swatch { height: 44px; }
+    .previewSurface { align-items: flex-start; flex-direction: column; }
+    .sectionHead { align-items: flex-start; flex-direction: column; }
+}

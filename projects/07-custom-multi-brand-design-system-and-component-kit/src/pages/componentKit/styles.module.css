@@ -1,0 +1,39 @@
+.page { display: grid; gap: 15px; }
+.pageHeading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding-bottom: 8px; }
+.pageHeading h1 { margin-top: 7px; font-size: clamp(32px, 4vw, 46px); letter-spacing: -.055em; }
+.eyebrow { display: flex; align-items: center; gap: 7px; color: var(--chakra-colors-brand-solid); font-size: 9px; font-weight: 750; letter-spacing: .14em; }
+.subtitle { max-width: 640px; margin-top: 9px; color: var(--chakra-colors-fg-muted); font-size: 12px; line-height: 1.7; }
+.recipeBadge { display: inline-flex; width: fit-content; align-items: center; gap: 5px; white-space: nowrap; }
+.topGrid, .bottomGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.demoCard { min-width: 0; border: 1px solid var(--chakra-colors-line); border-radius: 13px; background: var(--chakra-colors-panel); }
+.cardTitle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
+.cardTitle h2 { margin-top: 4px; font-size: 16px; letter-spacing: -.03em; }
+.cardTitle code { color: var(--chakra-colors-fg-muted); font-family: var(--chakra-fonts-mono); font-size: 9px; }
+.cardKicker { color: var(--chakra-colors-brand-solid); font-size: 8px; font-weight: 750; letter-spacing: .13em; }
+.cardDescription { margin-bottom: 17px; color: var(--chakra-colors-fg-muted); font-size: 10px; line-height: 1.65; }
+.variantRow, .sizeRow, .badgeRow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.sizeRow { margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--chakra-colors-line); }
+.badgeRow { min-height: 32px; }
+.statusMessage { display: flex; align-items: center; gap: 7px; margin-top: 20px; padding: 9px 11px; border: 1px solid var(--chakra-colors-line); border-radius: 8px; color: var(--chakra-colors-fg-muted); font-size: 10px; }
+.statusMessage span { width: 7px; height: 7px; border-radius: 50%; background: var(--chakra-colors-state-success); }
+.formDemo label { color: var(--chakra-colors-fg); font-size: 10px; }
+.formDemo input { min-height: 39px; font-size: 11px; }
+.formDemo button { align-self: flex-start; margin-top: 3px; }
+.nestedCard { border: 1px solid var(--chakra-colors-line); border-radius: 11px; background: var(--chakra-colors-canvas); }
+.nestedCard > header { padding: 12px 13px 0; }
+.nestedCard > div { padding: 11px 13px; }
+.nestedCard > div p { color: var(--chakra-colors-fg-muted); font-size: 10px; line-height: 1.6; }
+.nestedCard > footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 13px 13px; }
+.nestedCard > footer > p { font-size: 9px; }
+.factoryPanel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .8fr); align-items: center; gap: 20px; }
+.factoryHeading { display: flex; align-items: flex-start; gap: 12px; }
+.factoryIcon { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border-radius: 9px; color: var(--chakra-colors-brand-solid); background: var(--chakra-colors-brand-soft); }
+.factoryHeading h2 { margin-top: 6px; font-size: 15px; letter-spacing: -.025em; }
+.factoryHeading p:not(.cardKicker) { margin-top: 6px; color: var(--chakra-colors-fg-muted); font-size: 10px; line-height: 1.6; }
+.factoryHeading code { padding: 2px 4px; border-radius: 4px; background: var(--chakra-colors-panel-subtle); font-family: var(--chakra-fonts-mono); font-size: 9px; }
+.factorySamples { display: grid; gap: 8px; padding: 14px; border: 1px solid var(--chakra-colors-line); border-radius: 10px; background: var(--chakra-colors-canvas); }
+.factorySamples > div { display: flex; align-items: center; gap: 8px; color: var(--chakra-colors-fg-muted); font-size: 10px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--chakra-colors-brand-solid); }
+
+@media (max-width: 780px) { .topGrid, .bottomGrid { grid-template-columns: 1fr; } .factoryPanel { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .pageHeading { align-items: flex-start; flex-direction: column; } .cardTitle { align-items: flex-start; flex-direction: column; } .variantRow, .sizeRow { gap: 6px; } }

@@ -74,10 +74,19 @@ Token Studio is a frontend-only Chakra UI workspace for editing brand colors and
 - **Project README:** [Features, routes, setup, and screenshots](projects/06-interactive-code-and-design-token-playground/README.md)
 - **Live URL:** [06-interactive-code-and-design-toke.vercel.app](https://06-interactive-code-and-design-toke.vercel.app) (public production URL)
 
+### 07 - Custom Multi-Brand Design System and Component Kit
+
+Forma System Studio is a frontend-only Chakra UI v3 design system playground with three brand palettes, semantic light and dark modes, token configuration, component recipes, a card slot recipe, and a custom Chakra factory primitive.
+
+![Forma System Studio overview](projects/07-custom-multi-brand-design-system-and-component-kit/screenshot.png)
+
+- **Project folder:** [`projects/07-custom-multi-brand-design-system-and-component-kit`](projects/07-custom-multi-brand-design-system-and-component-kit)
+- **Project README:** [Features, routes, setup, and screenshots](projects/07-custom-multi-brand-design-system-and-component-kit/README.md)
+
 ## Run locally
 
 ```bash
-cd projects/06-interactive-code-and-design-token-playground
+cd projects/07-custom-multi-brand-design-system-and-component-kit
 npm install
 npm run dev
 ```
