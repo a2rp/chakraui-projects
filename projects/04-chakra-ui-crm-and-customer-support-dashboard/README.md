@@ -79,7 +79,6 @@ npm test
 npm run build
 ```
 
-For browser smoke tests, start the app at `http://127.0.0.1:4173` in one terminal, then run `npm run test:e2e` in another. Playwright checks customer creation and persistence, ticket creation and status updates, CSV download, and mobile navigation.
 
 Refresh the screenshots from the same local server with `npm run screenshots`. The capture script writes the PNGs into `screenshots/` using headless Chromium.
 
