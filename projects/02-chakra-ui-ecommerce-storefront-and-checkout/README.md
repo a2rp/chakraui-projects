@@ -88,6 +88,16 @@ npm run test:e2e
 
 ![Not found page](screenshots/not-found.png)
 
+### Customer information
+
+![About Northstar](screenshots/about.png)
+
+![Help and contact](screenshots/help.png)
+
+![Shipping and returns](screenshots/shipping.png)
+
+![Privacy details](screenshots/privacy.png)
+
 ## Demo boundaries
 
 This project has no backend, account system, inventory service, email delivery, or payment integration. Product content and order behavior are sample data held in the current browser. A demo confirmation does not represent a real purchase or shipment.

@@ -128,12 +128,24 @@ try {
     assert.equal(await trigger.evaluate((element) => document.activeElement === element), true, "focus should return to the menu trigger");
     await mobileContext.close();
 
+    const infoPages = [
+        ["about", "Useful things. Chosen with care."],
+        ["help", "A little help, right here."],
+        ["shipping", "Shipping & returns."],
+        ["privacy", "Privacy, kept simple."],
+    ];
+    for (const [path, heading] of infoPages) {
+        await page.goto(`${baseUrl}/${path}`, { waitUntil: "domcontentloaded" });
+        await page.getByRole("heading", { name: heading }).waitFor();
+        await capture(page, `${path}.png`);
+    }
+
     await page.goto(`${baseUrl}/this-route-does-not-exist`, { waitUntil: "domcontentloaded" });
     await page.getByRole("heading", { name: "404" }).waitFor();
     await capture(page, "not-found.png");
     assert.deepEqual(pageErrors, [], "the app should not produce uncaught browser errors");
-    console.log("CLI smoke passed: routes, filters, cart, wishlist, checkout validation, confirmation, persistence, theme, mobile menu, and 404.");
-    console.log("Screenshots captured: home, shop, product, wishlist, cart, checkout steps, confirmation, mobile menu, 404.");
+    console.log("CLI smoke passed: routes, filters, cart, wishlist, checkout validation, confirmation, persistence, theme, mobile menu, info pages, and 404.");
+    console.log("Screenshots captured: home, shop, product, wishlist, cart, checkout steps, confirmation, dark theme, mobile menu, info pages, and 404.");
 } finally {
     await browser?.close();
     server.kill();
