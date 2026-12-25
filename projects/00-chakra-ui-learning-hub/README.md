@@ -2,6 +2,8 @@
 
 A multi-route, frontend-only learning workspace for practicing Chakra UI v3 through interactive component demos and realistic interface patterns.
 
+**Live demo:** [00-chakra-ui-learning-hub.vercel.app](https://00-chakra-ui-learning-hub.vercel.app)
+
 ![Chakra UI Learning Hub preview](./public/preview.png)
 
 ## What it covers

@@ -12,7 +12,7 @@ A responsive, multi-route component workshop with interactive examples for Chakr
 
 - **Project folder:** [`projects/00-chakra-ui-learning-hub`](projects/00-chakra-ui-learning-hub)
 - **Project README:** [Features, routes, and screenshots](projects/00-chakra-ui-learning-hub/README.md)
-- **Live URL:** To be added after deployment.
+- **Live URL:** [00-chakra-ui-learning-hub.vercel.app](https://00-chakra-ui-learning-hub.vercel.app)
 
 ## Run locally
 
