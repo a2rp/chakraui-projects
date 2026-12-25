@@ -1,5 +1,6 @@
-﻿import { createRoot } from "react-dom/client";
+import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
+import "./global.css";
 import { Provider } from "./components/ui/provider";
 import ErrorBoundary from "./components/errorBoundary";
 import App from "./App.jsx";
