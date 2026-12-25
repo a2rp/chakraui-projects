@@ -34,6 +34,7 @@
 }
 
 * { box-sizing: border-box; }
+*:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 3px; }
 html { min-width: 320px; scrollbar-gutter: stable; scroll-behavior: smooth; }
 body { min-width: 320px; margin: 0; background: var(--page); color: var(--ink); transition: background .2s ease, color .2s ease; }
 button, input, select, textarea { font: inherit; }
@@ -81,6 +82,7 @@ img { display: block; max-width: 100%; }
 .footer-bottom a { color: var(--ink); font-weight: 700; }
 .reset-demo-button { color: var(--muted); font-size: 10px; text-decoration: underline; text-underline-offset: 3px; }
 .reset-demo-button:hover { color: var(--green-dark); }
+.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
 .home-hero { display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: clamp(32px, 7vw, 100px); min-height: 570px; padding: 54px 0 66px; }
 .hero-copy { max-width: 560px; }
 .eyebrow { display: flex; align-items: center; gap: 8px; }

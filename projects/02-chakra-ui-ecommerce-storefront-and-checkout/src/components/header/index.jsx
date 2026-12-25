@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link as RouterLink, useLocation } from "react-router-dom";
 import { Box, Button, Container, Flex, HStack, Link, Text } from "@chakra-ui/react";
 import { Heart, Menu, Moon, Search, ShoppingBag, Sun, X } from "lucide-react";
@@ -12,23 +12,43 @@ const links = [
 
 const Header = ({ theme, cartCount = 0, wishlistCount = 0, onToggleTheme }) => {
     const [menuOpen, setMenuOpen] = useState(false);
+    const menuTrigger = useRef(null);
     const location = useLocation();
 
     useEffect(() => {
         if (!menuOpen) return undefined;
+        const trigger = menuTrigger.current;
         const previousOverflow = document.body.style.overflow;
         document.body.style.overflow = "hidden";
+        const panel = document.getElementById("mobile-navigation");
+        panel?.querySelector("a, button")?.focus();
         const closeOnEscape = (event) => {
-            if (event.key === "Escape") setMenuOpen(false);
+            if (event.key === "Escape") {
+                setMenuOpen(false);
+                trigger?.focus();
+            }
+            if (event.key === "Tab" && panel) {
+                const focusable = [...panel.querySelectorAll('a[href], button:not([disabled])')];
+                const first = focusable[0];
+                const last = focusable.at(-1);
+                if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+                if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+            }
         };
         window.addEventListener("keydown", closeOnEscape);
         return () => {
             document.body.style.overflow = previousOverflow;
             window.removeEventListener("keydown", closeOnEscape);
+            trigger?.focus();
         };
     }, [menuOpen]);
 
-    const isActive = (to) => location.pathname === to;
+    const isActive = (to) => {
+        const [path, query] = to.split("?");
+        if (location.pathname !== path) return false;
+        if (query) return location.search === `?${query}`;
+        return !location.search;
+    };
 
     return (
         <>
@@ -44,7 +64,7 @@ const Header = ({ theme, cartCount = 0, wishlistCount = 0, onToggleTheme }) => {
                         </Link>
                         <HStack className="desktop-nav" as="nav" aria-label="Main navigation" gap={{ base: 5, lg: 8 }}>
                             {links.map((item) => (
-                                <Link key={item.label} as={RouterLink} to={item.to} className={isActive(item.to) ? "nav-link active" : "nav-link"}>
+                                <Link key={item.label} as={RouterLink} to={item.to} aria-current={isActive(item.to) ? "page" : undefined} className={isActive(item.to) ? "nav-link active" : "nav-link"}>
                                     {item.label}
                                 </Link>
                             ))}
@@ -62,7 +82,7 @@ const Header = ({ theme, cartCount = 0, wishlistCount = 0, onToggleTheme }) => {
                             <Button className="header-icon theme-button" variant="ghost" onClick={onToggleTheme} aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}>
                                 {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
                             </Button>
-                            <Button className="header-icon mobile-menu-button" variant="ghost" display={{ base: "inline-flex", md: "none" }} onClick={() => setMenuOpen(true)} aria-label="Open navigation menu">
+                            <Button ref={menuTrigger} id="mobile-menu-trigger" className="header-icon mobile-menu-button" variant="ghost" display={{ base: "inline-flex", md: "none" }} onClick={() => setMenuOpen(true)} aria-label="Open navigation menu" aria-expanded={menuOpen} aria-controls="mobile-navigation">
                                 <Menu size={20} />
                             </Button>
                         </HStack>
@@ -71,13 +91,13 @@ const Header = ({ theme, cartCount = 0, wishlistCount = 0, onToggleTheme }) => {
             </Box>
             {menuOpen && (
                 <Box className="mobile-menu-backdrop" onClick={() => setMenuOpen(false)}>
-                    <Box as="nav" className="mobile-menu-panel" aria-label="Mobile navigation" onClick={(event) => event.stopPropagation()}>
+                    <Box as="nav" id="mobile-navigation" role="dialog" aria-modal="true" aria-labelledby="mobile-navigation-title" className="mobile-menu-panel" aria-label="Mobile navigation" onClick={(event) => event.stopPropagation()}>
                         <Flex justify="space-between" align="center" mb={8}>
-                            <Text fontWeight="700">Explore</Text>
+                            <Text id="mobile-navigation-title" as="h2" fontWeight="700">Explore</Text>
                             <Button className="header-icon" variant="ghost" onClick={() => setMenuOpen(false)} aria-label="Close navigation menu"><X size={20} /></Button>
                         </Flex>
                         {links.map((item) => (
-                            <Link key={item.label} as={RouterLink} to={item.to} onClick={() => setMenuOpen(false)} className={isActive(item.to) ? "mobile-nav-link active" : "mobile-nav-link"}>
+                            <Link key={item.label} as={RouterLink} to={item.to} aria-current={isActive(item.to) ? "page" : undefined} onClick={() => setMenuOpen(false)} className={isActive(item.to) ? "mobile-nav-link active" : "mobile-nav-link"}>
                                 {item.label}<span>↗</span>
                             </Link>
                         ))}

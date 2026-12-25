@@ -22,7 +22,7 @@ const Footer = () => {
                     <Text className="footer-copy">Useful things, made with care. A considered collection for home, work, and wherever the day takes you.</Text>
                     <HStack className="social-links" gap={2}>
                         <Link href="https://www.instagram.com/" aria-label="Instagram"><Camera size={18} /></Link>
-                        <Link href="mailto:hello@northstarmarket.example" aria-label="Email Northstar Market"><Mail size={18} /></Link>
+                        <Link as={RouterLink} to="/help" aria-label="Contact Northstar Market"><Mail size={18} /></Link>
                     </HStack>
                 </Box>
                 <Box className="footer-links">
@@ -49,6 +49,7 @@ const Footer = () => {
                 <Text>Built by <Link href="https://www.ashishranjan.net" target="_blank" rel="noreferrer">Ashish Ranjan</Link></Text>
                 <button className="reset-demo-button" onClick={handleReset}>{resetDone ? "Demo data reset" : "Reset demo data"}</button>
             </Flex>
+            <Text className="sr-only" role="status" aria-live="polite">{resetDone ? "Demo cart, wishlist, and recent order cleared." : ""}</Text>
         </Container>
     </Box>;
 };
