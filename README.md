@@ -52,7 +52,7 @@ npm install
 npm run dev
 ```
 
-Run `npm test`, `npm run lint`, and `npm run build` from a project folder to validate it. Project 02 also provides `npm run test:e2e` for headless shopping-flow checks and screenshot refreshes.
+Run `npm test`, `npm run lint`, and `npm run build` from a project folder to validate it. Projects 02 and 03 also provide `npm run test:e2e` for headless browser smoke checks.
 
 ## License
 

@@ -59,6 +59,7 @@ npm run dev
 
 ```bash
 npm test
+npm run test:e2e
 npm run lint
 npm run build
 ```
@@ -70,6 +71,7 @@ npm run build
 - React Router
 - Lucide and React Icons
 - Node.js built-in test runner
+- Playwright for headless browser smoke checks
 
 ## Project structure
 
