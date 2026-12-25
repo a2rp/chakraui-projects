@@ -30,11 +30,30 @@ export const LearningProvider = ({ children }) => {
         courses,
         students,
         addCourse: (course) => setCourses((items) => [{ ...course, id: makeId("course"), students: 0, completion: 0, updated: "Just now" }, ...items]),
-        updateCourse: (id, updates) => setCourses((items) => items.map((item) => item.id === id ? { ...item, ...updates, updated: "Just now" } : item)),
+        updateCourse: (id, updates) => {
+            const existing = courses.find((item) => item.id === id);
+            setCourses((items) => items.map((item) => item.id === id ? { ...item, ...updates, updated: "Just now" } : item));
+            if (existing && updates.title && updates.title !== existing.title) {
+                setStudents((items) => items.map((student) => student.course === existing.title ? { ...student, course: updates.title } : student));
+            }
+        },
         deleteCourse: (id) => setCourses((items) => items.filter((item) => item.id !== id)),
-        addStudent: (student) => setStudents((items) => [{ ...student, id: makeId("student"), progress: 0, status: "Active", joined: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) }, ...items]),
-        updateStudent: (id, updates) => setStudents((items) => items.map((item) => item.id === id ? { ...item, ...updates } : item)),
-        deleteStudent: (id) => setStudents((items) => items.filter((item) => item.id !== id)),
+        addStudent: (student) => {
+            setStudents((items) => [{ ...student, id: makeId("student"), progress: 0, status: "Active", joined: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) }, ...items]);
+            if (student.course) setCourses((items) => items.map((course) => course.title === student.course ? { ...course, students: course.students + 1 } : course));
+        },
+        updateStudent: (id, updates) => {
+            const existing = students.find((item) => item.id === id);
+            setStudents((items) => items.map((item) => item.id === id ? { ...item, ...updates } : item));
+            if (existing && existing.course !== updates.course) {
+                setCourses((items) => items.map((course) => course.title === existing.course ? { ...course, students: Math.max(0, course.students - 1) } : course.title === updates.course ? { ...course, students: course.students + 1 } : course));
+            }
+        },
+        deleteStudent: (id) => {
+            const existing = students.find((item) => item.id === id);
+            setStudents((items) => items.filter((item) => item.id !== id));
+            if (existing?.course) setCourses((items) => items.map((course) => course.title === existing.course ? { ...course, students: Math.max(0, course.students - 1) } : course));
+        },
         resetData: () => { setCourses(seedCourses); setStudents(seedStudents); },
     }), [courses, students]);
 
