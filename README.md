@@ -24,6 +24,16 @@ Taskflow is a frontend-only team workspace with multi-route project and issue ma
 - **Project README:** [Features, routes, setup, and screenshots](projects/01-chakra-ui-only-complete-project/README.md)
 - **Live URL:** [01-chakra-ui-only-complete-project.vercel.app](https://01-chakra-ui-only-complete-project.vercel.app)
 
+### 02 - Chakra UI E-commerce Storefront & Checkout
+
+Northstar Market is a frontend-only, multi-route storefront with a searchable catalog, product detail pages, cart, wishlist, local demo checkout, and responsive light/dark layouts.
+
+![Northstar Market storefront](projects/02-chakra-ui-ecommerce-storefront-and-checkout/screenshot.png)
+
+- **Project folder:** [`projects/02-chakra-ui-ecommerce-storefront-and-checkout`](projects/02-chakra-ui-ecommerce-storefront-and-checkout)
+- **Project README:** [Features, routes, demo details, and screenshots](projects/02-chakra-ui-ecommerce-storefront-and-checkout/README.md)
+- **Live URL:** pending production deployment
+
 ## Run locally
 
 ```bash
@@ -32,7 +42,7 @@ npm install
 npm run dev
 ```
 
-Run `npm run lint` and `npm run build` from the project folder to validate it.
+Run `npm test`, `npm run lint`, and `npm run build` from a project folder to validate it. Project 02 also provides `npm run test:e2e` for headless shopping-flow checks and screenshot refreshes.
 
 ## License
 
