@@ -7,19 +7,21 @@ import MetricCard from "../../components/ui/MetricCard";
 import Panel from "../../components/ui/Panel";
 import StatusBadge from "../../components/ui/StatusBadge";
 import CashflowChart from "../../components/ui/CashflowChart";
-import { DEMO_MONTH, formatMoney, formatShortDate, getAccount, getCategory, getFinanceSummary, initialAccounts, initialBudgets, initialTransactions, monthlyTrend } from "../../data/finance";
+import { DEMO_MONTH, formatMoney, formatShortDate, getAccount, getCategory, getFinanceSummary, monthlyTrend } from "../../data/finance";
+import useFinance from "../../context/useFinance";
 
 const Overview = () => {
     const [range, setRange] = useState("6");
-    const summary = getFinanceSummary(initialAccounts, initialTransactions, DEMO_MONTH);
+    const { accounts, budgets: savedBudgets, transactions } = useFinance();
+    const summary = getFinanceSummary(accounts, transactions, DEMO_MONTH);
     const chartData = monthlyTrend.slice(range === "6" ? -6 : 0);
     const categorySpend = useMemo(() => {
         const totals = new Map();
-        initialTransactions.filter((item) => item.date.startsWith(DEMO_MONTH) && item.type === "expense").forEach((item) => totals.set(item.category, (totals.get(item.category) || 0) + item.amount));
+        transactions.filter((item) => item.date.startsWith(DEMO_MONTH) && item.type === "expense").forEach((item) => totals.set(item.category, (totals.get(item.category) || 0) + item.amount));
         return [...totals.entries()].map(([id, amount]) => ({ ...getCategory(id), amount })).sort((a, b) => b.amount - a.amount).slice(0, 4);
-    }, []);
-    const budgets = initialBudgets.slice(0, 4).map((budget) => {
-        const spent = initialTransactions.filter((item) => item.date.startsWith(DEMO_MONTH) && item.type === "expense" && item.category === budget.category).reduce((total, item) => total + item.amount, 0);
+    }, [transactions]);
+    const budgets = savedBudgets.slice(0, 4).map((budget) => {
+        const spent = transactions.filter((item) => item.date.startsWith(DEMO_MONTH) && item.type === "expense" && item.category === budget.category).reduce((total, item) => total + item.amount, 0);
         return { ...budget, spent, category: getCategory(budget.category) };
     });
 
@@ -45,9 +47,9 @@ const Overview = () => {
         </div>
         <div className="overview-bottom-grid">
             <Panel title="Recent transactions" description="Your latest account activity" action={<Link as={RouterLink} to="/transactions" className="panel-link">All activity <ArrowRight size={14} /></Link>}>
-                <div className="recent-transactions">{initialTransactions.slice(0, 5).map((item) => {
+                <div className="recent-transactions">{transactions.slice(0, 5).map((item) => {
                     const category = getCategory(item.category);
-                    const account = getAccount(initialAccounts, item.accountId);
+                    const account = getAccount(accounts, item.accountId);
                     return <div className="recent-transaction-row" key={item.id}>
                         <span className="transaction-symbol" style={{ "--category-color": category.color }}>{item.type === "income" ? <ArrowDownLeft size={16} /> : item.type === "transfer" ? <ArrowRight size={16} /> : <CreditCard size={16} />}</span>
                         <span className="recent-transaction-main"><strong>{item.merchant}</strong><small>{category.label} · {account?.name}</small></span>
