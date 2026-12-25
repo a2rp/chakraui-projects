@@ -1,111 +1,35 @@
-const navigation = [
-    {
-        path: "/",
-        label: "Home",
-        load: () => import("./pages/home"),
-    },
-    {
-        path: "/about",
-        label: "About",
-        load: () => import("./pages/about"),
-    },
-    {
-        path: "/services",
-        label: "Services",
-        load: () => import("./pages/services"),
-
-        children: [
-            {
-                path: "/services/web-development",
-                label: "Web Development",
-                load: () => import("./pages/serviceDetails"),
-
-                children: [
-                    {
-                        path: "/services/web-development/frontend",
-                        label: "Frontend",
-                        load: () => import("./pages/serviceDetails"),
-
-                        children: [
-                            {
-                                path: "/services/web-development/frontend/react",
-                                label: "React",
-                                load: () => import("./pages/serviceDetails"),
-                            },
-                            {
-                                path: "/services/web-development/frontend/css",
-                                label: "CSS",
-                                load: () => import("./pages/serviceDetails"),
-                            },
-                        ],
-                    },
-                    {
-                        path: "/services/web-development/backend",
-                        label: "Backend",
-                        load: () => import("./pages/serviceDetails"),
-                    },
-                ],
-            },
-            {
-                path: "/services/mobile-development",
-                label: "Mobile Development",
-                load: () => import("./pages/serviceDetails"),
-            },
-        ],
-    },
-    {
-        path: "/contact",
-        label: "Contact",
-        load: () => import("./pages/contact"),
-    },
-];
-
-const flattenRoutes = (items) =>
-    items.flatMap(({ children = [], ...item }) => [
-        ...(item.path && item.load ? [item] : []),
-        ...flattenRoutes(children),
-    ]);
-
 export const config = {
     website: {
-        name: "Website",
-        description: "A multipage React application.",
+        name: "Northstar Market",
+        description: "Thoughtful goods for the everyday.",
     },
-
     assets: {
         favicon: `${import.meta.env.BASE_URL}favicon.ico`,
         logo: `${import.meta.env.BASE_URL}logo.png`,
         preview: `${import.meta.env.BASE_URL}preview.png`,
     },
-
     developer: {
         name: "Ashish Ranjan",
-        username: "a2rp",
-        email: "ash.ranjan09@gmail.com",
-
-        links: {
-            portfolio: "https://www.ashishranjan.net",
-            github: "https://github.com/a2rp",
-            repositories: "https://github.com/a2rp?tab=repositories",
-            linkedin: "https://www.linkedin.com/in/aashishranjan",
-            facebook: "https://www.facebook.com/theash.ashish",
-            youtube: "https://www.youtube.com/@ashishranjan-ashz",
-            codepen: "https://codepen.io/ash1198",
-        },
-
-        support: {
-            page: "https://a2rp-donation-page.netlify.app",
-            buyMeACoffee: "https://buymeacoffee.com/a2rp",
-            patreon: "https://www.patreon.com/a2rp",
-        },
+        links: { portfolio: "https://www.ashishranjan.net" },
     },
-
-    navigation,
-
-    routes: flattenRoutes(navigation),
-
-    settings: {
-        goTopThreshold: 300,
-        headerScrollThreshold: 72,
-    },
+    navigation: [
+        { path: "/", label: "Home" },
+        { path: "/shop", label: "Shop" },
+        { path: "/wishlist", label: "Wishlist" },
+        { path: "/cart", label: "Cart" },
+    ],
+    routes: [
+        { path: "/", label: "Home", load: () => import("./pages/home") },
+        { path: "/shop", label: "Shop", load: () => import("./pages/placeholder") },
+        { path: "/product/:slug", label: "Product", load: () => import("./pages/placeholder") },
+        { path: "/cart", label: "Your bag", load: () => import("./pages/placeholder") },
+        { path: "/checkout", label: "Checkout", load: () => import("./pages/placeholder") },
+        { path: "/order-confirmation", label: "Order confirmed", load: () => import("./pages/placeholder") },
+        { path: "/wishlist", label: "Your wishlist", load: () => import("./pages/placeholder") },
+        { path: "/about", label: "Our story", load: () => import("./pages/placeholder") },
+        { path: "/help", label: "Help & contact", load: () => import("./pages/placeholder") },
+        { path: "/shipping", label: "Shipping & returns", load: () => import("./pages/placeholder") },
+        { path: "/privacy", label: "Privacy", load: () => import("./pages/placeholder") },
+    ],
+    settings: { goTopThreshold: 300 },
 };
