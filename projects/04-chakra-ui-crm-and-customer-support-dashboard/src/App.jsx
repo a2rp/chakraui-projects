@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import {
     TbChartBar,
@@ -49,10 +49,20 @@ const Navigation = ({ onNavigate }) => (
 const App = () => {
     const [drawerOpen, setDrawerOpen] = useState(false);
 
+    useEffect(() => {
+        if (!drawerOpen) return undefined;
+        const closeOnEscape = (event) => {
+            if (event.key === "Escape") setDrawerOpen(false);
+        };
+        window.addEventListener("keydown", closeOnEscape);
+        return () => window.removeEventListener("keydown", closeOnEscape);
+    }, [drawerOpen]);
+
     return (
         <div className={styles.shell}>
             <ScrollToTop />
             <DocumentTitle />
+            <a className={styles.skipLink} href="#main-content">Skip to main content</a>
 
             <aside className={styles.sidebar} aria-label="Northstar Support">
                 <NavLink to="/" className={styles.brand} aria-label="Northstar Support home">
@@ -87,7 +97,7 @@ const App = () => {
                     </div>
                 </header>
 
-                <main className={styles.main}>
+                <main className={styles.main} id="main-content" tabIndex="-1">
                     <AppRoutes />
                 </main>
                 <footer className={styles.footer}>
@@ -104,13 +114,13 @@ const App = () => {
                         aria-label="Close navigation"
                         onClick={() => setDrawerOpen(false)}
                     />
-                    <aside className={styles.mobileDrawer} aria-label="Mobile navigation">
+                    <aside className={styles.mobileDrawer} role="dialog" aria-modal="true" aria-label="Mobile navigation">
                         <div className={styles.drawerHeader}>
                             <NavLink to="/" className={styles.brand} onClick={() => setDrawerOpen(false)}>
                                 <img src={config.assets.logo} alt="" />
                                 <span>Northstar <small>Support</small></span>
                             </NavLink>
-                            <button type="button" className={styles.closeButton} aria-label="Close navigation" onClick={() => setDrawerOpen(false)}>
+                            <button type="button" className={styles.closeButton} aria-label="Close navigation" autoFocus onClick={() => setDrawerOpen(false)}>
                                 <TbX aria-hidden="true" />
                             </button>
                         </div>

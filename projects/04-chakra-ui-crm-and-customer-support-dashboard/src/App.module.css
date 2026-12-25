@@ -5,6 +5,21 @@
     background: var(--color-surface);
 }
 
+.skipLink {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 100;
+    padding: 9px 12px;
+    color: #fff;
+    background: #155eef;
+    border-radius: 7px;
+    font-size: 12px;
+    transform: translateY(-160%);
+}
+
+.skipLink:focus { transform: translateY(0); }
+
 .sidebar {
     position: fixed;
     inset: 0 auto 0 0;

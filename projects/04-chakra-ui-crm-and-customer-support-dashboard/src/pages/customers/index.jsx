@@ -76,7 +76,7 @@ const Customers = () => {
             </section>
 
             {dialogOpen && <div className={styles.modalLayer} role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeDialog(); }}>
-                <section className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="customer-dialog-title">
+                <section className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="customer-dialog-title" onKeyDown={(event) => { if (event.key === "Escape") closeDialog(); }}>
                     <div className={styles.dialogHeading}><div><h2 id="customer-dialog-title">{editing ? "Edit customer" : "Add customer"}</h2><p>Customer details stay in this browser demo.</p></div><button type="button" className={styles.close} aria-label="Close dialog" onClick={closeDialog}><TbX /></button></div>
                     <form onSubmit={save}>
                         <div className={styles.formGrid}>
