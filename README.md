@@ -42,7 +42,7 @@ Northstar Finance is a frontend-only, multi-route money workspace with transacti
 
 - **Project folder:** [`projects/03-chakra-ui-personal-finance-dashboard`](projects/03-chakra-ui-personal-finance-dashboard)
 - **Project README:** [Features, routes, demo details, and fresh screenshots](projects/03-chakra-ui-personal-finance-dashboard/README.md)
-- **Live URL:** Pending deployment
+- **Live URL:** [03-chakra-ui-personal-finance-dashb.vercel.app](https://03-chakra-ui-personal-finance-dashb.vercel.app)
 
 ## Run locally
 

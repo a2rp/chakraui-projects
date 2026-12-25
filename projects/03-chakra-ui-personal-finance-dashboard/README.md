@@ -4,6 +4,8 @@ A frontend-only personal finance workspace for reviewing monthly cash flow, orga
 
 ![Northstar Finance dashboard overview](screenshot.png)
 
+**Live demo:** [03-chakra-ui-personal-finance-dashb.vercel.app](https://03-chakra-ui-personal-finance-dashb.vercel.app) - public access, no Vercel login required.
+
 ## Features
 
 - Responsive overview with net worth, income, spending, savings, cash-flow chart, category breakdown, recent activity, and budget check-in.
