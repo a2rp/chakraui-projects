@@ -3,7 +3,7 @@
 A responsive, multi-route customer operations dashboard built with React, Chakra UI v3, and React Router. This is a frontend-only demo: customer and ticket changes are saved in the current browser with `localStorage`; no backend or account is required.
 
 **Repository:** [a2rp/chakraui-projects](https://github.com/a2rp/chakraui-projects/tree/main/projects/04-chakra-ui-crm-and-customer-support-dashboard)  
-**Live demo:** Deployment pending
+**Live demo:** [04-chakra-ui-crm-and-customer-suppo.vercel.app](https://04-chakra-ui-crm-and-customer-suppo.vercel.app)
 
 ## Screenshots
 

@@ -52,7 +52,7 @@ Northstar Support is a frontend-only customer operations workspace with searchab
 
 - **Project folder:** [`projects/04-chakra-ui-crm-and-customer-support-dashboard`](projects/04-chakra-ui-crm-and-customer-support-dashboard)
 - **Project README:** [Features, routes, setup, and all screenshots](projects/04-chakra-ui-crm-and-customer-support-dashboard/README.md)
-- **Live URL:** Deployment pending
+- **Live URL:** [04-chakra-ui-crm-and-customer-suppo.vercel.app](https://04-chakra-ui-crm-and-customer-suppo.vercel.app)
 
 ## Run locally
 
