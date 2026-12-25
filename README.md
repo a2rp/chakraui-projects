@@ -26,7 +26,7 @@ Taskflow is a frontend-only team workspace with multi-route project and issue ma
 
 ### 02 - Chakra UI E-commerce Storefront & Checkout
 
-Northstar Market is a frontend-only, multi-route storefront with a searchable catalog, product detail pages, cart, wishlist, local demo checkout, and responsive light/dark layouts.
+Northstar Market is a frontend-only, multi-route storefront with a searchable catalog, product detail pages, cart, wishlist, validated local demo checkout, responsive light/dark layouts, and distinct Home and Shop footer links. Its project README includes fresh screenshots for every route and checkout step.
 
 ![Northstar Market storefront](projects/02-chakra-ui-ecommerce-storefront-and-checkout/screenshot.png)
 
