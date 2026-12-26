@@ -94,10 +94,20 @@ Northstar Workspace is a frontend-only, single-route onboarding wizard with acco
 - **Project README:** [Wizard flow, features, and screenshots](projects/08-multi-step-saas-onboarding-and-checkout-wizard/README.md)
 - **Deployed URL (Vercel protection enabled):** [08-multi-step-saas-onboarding-and-c.vercel.app](https://08-multi-step-saas-onboarding-and-c.vercel.app)
 
+### 09 - Chakra UI Community Forum and Q&A Platform
+
+Northstar Commons is a frontend-only, multi-route Q&A community with searchable and filterable questions, topic tags, voting, validated question and answer forms, member profiles, responsive navigation, and browser-local demo data.
+
+![Northstar Commons community questions](projects/09-chakra-ui-community-forum-and-q-and-a-platform/screenshot.png)
+
+- **Project folder:** [`projects/09-chakra-ui-community-forum-and-q-and-a-platform`](projects/09-chakra-ui-community-forum-and-q-and-a-platform)
+- **Project README:** [Features, routes, and screenshots](projects/09-chakra-ui-community-forum-and-q-and-a-platform/README.md)
+- **Deployed URL:** [09-chakra-ui-community-forum-and-q.vercel.app](https://09-chakra-ui-community-forum-and-q.vercel.app)
+
 ## Run locally
 
 ```bash
-cd projects/08-multi-step-saas-onboarding-and-checkout-wizard
+cd projects/09-chakra-ui-community-forum-and-q-and-a-platform
 npm install
 npm run dev
 ```
