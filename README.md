@@ -114,10 +114,21 @@ Northstar Atlas is a frontend-only travel planner for managing trip dates, day-b
 - **Project README:** [Features, routes, setup, and screenshots](projects/10-chakra-ui-travel-planner-and-itinerary-builder/README.md)
 - **Live URL (Vercel Authentication enabled):** [10-chakra-ui-travel-planner-and-iti.vercel.app](https://10-chakra-ui-travel-planner-and-iti.vercel.app)
 
+### 11 - Chakra UI Healthcare Patient Portal and Appointment Manager
+
+Harbor Health is a frontend-only patient portal demo for appointment scheduling, fictional health records, and prescription reminders. It includes responsive navigation, light and dark themes, and browser-local demo state.
+
+![Harbor Health patient overview](projects/11-chakra-ui-healthcare-patient-portal-and-appointment-manager/screenshot.png)
+
+- **Project folder:** [`projects/11-chakra-ui-healthcare-patient-portal-and-appointment-manager`](projects/11-chakra-ui-healthcare-patient-portal-and-appointment-manager)
+- **Project README:** [Features, routes, setup, and light and dark screenshots](projects/11-chakra-ui-healthcare-patient-portal-and-appointment-manager/README.md)
+
 ## Run locally
 
+Run a project from its own folder. For Harbor Health:
+
 ```bash
-cd projects/10-chakra-ui-travel-planner-and-itinerary-builder
+cd projects/11-chakra-ui-healthcare-patient-portal-and-appointment-manager
 npm install
 npm run dev
 ```
