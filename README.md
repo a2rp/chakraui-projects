@@ -129,6 +129,8 @@ Prism is a frontend-only, multi-route Chakra UI v3 showcase for advanced DatePic
 
 ![Prism Chakra UI interaction lab](projects/12-prism-chakra-ui-advanced-interaction-lab/screenshot.png)
 
+**Live deployment:** [Open Prism on Vercel](https://12-prism-chakra-ui-advanced-interac.vercel.app)
+
 All project feature screenshots use the same light theme:
 
 | Inputs: DatePicker, ColorPicker, TagsInput, FileUpload | Collections: Combobox, Listbox, TreeView |

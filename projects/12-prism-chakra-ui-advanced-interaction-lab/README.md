@@ -4,6 +4,8 @@ Prism is a frontend-only, multi-route lab for exploring advanced Chakra UI v3 co
 
 ![Prism overview](./screenshot.png)
 
+**Live deployment:** [Open Prism on Vercel](https://12-prism-chakra-ui-advanced-interac.vercel.app)
+
 ## Routes and demos
 
 | Route | Chakra UI demos |
