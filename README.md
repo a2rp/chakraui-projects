@@ -173,6 +173,26 @@ All Kindline screenshots use the same light theme:
 - **Project folder:** [`projects/13-chakra-ui-inclusive-interaction-patterns`](projects/13-chakra-ui-inclusive-interaction-patterns)
 - **Project README:** [Features, routes, and screenshots](projects/13-chakra-ui-inclusive-interaction-patterns/README.md)
 
+### 14 - Tempo: Chakra UI Motion and Transition Studio
+
+Tempo is a frontend-only, multi-route motion lab for interactive transitions, interface motion patterns, and reduced-motion preferences. It includes adjustable duration and easing, entrance/loading/feedback examples, system preference detection, and a saved in-app reduced-motion choice.
+
+![Tempo motion studio overview](projects/14-chakra-ui-motion-and-transition-studio/screenshot.png)
+
+All Tempo feature screenshots use the same light theme:
+
+| Transition controls | Live transition preview | Motion patterns |
+| --- | --- | --- |
+| ![Transition controls](projects/14-chakra-ui-motion-and-transition-studio/screenshots/light/02-transition-controls.png) | ![Transition preview](projects/14-chakra-ui-motion-and-transition-studio/screenshots/light/03-transition-preview.png) | ![Motion pattern examples](projects/14-chakra-ui-motion-and-transition-studio/screenshots/light/04-motion-patterns.png) |
+
+| Follow system preference | Reduced motion enabled | Mobile navigation |
+| --- | --- | --- |
+| ![System motion preference](projects/14-chakra-ui-motion-and-transition-studio/screenshots/light/05-follow-system.png) | ![Reduced motion preference](projects/14-chakra-ui-motion-and-transition-studio/screenshots/light/06-reduced-preference.png) | ![Mobile navigation](projects/14-chakra-ui-motion-and-transition-studio/screenshots/light/07-mobile-navigation.png) |
+
+- **Project folder:** [`projects/14-chakra-ui-motion-and-transition-studio`](projects/14-chakra-ui-motion-and-transition-studio)
+- **Project README:** [Features, routes, setup, and screenshots](projects/14-chakra-ui-motion-and-transition-studio/README.md)
+- **Live URL:** [Tempo Motion Studio on Vercel](https://14-chakra-ui-motion-and-transition.vercel.app)
+
 ## Run locally
 
 Run a project from its own folder. For Harbor Health:
