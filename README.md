@@ -104,10 +104,20 @@ Northstar Commons is a frontend-only, multi-route Q&A community with searchable 
 - **Project README:** [Features, routes, and screenshots](projects/09-chakra-ui-community-forum-and-q-and-a-platform/README.md)
 - **Deployed URL:** [09-chakra-ui-community-forum-and-q.vercel.app](https://09-chakra-ui-community-forum-and-q.vercel.app)
 
+### 10 - Chakra UI Travel Planner and Itinerary Builder
+
+Northstar Atlas is a frontend-only travel planner for managing trip dates, day-by-day activities, and packing lists, with browser-local demo data.
+
+![Northstar Atlas trips overview](projects/10-chakra-ui-travel-planner-and-itinerary-builder/screenshot.png)
+
+- **Project folder:** [`projects/10-chakra-ui-travel-planner-and-itinerary-builder`](projects/10-chakra-ui-travel-planner-and-itinerary-builder)
+- **Project README:** [Features, routes, setup, and screenshots](projects/10-chakra-ui-travel-planner-and-itinerary-builder/README.md)
+- **Live URL (Vercel Authentication enabled):** [10-chakra-ui-travel-planner-and-iti.vercel.app](https://10-chakra-ui-travel-planner-and-iti.vercel.app)
+
 ## Run locally
 
 ```bash
-cd projects/09-chakra-ui-community-forum-and-q-and-a-platform
+cd projects/10-chakra-ui-travel-planner-and-itinerary-builder
 npm install
 npm run dev
 ```
