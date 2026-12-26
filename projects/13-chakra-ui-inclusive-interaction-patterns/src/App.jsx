@@ -20,7 +20,7 @@ function Header() {
     });
 
     return (
-        <Box as="header" position="sticky" top="0" zIndex="10" bg="bg.canvas" borderBottomWidth="1px" borderColor="border" boxShadow="0 1px 8px rgba(20, 44, 37, 0.04)">
+        <Box as="header" position="sticky" top="0" zIndex="10" bg="white" _dark={{ bg: "gray.900" }} borderBottomWidth="1px" borderColor="border" boxShadow="0 1px 8px rgba(20, 44, 37, 0.04)">
             <Container maxW="6xl" px={{ base: "4", md: "7" }}>
                 <Flex minH="16" align="center" gap="5">
                     <HStack asChild gap="3" flexShrink="0">
