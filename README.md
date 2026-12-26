@@ -123,6 +123,25 @@ Harbor Health is a frontend-only patient portal demo for appointment scheduling,
 - **Project folder:** [`projects/11-chakra-ui-healthcare-patient-portal-and-appointment-manager`](projects/11-chakra-ui-healthcare-patient-portal-and-appointment-manager)
 - **Project README:** [Features, routes, setup, and light and dark screenshots](projects/11-chakra-ui-healthcare-patient-portal-and-appointment-manager/README.md)
 
+### 12 - Prism: Chakra UI Advanced Interaction Lab
+
+Prism is a frontend-only, multi-route Chakra UI v3 showcase for advanced DatePicker, ColorPicker, TagsInput, FileUpload, Combobox, Listbox, TreeView, RatingGroup, SegmentGroup, PinInput, and NumberInput interactions.
+
+![Prism Chakra UI interaction lab](projects/12-prism-chakra-ui-advanced-interaction-lab/screenshot.png)
+
+All project feature screenshots use the same light theme:
+
+| Inputs: DatePicker, ColorPicker, TagsInput, FileUpload | Collections: Combobox, Listbox, TreeView |
+| --- | --- |
+| ![Prism input demos](projects/12-prism-chakra-ui-advanced-interaction-lab/screenshots/light/02-inputs.png) | ![Prism collection demos](projects/12-prism-chakra-ui-advanced-interaction-lab/screenshots/light/03-collections.png) |
+
+| Controls: RatingGroup, SegmentGroup, PinInput, NumberInput | Mobile navigation |
+| --- | --- |
+| ![Prism control demos](projects/12-prism-chakra-ui-advanced-interaction-lab/screenshots/light/04-controls.png) | ![Prism mobile navigation](projects/12-prism-chakra-ui-advanced-interaction-lab/screenshots/light/05-mobile-navigation.png) |
+
+- **Project folder:** [`projects/12-prism-chakra-ui-advanced-interaction-lab`](projects/12-prism-chakra-ui-advanced-interaction-lab)
+- **Project README:** [Features, routes, and light and dark screenshots](projects/12-prism-chakra-ui-advanced-interaction-lab/README.md)
+
 ## Run locally
 
 Run a project from its own folder. For Harbor Health:

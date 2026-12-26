@@ -1,0 +1,44 @@
+{
+    "name": "prism-chakra-ui-advanced-interaction-lab",
+    "version": "1.0.0",
+    "private": true,
+    "description": "A frontend-only Chakra UI v3 lab for advanced interactive components and accessible patterns.",
+    "author": "Ashish Ranjan",
+    "license": "MIT",
+    "type": "module",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/a2rp/chakraui-projects.git"
+    },
+    "homepage": "https://github.com/a2rp/chakraui-projects/tree/main/projects/12-prism-chakra-ui-advanced-interaction-lab",
+    "bugs": {
+        "url": "https://github.com/a2rp/chakraui-projects/issues"
+    },
+    "keywords": ["chakra-ui", "react", "vite", "advanced-components", "interaction-patterns"],
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "lint": "eslint .",
+        "preview": "vite preview"
+    },
+    "dependencies": {
+        "@chakra-ui/react": "^3.38.0",
+        "@emotion/react": "^11.14.0",
+        "@internationalized/date": "^3.12.4",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "react-icons": "^5.7.0",
+        "react-router-dom": "^7.18.7"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
+        "@vitejs/plugin-react": "^6.3.0",
+        "eslint": "^10.15.0",
+        "eslint-plugin-react-hooks": "^7.1.1",
+        "eslint-plugin-react-refresh": "^0.5.8",
+        "globals": "^17.14.0",
+        "vite": "^8.4.0"
+    }
+}
