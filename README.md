@@ -144,6 +144,35 @@ All project feature screenshots use the same light theme:
 - **Project folder:** [`projects/12-prism-chakra-ui-advanced-interaction-lab`](projects/12-prism-chakra-ui-advanced-interaction-lab)
 - **Project README:** [Features, routes, and light and dark screenshots](projects/12-prism-chakra-ui-advanced-interaction-lab/README.md)
 
+### 13 - Kindline: Chakra UI Inclusive Interaction Patterns
+
+Kindline is a frontend-only, multi-route guide to inclusive Chakra UI interactions: keyboard and focus behavior, accessible form validation, focus-managed dialogs, and status feedback.
+
+**Live project:** [Open Kindline on Vercel](https://13-chakra-ui-inclusive-interaction.vercel.app)
+
+![Kindline overview](projects/13-chakra-ui-inclusive-interaction-patterns/screenshot.png)
+
+All Kindline screenshots use the same light theme:
+
+| Keyboard and focus | Menu announcement | Accessible form anatomy |
+| --- | --- | --- |
+| ![Keyboard and focus patterns](projects/13-chakra-ui-inclusive-interaction-patterns/screenshots/light/02-keyboard-focus.png) | ![Menu status announcement](projects/13-chakra-ui-inclusive-interaction-patterns/screenshots/light/03-menu-announcement.png) | ![Accessible form anatomy](projects/13-chakra-ui-inclusive-interaction-patterns/screenshots/light/accessible-form-anatomy.png) |
+
+| Form validation | Dialog and feedback overview | Accessible form errors |
+| --- | --- | --- |
+| ![Accessible form](projects/13-chakra-ui-inclusive-interaction-patterns/screenshots/light/04-accessible-forms.png) | ![Dialog and feedback overview](projects/13-chakra-ui-inclusive-interaction-patterns/screenshots/light/dialog-feedback-overview.png) | ![Form validation errors](projects/13-chakra-ui-inclusive-interaction-patterns/screenshots/light/05-form-errors.png) |
+
+| Form success | Dialog and feedback | Confirmation dialog |
+| --- | --- | --- |
+| ![Form success state](projects/13-chakra-ui-inclusive-interaction-patterns/screenshots/light/06-form-success.png) | ![Dialog and feedback patterns](projects/13-chakra-ui-inclusive-interaction-patterns/screenshots/light/07-dialog-feedback.png) | ![Confirmation dialog open](projects/13-chakra-ui-inclusive-interaction-patterns/screenshots/light/08-dialog-open.png) |
+
+| Mobile navigation |
+| --- | --- |
+| ![Mobile navigation](projects/13-chakra-ui-inclusive-interaction-patterns/screenshots/light/09-mobile-navigation.png) |
+
+- **Project folder:** [`projects/13-chakra-ui-inclusive-interaction-patterns`](projects/13-chakra-ui-inclusive-interaction-patterns)
+- **Project README:** [Features, routes, and screenshots](projects/13-chakra-ui-inclusive-interaction-patterns/README.md)
+
 ## Run locally
 
 Run a project from its own folder. For Harbor Health:
